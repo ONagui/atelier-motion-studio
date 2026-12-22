@@ -5,6 +5,7 @@
 ## Project identity
 - Project:
 - Primary modality: PRODUCT_FILM / SCROLL_WEB / VIDEO_EDIT / MOTION_GRAPHICS / SOUND / GRAPHIC_ASSET / HYBRID
+- Secondary workstreams: None; list only independently required modalities
 - Goal and deliverable:
 - Audience:
 - Main message/takeaway:
