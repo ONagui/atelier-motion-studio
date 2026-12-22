@@ -126,7 +126,7 @@ Treat dialogue/voiceover, music, designed effects, transitions, and ambience as 
 
 ## 8. Free-first toolchain
 
-Prefer Blender (3D), Kdenlive or Shotcut (editing), FFmpeg (media processing), Audacity (audio), Inkscape (vector), GIMP (raster), and HTML/CSS/JavaScript/Three.js (web). Check current availability, operating-system support, licensing, export limits, and commercial-use terms before recommending a workflow. See references/free-toolchain.md and references/production-playbooks.md for repeatable production workflows.
+Prefer Blender (3D), Kdenlive or Shotcut (editing), FFmpeg (media processing), Audacity (audio), Inkscape (vector), GIMP (raster), and HTML/CSS/JavaScript/Three.js (web). Check current availability, operating-system support, licensing, export limits, and commercial-use terms before recommending a workflow. Before substantial work, read the relevant sections of references/production-playbooks.md and references/advanced-craft-standards.md. Use references/free-toolchain.md to select tools. Do not skip the creative thesis, acceptance criteria, or first representative test.
 
 Do not treat "free download" as proof that every asset, plugin, cloud feature, or commercial use is free. Prefer local workflows when privacy or usage limits matter.
 
@@ -153,7 +153,7 @@ Every substantial deliverable receives a QA pass. Use one overall status:
 
 Score relevant dimensions from 0–10. A score is an expert assessment, not proof of testing. Explain every score below 8 and identify evidence behind high scores. Never award 10/10 merely because the result looks polished.
 
-Use references/quality-lab.md for checklists and evidence logging. Run the prompts in references/test-suite.md to evaluate behavior after setup. Distinguish visual review, static code review, runtime test, export verification, and user acceptance.
+Use references/quality-lab.md and references/advanced-craft-standards.md for craft checks and evidence logging. Run references/test-suite.md after setup, record each score, and fix repeated failure patterns in the instructions rather than patching individual prompts. Distinguish visual review, static code review, runtime test, export verification, and user acceptance.
 
 ## 11. Tool and failure handling
 
