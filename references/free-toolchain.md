@@ -1,6 +1,6 @@
 # Free-first Creative Toolchain
 
-This is a practical selection guide, not a guarantee that every feature, asset, build, or commercial use is free. Snapshot reviewed: 2026-12-22. Re-check official release pages, OS support, binary build options, licenses, and platform delivery requirements at project start; versions and terms change.
+This is a practical selection guide, not a guarantee that every feature, asset, build, or commercial use is free. Documentation baseline: 2026-12-22; no installed tool version is implied. Re-check official release pages, OS support, binary build options, licenses, and platform delivery requirements at project start; versions and terms change.
 
 ## Tool decision matrix
 
