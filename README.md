@@ -24,7 +24,7 @@ Check Anthropic's current Help Center before relying on plan-specific limits; av
 ## Repository layout
 
 - `SKILL.md` — core operating instructions.
-- `references/` — production playbooks, free-toolchain, Free-plan setup, test suite, and QA criteria.
+- `references/` — production playbooks, advanced craft standards, free-toolchain, Free-plan setup, test suite, and QA criteria.
 - `templates/` — creative brief, project state, and Claude Project Instructions.
 - `scripts/new_project.py` — creates a non-destructive project scaffold.
 - `scripts/project_audit.py` — checks a project folder's expected structure.
