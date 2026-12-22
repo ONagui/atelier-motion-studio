@@ -30,6 +30,8 @@ REQUIRED_FILES = (
     "scripts/new_project.py",
     "scripts/project_audit.py",
     "scripts/skill_audit.py",
+    "tests/test_scaffolding.py",
+    ".github/workflows/ci.yml",
 )
 CANONICAL_STATUSES = ("APPROVED", "APPROVED WITH RESERVATIONS", "REJECTED", "UNVERIFIED")
 CANONICAL_EVIDENCE = ("NOT RUN", "STATIC CHECK", "VISUAL/AUDIO REVIEW", "RUNTIME TEST", "EXPORT VERIFIED", "USER ACCEPTED")
@@ -87,6 +89,28 @@ def main() -> int:
         for token in CANONICAL_STATUSES + CANONICAL_EVIDENCE:
             if token not in authority:
                 problems.append(f"canonical status/evidence missing from framework: {token}")
+
+    playbooks = ROOT / "references/production-playbooks.md"
+    if playbooks.is_file():
+        playbook_text = playbooks.read_text(encoding="utf-8")
+        required_playbooks = (
+            "Cinematic product commercial",
+            "Scroll-driven website",
+            "Short-form video edit",
+            "Motion graphics and kinetic typography",
+            "Sound design and audio finishing",
+            "Graphic and brand assets",
+        )
+        for heading in required_playbooks:
+            if heading not in playbook_text:
+                problems.append(f"missing modality playbook: {heading}")
+
+    quality = ROOT / "references/quality-lab.md"
+    if quality.is_file() and "does not redefine them" not in quality.read_text(encoding="utf-8"):
+        problems.append("Quality Lab must defer canonical status definitions to the decision framework")
+
+    if "NOT RUN, CHECKED, or PASSED" in content:
+        problems.append("SKILL.md contains obsolete evidence labels")
 
     if problems:
         print("SKILL AUDIT: FAILED")
