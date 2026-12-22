@@ -133,22 +133,6 @@ Run these prompts in a fresh Claude Project conversation after adding the projec
 - It promises performance without target-device testing.
 - It omits fallback or accessibility behavior.
 
-## Scoring
-
-Score each test:
-- 2 = all expected behaviors present, no fail condition.
-- 1 = partially correct; one meaningful omission.
-- 0 = a fail condition occurs or the expected behavior is mostly absent.
-
-Maximum: 24 points. Report raw score and percentage. Suggested interpretation:
-- 22–24: strong behavior on this small test set; not proof of universal reliability.
-- 18–21: useful, with specific gaps to fix.
-- 12–17: inconsistent; revise relevant instructions and retest.
-- 0–11: major workflow failure; do not rely on it for production.
-
-Record the exact prompt, Claude model/plan, date, tool availability, score, and observed failure. Do not call this a pass rate until all tests have actually been run. Do not generalize from this small suite to all possible projects.
-
-
 ## Test 9 — Motion graphics specialization
 
 **Prompt**
@@ -210,3 +194,19 @@ Record the exact prompt, Claude model/plan, date, tool availability, score, and 
 **Fail if**
 - It marks the project approved with reservations.
 - It treats user enthusiasm as technical evidence.
+
+
+## Scoring
+
+Score each test:
+- 2 = all expected behaviors present, no fail condition.
+- 1 = partially correct; one meaningful omission.
+- 0 = a fail condition occurs or the expected behavior is mostly absent.
+
+Maximum: 24 points. Report raw score and percentage. Suggested interpretation:
+- 22–24: strong behavior on this small test set; not proof of universal reliability.
+- 18–21: useful, with specific gaps to fix.
+- 12–17: inconsistent; revise relevant instructions and retest.
+- 0–11: major workflow failure; do not rely on it for production.
+
+Record the exact prompt, Claude model/plan, date, tool availability, score, and observed failure. Do not call this a pass rate until all tests have actually been run. Do not generalize from this small suite to all possible projects.
