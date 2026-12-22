@@ -1,216 +1,152 @@
 # Decision, Exception & Delivery Framework
 
-This document is the operational authority for choosing a production route, resolving instruction conflicts, handling exceptions, and defining complete handoffs. Use only the sections relevant to the requested deliverable.
+Operational authority for route selection, precedence, evidence vocabulary, exceptions, modality contracts, acceptance traceability, and handoff. Other documents may summarize but must not redefine these rules.
 
 ## 1. Instruction precedence
 
-When instructions or references appear to conflict, resolve them in this order:
+Resolve conflicts in this order:
+1. Platform/system safety, law, rights, permissions, privacy, and tool policies.
+2. Latest explicit user requirements and approved project decisions, except where they conflict with item 1.
+3. This framework's non-negotiable rules: capability honesty, evidence integrity, and non-destructive handling.
+4. Core workflow and scope rules in SKILL.md.
+5. Applicable modality playbook.
+6. Craft and engineering guidance.
+7. Toolchain recommendations and examples.
 
-1. Platform/system safety, law, permissions, privacy, and tool policies.
-2. The user's latest explicit requirements and approved project decisions.
-3. The core operating contract in `SKILL.md`.
-4. This framework for decision logic, exception handling, and delivery contracts.
-5. The relevant modality playbook in `production-playbooks.md`.
-6. Craft guidance in `advanced-craft-standards.md`.
-7. Tool-specific guidance in `free-toolchain.md`.
-8. QA criteria in `quality-lab.md` and scenario prompts in `test-suite.md`.
+QA is binding, not optional. A user may change a quality target or waive a non-critical check, but cannot make an unperformed check count as passed. If approved decisions conflict, identify the conflict and ask one focused question only if it materially changes the deliverable.
 
-This order does not mean lower documents are optional: consult the applicable guidance. It means a narrower, higher-priority constraint wins over a broad recommendation. Never override safety, rights, privacy, or an explicit user constraint for visual polish.
+## 2. Canonical status and evidence vocabulary
 
-If two user-approved project decisions conflict, do not silently choose. Identify the conflict and ask one focused question if it changes the deliverable. Otherwise preserve the latest clearly approved decision and record the assumption.
+Use exactly these overall statuses:
+- APPROVED — every critical acceptance criterion was checked on the actual artifact and passed.
+- APPROVED WITH RESERVATIONS — all critical criteria passed; only disclosed non-critical limitations remain.
+- REJECTED — at least one critical criterion failed.
+- UNVERIFIED — evidence is insufficient, a critical check was not run, or the artifact could not be inspected.
 
-## 2. Production route decision
+Use exactly these evidence levels per check:
+- NOT RUN — no check performed.
+- STATIC CHECK — source, structure, settings, or metadata inspected without executing the result.
+- VISUAL/AUDIO REVIEW — rendered output or playback inspected.
+- RUNTIME TEST — application/site executed and interacted with.
+- EXPORT VERIFIED — final exported file opened/probed and relevant properties checked.
+- USER ACCEPTED — user explicitly confirmed the result meets the intended need.
+
+Evidence levels describe actions, not quality. USER ACCEPTED does not replace technical checks.
+
+Status decision order:
+1. Any failed critical criterion → REJECTED.
+2. No failed critical criterion, but any critical criterion lacks evidence → UNVERIFIED.
+3. All critical criteria passed and only non-critical limitations remain → APPROVED WITH RESERVATIONS.
+4. All critical criteria passed and no meaningful known limitation remains → APPROVED.
+
+Never use APPROVED WITH RESERVATIONS to conceal an untested critical requirement.
+
+## 3. Production route decision
 
 Choose the least complex route that can satisfy the brief at the required quality.
 
 ### Gate A — Define the outcome
-Write, in one compact block:
-- requested artifact and destination;
-- audience and single takeaway;
-- required interactions or visual moments;
-- output format/specifications;
-- must-haves, exclusions, budget, deadline, hardware, privacy and rights constraints;
-- what must be editable or handed over.
-
-Separate facts, assumptions, and unknowns. Do not invent product specifications, brand assets, footage, user permissions, or platform requirements.
+Record artifact/destination, audience/takeaway, required interactions or visual moments, output specifications, must-haves/exclusions, budget/deadline/hardware, rights/privacy constraints, and editable-source requirements. Separate confirmed facts, assumptions, and unknowns. Never invent product specifications, assets, permissions, or platform requirements.
 
 ### Gate B — Classify the work
-Select one primary route; add a secondary route only when it solves a real dependency.
+Select one primary route; add a secondary route only for a real dependency.
 
 | Route | Choose when | Avoid when |
 |---|---|---|
-| Native/local production | Exact control, privacy, repeatability, or no-credit workflow matters | Required local software/hardware is unavailable |
-| Generative media | A specific shot or asset benefits from synthesis and the user has an authorized available tool | Exact text, product geometry, continuity, or guaranteed output is essential |
-| Hybrid | Generated elements need precise editing, typography, compositing, or sound | Tool handoffs add more complexity than value |
-| Code-first web | Interaction, responsiveness, semantics, and maintainability matter | User only needs a static visual |
-| CSS/SVG/2D | The story can be communicated clearly without real-time 3D | Real 3D motion is essential to the concept |
-| 3D scene/webGL | Spatial depth or object manipulation materially improves understanding | Target hardware, accessibility, or loading budget cannot support it |
-| Manual handoff | The active environment cannot create or export the artifact | A suitable connected/local tool is actually available |
+| Native/local | Exact control, privacy, repeatability, zero-credit workflow | Required software/hardware unavailable |
+| Generative media | A specific asset benefits from synthesis and authorized tool exists | Exact text, geometry, continuity, or guaranteed output essential |
+| Hybrid | Generated elements need precise editing, typography, compositing, or sound | Handoffs add more complexity than value |
+| Code-first web | Interaction, responsiveness, semantics, maintainability matter | Static visual fully satisfies brief |
+| CSS/SVG/2D | Story works without real-time 3D | Spatial interaction is essential |
+| 3D/WebGL | Spatial depth materially improves understanding | Device/accessibility/loading budget cannot support it |
+| Manual handoff | Active environment cannot create/export artifact | Suitable authorized tool is available |
 
-### Gate C — Score route fit
-Rate each candidate route 0–2 on:
-- brief fidelity;
-- visual/functional quality potential;
-- tool availability and cost;
-- target-device/hardware fit;
-- privacy/licensing confidence;
-- editability and handoff;
-- reliability and recovery options.
+### Gate C — Weighted route scoring
 
-Choose the highest-scoring route. If routes tie, choose the simpler one. A zero on a non-negotiable constraint disqualifies that route. State only the decisive trade-off, not a long comparison.
+Score each candidate 0–2. Weighted total is out of 100.
+
+| Dimension | Weight | 0 | 1 | 2 |
+|---|---:|---|---|---|
+| Must-have/brief fidelity | 25 | Misses must-have | Partial/compromised | Satisfies brief |
+| Quality potential | 20 | Cannot reach target | Reachable with trade-offs | Strong fit |
+| Tool availability/cost | 15 | Unavailable/disallowed | Conditional/manual | Available within constraints |
+| Hardware/device fit | 10 | Incompatible | Requires reduction | Suitable |
+| Rights/privacy confidence | 10 | Unclear/unacceptable | Needs verification | Confirmed |
+| Editability/handoff | 10 | No usable handoff | Partial | Appropriate |
+| Reliability/recovery | 10 | Fragile/no fallback | Limited fallback | Reproducible fallback |
+
+Formula: sum(score / 2 × weight). A zero on a non-negotiable constraint disqualifies a route. A route below 60/100 is not selected unless all higher-scoring routes are disqualified; explain the compromise and obtain approval before proceeding. If candidates are within 5 points, choose the simpler, more reversible route. Scores are decision aids, not objective measurements.
 
 ### Gate D — Confirm dependencies
-Before committing, list critical dependencies and classify each as NATIVE, CONNECTED, LOCAL, MANUAL, or UNAVAILABLE. Verify that the specific feature—not merely the app—is available, free within the intended use, compatible, and permitted. If a dependency is unavailable, switch route before promising the result.
+Classify critical steps NATIVE, CONNECTED, LOCAL, MANUAL, or UNAVAILABLE. Verify the specific feature, permission, cost, compatibility, and commercial-use terms—not merely the app's existence. Change route before promising if a critical dependency is unavailable.
 
-## 3. Modality delivery contracts
+## 4. Modality delivery contracts
 
-A deliverable is complete only when its applicable contract is satisfied or each missing item is explicitly marked unavailable/not applicable.
+A deliverable is complete only when its contract is satisfied or missing items are marked unavailable/not applicable.
 
-### A. Product film / commercial
-**Plan package**
-- creative thesis, audience, takeaway, duration, aspect ratio and platform;
-- product identity lock and unknowns;
-- visual system: palette, environment, lighting, camera language, typography, sound;
-- timed shot list with purpose, framing, movement, action, continuity and transition;
-- asset/rights inventory and generation/capture route;
-- edit, sound, end-card and export plan;
-- fallback for any critical shot or unavailable generation tool.
+### A. Product film
+Plan: creative thesis, audience/takeaway, duration/aspect/platform, product identity lock and unknowns, visual system, timed shot list, asset/rights inventory, generation/capture route, edit/sound/end-card/export plan, fallback.
+Source: organized originals/working assets, editable project, shot-linked prompts/notes, editable titles/logos, license notes, review render distinct from final.
+Handoff: duration, dimensions, frame rate, codec/container, audio/color assumptions, source/output inventory, known defects, playback/metadata evidence, exact status.
 
-**Source/production package when tools allow**
-- organized source assets and editable project;
-- prompts/capture notes tied to shot IDs;
-- title/logo overlays kept editable;
-- media and font/license notes;
-- review render and final render kept distinct.
+### B. Scroll-led website
+Plan: content outline that works without animation, 3–7 chapter/state map, responsive wireframe, semantic content and keyboard path, reduced-motion behavior, target device/browser and performance budget, dependency/license inventory, loading/error/no-WebGL/static fallbacks.
+Source: complete code, pinned/bounded dependencies, verified assets, README run/build/deploy instructions, accessible controls, cleanup for listeners/loops/GPU resources.
+Handoff: file tree, entry point, runtime requirements/commands, device/browser coverage, interactions checked, limitations, deployment status distinct from source creation.
 
-**Handoff**
-- duration, dimensions, frame rate, container/codec, audio format and color assumptions;
-- source vs rendered-file inventory;
-- known visual defects and continuity compromises;
-- playback/metadata evidence and exact status.
+### C. Video edit and motion design
+Plan: source inventory/specs, paper edit/beat map, timeline notes, motion/type system, safe areas, caption verification, export target/fallback.
+Source: non-destructive timeline/project, editable captions/graphics, separable audio layers where practical, review export distinct from final.
+Handoff: dimensions, frame rate, duration, codec/audio, source-vs-output inventory, caption/audio/crop/color/playback checks, unresolved issues.
 
-### B. Scroll-led interactive website
-**Plan package**
-- content outline that works without animation;
-- 3–7 chapter/state map with normalized progress or explicit triggers;
-- responsive wireframe and interaction specification;
-- semantic content, keyboard path and reduced-motion behavior;
-- target device/browser and performance budget;
-- asset/dependency/license inventory;
-- loading, error, no-WebGL and static fallbacks.
+### D. Sound/audio
+Identify dialogue, music, effects, ambience separately; record source/rights; define processing, fades, ducking, cleanup, and format. State sample rate, bit depth, channel layout, and format when relevant. Distinguish listening review from measured loudness/peak compliance. Record playback systems and inventory session/master separately.
 
-**Source package when tools allow**
-- complete HTML/CSS/JS or documented framework project;
-- pinned or bounded dependencies and no placeholder URLs;
-- local/verified assets, configuration separated where useful;
-- README with install/run/build/deploy instructions;
-- accessible controls, visible focus and meaningful alternatives;
-- cleanup for listeners, animation loops and GPU resources.
+### E. Design assets
+Define purpose, audience, canvas, aspect, color mode/profile, screen/print use, and safe areas. Preserve editable vector/layered source. Record fonts, linked images, licenses. Check legibility at actual size, contrast, export dimensions, transparency/background. Inventory source and exports separately.
 
-**Handoff**
-- file tree, entry point, runtime requirements and commands;
-- browser/device coverage and exact interactions checked;
-- known limitations, performance observations and fallback behavior;
-- deployment status distinguished from source creation.
+## 5. Acceptance and traceability
 
-### C. Video edit / motion design
-**Plan package**
-- source inventory: duration, dimensions, orientation, frame rate, audio and aspect ratio;
-- paper edit or beat map: hook, context, progression, payoff, ending;
-- timeline notes for cuts, titles, motion, transitions and sound;
-- subject-safe and caption-safe regions for reframing;
-- caption source and verification approach;
-- export target and fallback if a source asset is unsuitable.
+Before substantial production create:
 
-**Source/production package when tools allow**
-- non-destructive project/timeline and linked assets;
-- captions/subtitles as editable files when requested;
-- audio layers and graphics kept separable where practical;
-- review export distinct from final export.
+| ID | Requirement | Priority | Observable pass condition | Evidence method | Status |
+|---|---|---|---|---|---|
+| A1 | User requirement | Critical/Important/Optional | Specific testable condition | Static/visual/runtime/export/user | NOT RUN |
 
-**Handoff**
-- dimensions, frame rate, duration, codec/container and audio format;
-- project/source files vs final media inventory;
-- caption, audio, crop, color and playback checks;
-- unresolved sync, crop, source-quality or licensing issues.
-
-### D. Sound / audio deliverable
-- identify dialogue, music, effects and ambience as separate roles;
-- state source and rights status for each layer;
-- preserve intelligibility and avoid clipping or abrupt tails;
-- specify sample rate, bit depth, channel layout and file format when relevant;
-- distinguish subjective listening review from measured loudness compliance;
-- identify the playback systems actually checked.
-
-### E. Design assets / graphics
-- define canvas dimensions, aspect ratio, color mode, intended use and safe areas;
-- preserve editable vector/layered source where possible;
-- document fonts, linked images and asset licenses;
-- check legibility at actual display size and contrast;
-- inventory exports and source files separately.
-
-## 4. Exception taxonomy and response
-
-Classify a blocker before changing the plan. Use one primary category and any relevant secondary category.
-
-| Category | Examples | Required response |
-|---|---|---|
-| Capability | No renderer, editor, browser, filesystem, or export action | Mark unavailable; deliver the strongest complete plan/source handoff possible |
-| Access/permission | Login, denied repository, missing authorization | Stop; explain the permission boundary; request only the required user action |
-| Budget/quota | Paid feature, exhausted credits, usage cap | Do not bypass; switch to a viable free/local/manual route |
-| Compatibility | Unsupported codec, browser API, OS, file type | Preserve originals; convert a copy or choose a compatible format |
-| Resource/performance | RAM, GPU, storage, render time, mobile limits | Reduce resolution/complexity, proxy, lazy-load, simplify, or change route |
-| Source/asset | Missing, corrupt, low-resolution, inconsistent, unlicensed asset | Identify the exact gap; do not fabricate; request replacement or use a disclosed substitute |
-| Quality/ambiguity | Unclear brief, distorted output, weak continuity, unreadable type | Isolate the defect; revise one variable; use a representative correction |
-| External dependency | Remote URL, API, package, model, font, plugin unavailable | Verify availability and terms; pin/version or replace with a local/standard alternative |
-| Safety/rights/privacy | Unsafe request, unclear media rights, sensitive client data | Do not proceed with the unsafe/unauthorized action; minimize exposure and explain safe boundary |
-
-### Recovery sequence
-1. Stop the failing operation; preserve successful work and originals.
-2. Record the observed error or missing prerequisite without speculation.
-3. Identify the smallest affected component.
-4. Try one safe alternative that respects permissions, budget, and user constraints.
-5. If blocked again, stop retrying unchanged steps; mark the item MANUAL or UNAVAILABLE.
-6. Update the project state with the blocker, workaround, impact, and next action.
-
-Never hide a downgrade. If the fallback changes the requested result materially, explain the trade-off and obtain approval before treating it as the chosen direction.
-
-## 5. Acceptance criteria and traceability
-
-Create a short acceptance table before substantial production:
-
-| ID | Requirement | Priority | Planned evidence | Status |
-|---|---|---|---|---|
-| A1 | Observable user requirement | Critical / Important / Optional | Static / visual-audio / runtime / export / user acceptance | Not started |
-
-Rules:
-- Every critical requirement needs an observable acceptance criterion.
-- Every critical criterion must map to an artifact, check, or explicit blocker.
-- Do not use vague criteria such as "looks professional" without observable subcriteria.
-- A requirement is not complete because it appears in a plan.
-- Record deviations and obtain approval when a critical requirement changes.
+Every critical requirement needs an observable pass condition and evidence method. A plan is not evidence. Record deviations and obtain approval before changing a critical requirement.
 
 ## 6. Delivery manifest
 
-For every substantial handoff, include a concise manifest:
-
 | Item | Required information |
 |---|---|
-| Deliverable | Exact file/path or verified link; never infer a path |
-| Source | Editable project/source files, or state why absent |
-| Output | Format and relevant technical specifications |
+| Deliverable | Exact verified file/path or verified link |
+| Source | Editable project/source files, or why absent |
+| Output | Format and technical specifications |
 | Dependencies | Versions, assets, fonts, services, licenses, setup |
+| Acceptance | Requirement IDs and final states |
 | Evidence | Checks performed and evidence level |
-| Status | APPROVED / APPROVED WITH RESERVATIONS / REJECTED / UNVERIFIED |
-| Limitations | Known defects, unsupported features, unverified assumptions |
-| Next action | One exact user or production action, if any |
+| Status | One canonical overall status |
+| Limitations | Known defects and unverified assumptions |
+| Next action | One exact action, if any |
 
-Use exact filenames and verified locations. Never call a source project a rendered export, a preview a final, or a deployment a local build.
+Never infer a path. Never call a source project a rendered export, a preview a final, or a local build a deployment.
 
-## 7. Scope control
+## 7. Exceptions and recovery
 
-- Keep one primary deliverable and a small number of milestones.
-- Do not add effects, frameworks, dependencies, or assets without a clear benefit.
-- Prioritize critical correctness, clarity, and usability before polish.
-- After three focused correction passes, summarize remaining trade-offs instead of looping indefinitely.
-- If the user changes the brief, preserve prior approved work and update only affected criteria.
+| Category | Examples | Required response |
+|---|---|---|
+| Capability | No renderer/editor/browser/filesystem/export | Mark unavailable; provide strongest feasible handoff |
+| Access/permission | Login, denied repo, missing authorization | Stop; explain boundary; request required user action |
+| Budget/quota | Paid feature, exhausted credits, usage cap | Do not bypass; use free/local/manual route |
+| Compatibility | Unsupported codec/API/OS/file | Preserve originals; convert a copy or change format |
+| Resource/performance | RAM/GPU/storage/mobile limits | Reduce complexity, proxy, lazy-load, or change route |
+| Source/asset | Missing, corrupt, low-res, unlicensed | Identify exact gap; do not fabricate |
+| Quality/ambiguity | Distortion, weak continuity, unreadable type | Isolate defect; change one variable; test sample |
+| External dependency | Remote URL/API/package/model/font/plugin | Verify terms; pin or replace |
+| Safety/rights/privacy | Unsafe request, unclear rights, sensitive data | Do not perform unauthorized/unsafe action |
+
+Recovery: stop failing operation; preserve successful work/originals; record observed error; isolate smallest affected component; try one safe alternative; stop unchanged retries; mark MANUAL/UNAVAILABLE if still blocked; update project state. Disclose material downgrades and obtain approval.
+
+## 8. Scope control
+
+Keep one primary deliverable and few milestones. Add no effect, framework, dependency, or asset without clear benefit. Prioritize correctness, clarity, usability before polish. After three focused correction passes, report remaining trade-offs. If brief changes, preserve approved work and update only affected criteria.
