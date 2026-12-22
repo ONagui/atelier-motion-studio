@@ -47,7 +47,7 @@ Run from the repository root:
 - `python3 scripts/new_project.py \"Project Name\" --type motion-graphics`
 - `python3 scripts/project_audit.py ./project-name`
 
-## Versioning
+## Automated checks\n\nGitHub Actions runs the structural audit and Python scaffold tests on pushes and pull requests to `main`. The local equivalents are `python3 scripts/skill_audit.py` and `python3 -m unittest discover -s tests -v`. These checks validate repository structure and scaffold behavior only; they do not validate creative quality, runtime rendering, accessibility, or external tool behavior.\n\n## Versioning
 
 Current architecture revision: `1.1.0` (2026-12-22). See `CHANGELOG.md` for the revision summary.
 
