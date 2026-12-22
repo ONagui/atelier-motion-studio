@@ -16,6 +16,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SKILL = ROOT / "SKILL.md"
 REQUIRED_FILES = (
     "README.md",
+    "CHANGELOG.md",
     "references/decision-and-delivery-framework.md",
     "references/free-toolchain.md",
     "references/quality-lab.md",
