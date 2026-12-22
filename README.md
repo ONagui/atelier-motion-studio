@@ -2,17 +2,9 @@
 
 A capability-aware creative-production system for product films, interactive scroll websites, video editing, motion graphics, sound design, and graphic assets.
 
-## Important: Claude Free compatibility
+## Claude setup
 
-Custom Skills uploaded to Claude.ai are documented for eligible paid plans, not the Free plan. Claude Projects are available to Free users, subject to current account limits. The recommended Free workflow is therefore:
-
-1. Create a Claude Project named **Atelier Motion Studio**.
-2. Paste the contents of `templates/claude-project-instructions.md` into Project Instructions.
-3. Add `SKILL.md` and follow the exact core-reference list in `references/claude-free-workflow.md`; add only the modality-specific files needed.
-4. Start a new chat inside that Project and follow the instructions' knowledge-file order.
-5. Run the prompts in `references/test-suite.md` as Skill acceptance exercises.
-
-Check Anthropic's current Help Center before relying on plan-specific limits; availability can change.
+See `references/claude-free-workflow.md` for the current Custom Skill upload and Claude Project workflows. The plan/feature snapshot was checked against Anthropic's official Help Center on 2026-12-22; re-check those links before relying on limits or interface labels.
 
 ## What it covers
 
@@ -27,10 +19,11 @@ Check Anthropic's current Help Center before relying on plan-specific limits; av
 
 - `SKILL.md` — core operating instructions.
 - `CHANGELOG.md` — architecture revision history.
+- `LICENSE` — MIT license for repository code and documentation; third-party assets retain their own terms.
 - `references/` — decision framework, production playbooks, advanced craft standards, free-toolchain, Free-plan setup, test suite, and QA criteria.
 - `templates/` — creative brief, project state, and Claude Project Instructions.
-- `scripts/new_project.py` — creates a non-destructive, modality-aware scaffold (`--type product-film|scroll-web|video-edit|motion-graphics|sound|graphic-asset|hybrid`).
-- `scripts/project_audit.py` — checks common structure, modality-specific files, and acceptance/manifest sections.
+- `scripts/new_project.py` — creates a non-destructive, modality-aware scaffold (`--type product-film|scroll-web|video-edit|motion-graphics|sound|graphic-asset|hybrid`); hybrid projects accept repeated `--secondary` options.
+- `scripts/project_audit.py` — requires a populated critical criterion and, when delivery is marked complete, real final-output and QA manifest fields.
 - `scripts/skill_audit.py` — checks required files, frontmatter, and repository-relative references.
 
 ## Installing as a Custom Skill
@@ -53,7 +46,7 @@ GitHub Actions runs the structural audit and Python scaffold tests on pushes and
 
 ## Versioning
 
-Current architecture revision: `1.1.0` (2026-12-22). See `CHANGELOG.md` for the revision summary.
+Current architecture revision: `1.2.0` (2026-12-22). See `CHANGELOG.md` for the revision summary.
 
 ## Principles
 
