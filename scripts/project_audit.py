@@ -57,6 +57,14 @@ def main() -> int:
             problems.append("PROJECT_STATE.md missing acceptance/traceability section")
         if "| ID | Requirement | Priority | Observable pass condition | Evidence method | Status |" not in state:
             problems.append("PROJECT_STATE.md missing required acceptance table schema")
+        acceptance_lines = state.split("## Acceptance criteria and traceability", 1)[-1].split("## ", 1)[0].splitlines()
+        populated_criteria = [
+            line for line in acceptance_lines
+            if line.startswith("| A") and line.count("|") >= 7
+            and any(cell.strip() for cell in line.strip("|").split("|")[1:4])
+        ]
+        if not populated_criteria:
+            problems.append("PROJECT_STATE.md has no populated acceptance criterion row")
         if "## Delivery manifest" not in state:
             problems.append("PROJECT_STATE.md missing delivery manifest section")
 
