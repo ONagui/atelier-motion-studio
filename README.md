@@ -36,6 +36,20 @@ Check Anthropic's current Help Center before relying on plan-specific limits; av
 
 For accounts where Claude.ai custom Skills are available, package the Skill folder with `SKILL.md` at its root and include only the supporting `references/`, `templates/`, and `scripts/` needed at runtime. Keep this repository README outside the uploaded Skill folder. Check Anthropic's current documentation for exact upload and plan requirements.
 
-## Architecture and validation\n\nThe decision framework is the single source of truth for instruction precedence, route scoring, evidence levels, overall QA statuses, acceptance traceability, and delivery manifests. The playbooks provide modality-specific procedures; the Quality Lab provides checklists without redefining status rules. The scripts perform static structural checks only and do not prove creative quality, runtime correctness, accessibility, or export validity.\n\nRun from the repository root:\n\n- `python3 scripts/skill_audit.py`\n- `python3 scripts/new_project.py \"Project Name\" --type motion-graphics`\n- `python3 scripts/project_audit.py ./project-name`\n\n## Versioning\n\nCurrent architecture revision: `1.1.0` (2026-12-22). See `CHANGELOG.md` for the revision summary.\n\n## Principles
+## Architecture and validation
+
+The decision framework is the single source of truth for instruction precedence, route scoring, evidence levels, overall QA statuses, acceptance traceability, and delivery manifests. The playbooks provide modality-specific procedures; the Quality Lab provides checklists without redefining status rules. The scripts perform static structural checks only and do not prove creative quality, runtime correctness, accessibility, or export validity.
+
+Run from the repository root:
+
+- `python3 scripts/skill_audit.py`
+- `python3 scripts/new_project.py \"Project Name\" --type motion-graphics`
+- `python3 scripts/project_audit.py ./project-name`
+
+## Versioning
+
+Current architecture revision: `1.1.0` (2026-12-22). See `CHANGELOG.md` for the revision summary.
+
+## Principles
 
 Free-first, capability-aware, hardware-aware, rights-respecting, traceable, and honest about what was actually created and inspected. A strong instruction set improves consistency but cannot unlock tools or capabilities that the active assistant environment does not expose.
