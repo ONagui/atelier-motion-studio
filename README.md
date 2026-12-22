@@ -23,7 +23,7 @@ See `references/claude-free-workflow.md` for the current Custom Skill upload and
 - `references/` — decision framework, production playbooks, advanced craft standards, free-toolchain, Claude setup, test suite, and QA criteria.
 - `templates/` — creative brief, project state, and Claude Project Instructions.
 - `scripts/new_project.py` — creates a non-destructive, modality-aware scaffold (`--type product-film|scroll-web|video-edit|motion-graphics|sound|graphic-asset|hybrid`); hybrid projects accept repeated `--secondary` options.
-- `scripts/project_audit.py` — requires a populated critical criterion and, when delivery is marked complete, real final-output and QA manifest fields.
+- `scripts/project_audit.py` — checks primary and declared secondary workstream files, requires a populated critical criterion, and validates final-output and QA manifest fields when delivery is marked complete.
 - `scripts/skill_audit.py` — checks required files, frontmatter, and repository-relative references.
 
 ## Installing as a Custom Skill
