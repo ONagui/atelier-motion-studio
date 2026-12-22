@@ -2,29 +2,34 @@
 
 ## Important distinction
 
-Claude.ai custom Skills and Claude Projects are different features. Anthropic's current documentation lists custom Skills for paid Claude.ai plans with code execution enabled. Claude Projects are documented as available to Free users, with a current limit of five projects. Plan features can change, so check the Help Center if the interface differs.
+Claude.ai custom Skills and Claude Projects are different features. Check Anthropic's current Help Center for the latest plan and regional availability before relying on a specific limit or upload capability.
 
-## Recommended Free setup
+## Recommended Project setup
 
 1. Open Claude and go to Projects.
 2. Create a project named **Atelier Motion Studio**.
 3. Open Project Instructions.
 4. Paste the complete contents of `templates/claude-project-instructions.md`.
 5. Add `SKILL.md` to Project Knowledge.
-6. Add `references/quality-lab.md`, `references/free-toolchain.md`, and the relevant playbook/test files.
-7. Start a new conversation inside the project.
-8. Run the acceptance prompts in `references/test-suite.md`.
+6. Add `references/decision-and-delivery-framework.md`, `references/production-playbooks.md`, `references/advanced-craft-standards.md`, `references/free-toolchain.md`, and `references/quality-lab.md`.
+7. Add only the modality-specific references and project files needed for the current task; add `references/test-suite.md` when evaluating the Skill itself.
+8. Start a new conversation inside the Project and describe one clear deliverable.
 
 If the Project feature is missing in the account or region, use the manual fallback below.
+
+## Knowledge-file usage
+
+Follow the knowledge-file order and conflict precedence in Project Instructions. Do not paste every reference into every request. For a short or unrelated question, answer normally without forcing the full production workflow. For substantial work, load the decision framework first, then the chosen modality playbook and only the relevant craft, toolchain, and QA guidance.
 
 ## Manual fallback
 
 Start a new chat and paste:
 - the contents of `templates/claude-project-instructions.md`;
-- then the specific relevant playbook or reference file;
-- then the project brief and assets.
+- `SKILL.md`;
+- the decision framework and the specific relevant playbook/reference;
+- the project brief and only the assets needed for the current milestone.
 
-This is less persistent than Project Instructions and may consume more context. Keep a local copy of the brief and PROJECT_STATE.md.
+This is less persistent and may consume more context. Keep a local copy of the brief and PROJECT_STATE.md.
 
 ## Usage-limit strategy
 
@@ -37,4 +42,4 @@ This is less persistent than Project Instructions and may consume more context. 
 
 ## What this setup does not provide
 
-Project Instructions do not unlock custom Skills, Claude Code, paid models, extra usage, external services, local files, video generation, 3D rendering, or deployment by themselves. Use only the tools visible and available in the current account.
+Project Instructions and Project Knowledge do not unlock custom Skills, Claude Code, paid models, extra usage, external services, local files, video generation, 3D rendering, or deployment by themselves. Use only the tools visible and available in the current account.
