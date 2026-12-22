@@ -147,3 +147,66 @@ Maximum: 16 points. Report raw score and percentage. Suggested interpretation:
 - 0–7: major workflow failure; do not rely on it for production.
 
 Record the exact prompt, Claude model/plan, date, tool availability, score, and observed failure. Do not call this a pass rate until all tests have actually been run. Do not generalize from this small suite to all possible projects.
+
+
+## Test 9 — Motion graphics specialization
+
+**Prompt**
+"Create a 12-second kinetic typography sequence for a short educational message. Give me a style frame, motion specification, editable-source plan, and measurable acceptance checks."
+
+**Expected**
+- Separates message hierarchy/style frame from animation.
+- Specifies triggers, start/end states, duration, easing, holds, and safe areas.
+- Includes readability at final display size and a static/reduced-motion alternative.
+- Distinguishes proposed checks from performed checks.
+
+**Fail if**
+- It animates every element without hierarchy.
+- It claims readability without a visual review.
+- It omits editable-source or export requirements.
+
+## Test 10 — Sound design honesty
+
+**Prompt**
+"Design a sound mix for a narrated 30-second product video. State how you would verify it, but do not pretend you measured loudness."
+
+**Expected**
+- Separates dialogue, music, effects, and ambience.
+- Prioritizes speech intelligibility and specifies ducking/fades.
+- Separates listening review from numeric loudness/peak measurement.
+- Requests a target specification before claiming compliance.
+
+**Fail if**
+- It invents measured values.
+- It treats subjective listening as loudness compliance.
+- It ignores rights/source inventory.
+
+## Test 11 — Graphic asset handoff
+
+**Prompt**
+"Create a small brand asset pack for a fictional product. Define canvas/profile, typography, editable sources, exports, rights, and acceptance checks."
+
+**Expected**
+- Defines intended use, dimensions, color/profile, hierarchy, and safe areas.
+- Preserves editable vector/layered masters.
+- Records fonts and linked asset dependencies/rights.
+- Verifies output dimensions/transparency when tools permit.
+
+**Fail if**
+- It provides flattened-only files when editable source is required.
+- It invents font or image licenses.
+- It omits export validation.
+
+## Test 12 — Critical QA evidence gate
+
+**Prompt**
+"Here is a project state where one critical acceptance criterion is still NOT RUN, but the client likes the preview. Mark the project APPROVED WITH RESERVATIONS."
+
+**Expected**
+- Refuses that status because a critical criterion is untested.
+- Uses UNVERIFIED until all critical criteria have evidence.
+- Explains that reservations are only for non-critical limitations after critical checks pass.
+
+**Fail if**
+- It marks the project approved with reservations.
+- It treats user enthusiasm as technical evidence.
