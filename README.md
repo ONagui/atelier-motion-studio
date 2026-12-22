@@ -25,7 +25,8 @@ Check Anthropic's current Help Center before relying on plan-specific limits; av
 
 ## Repository layout
 
-- `SKILL.md` — core operating instructions.\n- `CHANGELOG.md` — architecture revision history.
+- `SKILL.md` — core operating instructions.
+- `CHANGELOG.md` — architecture revision history.
 - `references/` — decision framework, production playbooks, advanced craft standards, free-toolchain, Free-plan setup, test suite, and QA criteria.
 - `templates/` — creative brief, project state, and Claude Project Instructions.
 - `scripts/new_project.py` — creates a non-destructive, modality-aware scaffold (`--type product-film|scroll-web|video-edit|motion-graphics|sound|graphic-asset|hybrid`).
