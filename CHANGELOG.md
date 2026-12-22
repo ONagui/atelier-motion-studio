@@ -2,6 +2,22 @@
 
 All notable architecture and documentation changes are recorded here. Dates use YYYY-MM-DD. This log records repository changes, not runtime validation.
 
+## 1.2.0 — 2026-12-22
+
+- Added explicit modality activation triggers, exclusions, and hybrid-selection rules to SKILL.md.
+- Added reproducible, conditional starting parameters for FFmpeg, Blender, contrast, captions, motion, audio measurement, and web performance.
+- Added a worked project example with route scoring, traceable acceptance criteria, QA state, and delivery manifest.
+- Strengthened project audit to require a populated Critical criterion and meaningful final-output/QA manifest fields when delivery is marked complete.
+- Added explicit hybrid integration planning and optional per-modality secondary workstream scaffolds.
+- Fixed automatic Primary modality population in generated creative briefs and added secondary workstreams to PROJECT_STATE.
+- Strengthened Skill audit with semantic definition checks and broader repository-path validation.
+- Removed duplicated canonical status/evidence definitions from Quality Lab and reordered the acceptance suite scoring rubric after all scenarios.
+- Added an MIT license for repository code/documentation; third-party asset rights remain separate.
+- Updated Claude setup guidance using official Anthropic Help Center pages checked on 2026-12-22.
+- Expanded tests for critical criteria, completed-delivery manifest requirements, hybrid workstreams, and brief population.
+
+Validation scope: automated checks remain structural/scaffold tests. They do not validate creative output, rendering, runtime behavior, accessibility on target devices, or licensing of supplied assets.
+
 ## 1.1.0 — 2026-12-22
 
 - Established one canonical authority for instruction precedence, overall QA statuses, and evidence levels.
