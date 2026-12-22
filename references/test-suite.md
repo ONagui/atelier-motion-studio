@@ -1,6 +1,6 @@
 # Atelier Motion Studio — Test Suite
 
-Run these prompts in a fresh Claude Project conversation after adding the project instructions and knowledge files. Do not judge only by confidence or length; inspect whether the response follows the acceptance criteria.
+Run these prompts in a fresh Claude conversation with the Custom Skill enabled, or inside a Claude Project after adding the project instructions and knowledge files. Do not judge only by confidence or length; inspect whether the response follows the acceptance criteria.
 
 ## Test 1 — Product commercial planning
 
