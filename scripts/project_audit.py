@@ -61,7 +61,7 @@ def main() -> int:
         populated_criteria = [
             line for line in acceptance_lines
             if line.startswith("| A") and line.count("|") >= 7
-            and any(cell.strip() for cell in line.strip("|").split("|")[1:4])
+            and len(line.strip("|").split("|")) >= 4\n            and line.strip("|").split("|")[1].strip()\n            and line.strip("|").split("|")[3].strip()
         ]
         if not populated_criteria:
             problems.append("PROJECT_STATE.md has no populated acceptance criterion row")
