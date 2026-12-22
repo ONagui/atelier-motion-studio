@@ -19,6 +19,7 @@ REQUIRED_FILES = (
     "references/free-toolchain.md",
     "references/quality-lab.md",
     "references/production-playbooks.md",
+    "references/advanced-craft-standards.md",
     "references/test-suite.md",
     "references/claude-free-workflow.md",
     "templates/creative-brief.md",
