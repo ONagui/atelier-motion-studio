@@ -29,7 +29,7 @@ This is a practical selection guide, not a guarantee that every feature, asset, 
 
 ### License and version record
 
-Do not guess a license from the application name. Record the exact installed release and inspect its bundled license/about page or official repository. Common project licenses include Blender GPL-3.0-or-later, Kdenlive GPL-3.0-or-later, Audacity GPL-3.0-or-later, Inkscape GPL-3.0-or-later, and GIMP GPL-3.0-or-later; FFmpeg licensing depends on build configuration and enabled libraries. These application licenses do not grant rights to third-party assets. Verify the actual build and current license before distribution.
+Do not guess a license from the application name. Record the exact installed release and inspect its bundled license/about page or official repository; license family and version can differ by application release, distribution, and enabled build options. FFmpeg licensing in particular depends on build configuration and enabled libraries. Application licenses do not grant rights to third-party assets. Verify the actual build and current license before distribution.
 
 Official starting points:
 - Blender: https://www.blender.org/download/ and https://docs.blender.org/manual/en/latest/
