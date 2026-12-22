@@ -1,62 +1,73 @@
 #!/usr/bin/env python3
-"""Check the expected Atelier Motion Studio project structure.
+"""Static structural audit for an Atelier Motion Studio project.
 
-Usage:
-    python3 scripts/project_audit.py
-    python3 scripts/project_audit.py ./projects/my-project
-
-This checks file/folder presence only. It does not assess creative quality,
-render correctness, browser behavior, accessibility, or licensing.
+Checks structure and required planning fields only. It does not assess creative
+quality, render correctness, runtime behavior, accessibility, or licensing.
 """
 from __future__ import annotations
 
 import argparse
 from pathlib import Path
 
-REQUIRED_DIRS = (
-    "brief", "assets/originals", "assets/working",
-    "production", "output", "qa",
-)
-REQUIRED_FILES = (
-    "PROJECT_STATE.md",
-    "brief/creative-brief.md",
-    "production/storyboard.md",
-    "production/shot-list.md",
-    "production/edit-notes.md",
-    "qa/quality-report.md",
-)
-
+MODALITY_FILES = {
+    "PRODUCT_FILM": ("production/storyboard.md", "production/shot-list.md"),
+    "SCROLL_WEB": ("production/story-map.md", "production/technical-plan.md"),
+    "VIDEO_EDIT": ("production/beat-map.md", "production/edit-notes.md"),
+    "MOTION_GRAPHICS": ("production/motion-spec.md", "production/style-frame.md"),
+    "SOUND": ("production/track-map.md", "production/mix-notes.md"),
+    "GRAPHIC_ASSET": ("production/asset-register.md", "production/style-spec.md"),
+    "HYBRID": ("production/deliverable-map.md",),
+}
+COMMON_DIRS = ("brief", "assets/originals", "assets/working", "production", "output", "qa")
+COMMON_FILES = ("PROJECT_STATE.md", "brief/creative-brief.md", "qa/quality-report.md")
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("project", nargs="?", type=Path, default=Path.cwd())
     root = parser.parse_args().project.expanduser().resolve()
-
     if not root.is_dir():
-        print(f"PROJECT STRUCTURE: INVALID — folder not found: {root}")
+        print(f"PROJECT AUDIT: INVALID — folder not found: {root}")
         return 2
 
-    missing = []
-    for item in REQUIRED_DIRS:
+    state_path = root / "PROJECT_STATE.md"
+    problems: list[str] = []
+    for item in COMMON_DIRS:
         if not (root / item).is_dir():
-            missing.append(f"directory: {item}")
-    for item in REQUIRED_FILES:
+            problems.append(f"missing directory: {item}")
+    for item in COMMON_FILES:
         path = root / item
-        if not path.is_file():
-            missing.append(f"file: {item}")
-        elif path.stat().st_size == 0:
-            missing.append(f"empty file: {item}")
+        if not path.is_file() or path.stat().st_size == 0:
+            problems.append(f"missing/empty file: {item}")
 
-    if missing:
-        print("PROJECT STRUCTURE: INCOMPLETE")
-        for item in missing:
-            print(f"- Missing or invalid {item}")
+    if state_path.is_file():
+        state = state_path.read_text(encoding="utf-8")
+        modality = None
+        for line in state.splitlines():
+            if line.startswith("- Primary modality:"):
+                modality = line.split(":", 1)[1].strip().upper()
+                break
+        if modality not in MODALITY_FILES:
+            problems.append("PROJECT_STATE.md must declare a supported Primary modality")
+        else:
+            for item in MODALITY_FILES[modality]:
+                path = root / item
+                if not path.is_file() or path.stat().st_size == 0:
+                    problems.append(f"missing/empty modality file for {modality}: {item}")
+        if "## Acceptance criteria and traceability" not in state:
+            problems.append("PROJECT_STATE.md missing acceptance/traceability section")
+        if "| ID | Requirement | Priority | Observable pass condition | Evidence method | Status |" not in state:
+            problems.append("PROJECT_STATE.md missing required acceptance table schema")
+        if "## Delivery manifest" not in state:
+            problems.append("PROJECT_STATE.md missing delivery manifest section")
+
+    if problems:
+        print("PROJECT AUDIT: INCOMPLETE")
+        for problem in problems:
+            print(f"- {problem}")
         return 1
-
-    print("PROJECT STRUCTURE: OK")
-    print("Note: this checks structure only, not creative or technical quality.")
+    print("PROJECT AUDIT: STRUCTURE OK")
+    print("Static structure/schema checks only; no creative, runtime, export, accessibility, or rights validation.")
     return 0
-
 
 if __name__ == "__main__":
     raise SystemExit(main())
