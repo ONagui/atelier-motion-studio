@@ -3,8 +3,7 @@
 
 Examples:
   python3 scripts/new_project.py "Meu Comercial" --type product-film
-  python3 scripts/new_project.py "Site Interativo" --type scroll-web --parent ./projects
-  python3 scripts/new_project.py "Identidade Visual" --type graphic-asset
+  python3 scripts/new_project.py "Site + Filme" --type hybrid --secondary scroll-web --secondary product-film
 """
 from __future__ import annotations
 
@@ -14,7 +13,7 @@ import unicodedata
 from pathlib import Path
 
 MODALITIES = ("product-film", "scroll-web", "video-edit", "motion-graphics", "sound", "graphic-asset", "hybrid")
-
+SECONDARY_MODALITIES = MODALITIES[:-1]
 COMMON_DIRS = ("brief", "assets/originals", "assets/working", "production", "output", "qa")
 
 STARTERS = {
@@ -43,7 +42,8 @@ STARTERS = {
         "production/style-spec.md": "# Visual Specification\n\n- Use case:\n- Canvas/color profile:\n- Grid/hierarchy:\n- Typography:\n- Safe areas:\n- Export variants:\n",
     },
     "hybrid": {
-        "production/deliverable-map.md": "# Deliverable Map\n\n| Deliverable | Primary modality | Required source | Dependencies | Acceptance IDs |\n|---|---|---|---|---|\n",
+        "production/deliverable-map.md": "# Deliverable Map\n\n| Deliverable | Primary modality | Required source | Dependencies | Acceptance IDs | Integration owner/order |\n|---|---|---|---|---|---|\n",
+        "production/integration-plan.md": "# Hybrid Integration Plan\n\n- Primary deliverable and modality:\n- Secondary workstreams:\n- Shared assets/design constraints:\n- Cross-workstream dependencies/order:\n- Integration checkpoints:\n- End-to-end acceptance criteria:\n- Fallback if one workstream is blocked:\n",
     },
 }
 
@@ -53,7 +53,6 @@ def slugify(value: str) -> str:
     slug = re.sub(r"[^a-z0-9]+", "-", ascii_text.lower()).strip("-")
     if slug:
         return slug
-    # Preserve non-Latin names rather than collapsing every one to the same slug.
     safe = re.sub(r"[^\w-]+", "-", value.lower(), flags=re.UNICODE).strip("-_")
     return safe or "atelier-project"
 
@@ -62,9 +61,16 @@ def main() -> int:
     parser.add_argument("name", help="Human-readable project name")
     parser.add_argument("--type", choices=MODALITIES, default="product-film",
                         help="Primary project modality (default: product-film)")
+    parser.add_argument("--secondary", action="append", choices=SECONDARY_MODALITIES, default=[],
+                        help="Additional required modality for a hybrid project; may be repeated")
     parser.add_argument("--parent", type=Path, default=Path.cwd(),
                         help="Parent directory for the new project")
     args = parser.parse_args()
+
+    if args.secondary and args.type != "hybrid":
+        parser.error("--secondary can only be used with --type hybrid")
+    if len(set(args.secondary)) != len(args.secondary):
+        parser.error("secondary modalities must be unique")
 
     root = args.parent.expanduser().resolve() / slugify(args.name)
     if root.exists():
@@ -81,20 +87,28 @@ def main() -> int:
             (root / directory).mkdir(parents=True, exist_ok=True)
 
         brief_text = (brief_template.read_text(encoding="utf-8") if brief_template.is_file()
-                      else "# Creative Brief\n\n- Working title:\n")
+                      else "# Creative Brief\n\n- Working title:\n- Primary modality:\n")
         state_text = (state_template.read_text(encoding="utf-8") if state_template.is_file()
                       else "# Project State\n\n## Exact next action\n- Define the brief.\n")
 
+        primary = args.type.upper().replace("-", "_")
+        secondary = ", ".join(item.upper().replace("-", "_") for item in args.secondary) or "None"
         brief_text = brief_text.replace("- Working title:", f"- Working title: {args.name}", 1)
         brief_text = brief_text.replace("- Deliverable type:", f"- Deliverable type: {args.type}", 1)
+        brief_text = brief_text.replace("- Primary modality: PRODUCT_FILM / SCROLL_WEB / VIDEO_EDIT / MOTION_GRAPHICS / SOUND / GRAPHIC_ASSET / HYBRID",
+                                        f"- Primary modality: {primary}", 1)
+        brief_text = brief_text.replace("- Primary modality:", f"- Primary modality: {primary}", 1) if "- Primary modality:" in brief_text and f"- Primary modality: {primary}" not in brief_text else brief_text
+
         state_lines = []
         for line in state_text.splitlines():
             if line.startswith("- Project:"):
                 line = f"- Project: {args.name}"
             elif line.startswith("- Primary modality:"):
-                line = f"- Primary modality: {args.type.upper().replace(chr(45), chr(95))}"
+                line = f"- Primary modality: {primary}"
+            elif line.startswith("- Secondary workstreams:"):
+                line = f"- Secondary workstreams: {secondary}"
             state_lines.append(line)
-        state_text = chr(10).join(state_lines) + chr(10)
+        state_text = "\n".join(state_lines) + "\n"
 
         (root / "brief" / "creative-brief.md").write_text(brief_text, encoding="utf-8")
         (root / "PROJECT_STATE.md").write_text(state_text, encoding="utf-8")
@@ -102,18 +116,27 @@ def main() -> int:
             target = root / relative
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_text(content, encoding="utf-8")
+
+        for modality in args.secondary:
+            for relative, content in STARTERS[modality].items():
+                filename = Path(relative).name
+                target = root / "production" / "streams" / modality / filename
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_text(content, encoding="utf-8")
+
         (root / "qa" / "quality-report.md").write_text(
             "# Quality Report\n\n- Overall status: UNVERIFIED\n- Critical checks: NOT RUN\n- Evidence: none\n- Known issues: not yet assessed\n",
             encoding="utf-8")
     except Exception:
-        # Do not leave a misleading partial scaffold without reporting it.
         print(f"Scaffold creation failed. Inspect partial directory before retrying: {root}")
         raise
 
     print(f"Created {args.type} project scaffold: {root}")
+    if args.type == "hybrid" and not args.secondary:
+        print("WARNING: no secondary workstreams supplied; add them to the deliverable map and create their production streams.")
     if missing_templates:
         print("WARNING: template(s) missing; fallback starter content was used: " + ", ".join(missing_templates))
-    print("Original asset folder is empty. No renders or QA checks have been performed.")
+    print("Primary modality is filled in the brief and state. Original asset folder is empty; no renders or QA checks have been performed.")
     return 0
 
 if __name__ == "__main__":
