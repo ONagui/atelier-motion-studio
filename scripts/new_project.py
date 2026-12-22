@@ -51,7 +51,7 @@ def main() -> int:
         state_text = "# Project State\n\n## Exact next action\n- Define the brief.\n"
 
     (root / "brief" / "creative-brief.md").write_text(
-        brief_text.replace("## Project identity", "## Project identity\n- Working title: " + args.name, 1),
+        brief_text.replace("- Working title:", "- Working title: " + args.name, 1),
         encoding="utf-8",
     )
     (root / "PROJECT_STATE.md").write_text(state_text, encoding="utf-8")
