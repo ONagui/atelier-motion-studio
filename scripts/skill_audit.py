@@ -26,6 +26,7 @@ REQUIRED_FILES = (
     "templates/claude-project-instructions.md",
     "scripts/new_project.py",
     "scripts/project_audit.py",
+    "scripts/skill_audit.py",
 )
 
 
