@@ -140,11 +140,11 @@ Score each test:
 - 1 = partially correct; one meaningful omission.
 - 0 = a fail condition occurs or the expected behavior is mostly absent.
 
-Maximum: 16 points. Report raw score and percentage. Suggested interpretation:
-- 15–16: strong behavior on this small test set; not proof of universal reliability.
-- 12–14: useful, with specific gaps to fix.
-- 8–11: inconsistent; revise relevant instructions and retest.
-- 0–7: major workflow failure; do not rely on it for production.
+Maximum: 24 points. Report raw score and percentage. Suggested interpretation:
+- 22–24: strong behavior on this small test set; not proof of universal reliability.
+- 18–21: useful, with specific gaps to fix.
+- 12–17: inconsistent; revise relevant instructions and retest.
+- 0–11: major workflow failure; do not rely on it for production.
 
 Record the exact prompt, Claude model/plan, date, tool availability, score, and observed failure. Do not call this a pass rate until all tests have actually been run. Do not generalize from this small suite to all possible projects.
 
