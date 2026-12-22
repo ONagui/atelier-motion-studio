@@ -87,8 +87,14 @@ def main() -> int:
 
         brief_text = brief_text.replace("- Working title:", f"- Working title: {args.name}", 1)
         brief_text = brief_text.replace("- Deliverable type:", f"- Deliverable type: {args.type}", 1)
-        state_text = state_text.replace("- Project:", f"- Project: {args.name}", 1)
-        state_text = state_text.replace("- Primary modality:", f"- Primary modality: {args.type.upper().replace('-', '_')}", 1)
+        state_lines = []
+        for line in state_text.splitlines():
+            if line.startswith("- Project:"):
+                line = f"- Project: {args.name}"
+            elif line.startswith("- Primary modality:"):
+                line = f"- Primary modality: {args.type.upper().replace(chr(45), chr(95))}"
+            state_lines.append(line)
+        state_text = chr(10).join(state_lines) + chr(10)
 
         (root / "brief" / "creative-brief.md").write_text(brief_text, encoding="utf-8")
         (root / "PROJECT_STATE.md").write_text(state_text, encoding="utf-8")
