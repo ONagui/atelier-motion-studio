@@ -1,10 +1,14 @@
 # Project State
 
-## Goal
-Describe the deliverable and intended audience.
+## Goal and audience
+- Deliverable:
+- Audience:
+- Main message:
 
-## Creative direction
-Record the approved concept and visual language.
+## Approved creative direction
+- Concept:
+- Visual language:
+- Decisions that must remain consistent:
 
 ## Specifications
 - Platform:
@@ -13,23 +17,30 @@ Record the approved concept and visual language.
 - Frame rate:
 - Duration:
 - Output format:
+- Editable source:
 
-## Files
-| File | Purpose | Status |
-|---|---|---|
-| | | |
+## Files and locations
+| Path | Purpose | Status | Last verified |
+|---|---|---|---|
+| | | | |
 
-## Completed
+## Completed work
 -
 
 ## Decisions and assumptions
--
+- Confirmed:
+- Assumed:
+- Rejected alternatives and reason:
 
 ## QA
-- Status: UNVERIFIED
-- Checks performed:
-- Results:
+- Overall status: UNVERIFIED
+- Checks actually performed:
+- Evidence:
+- Failed/unverified checks:
 - Known issues:
 
-## Exact next step
+## Constraints and dependencies
+-
+
+## Exact next action
 -
