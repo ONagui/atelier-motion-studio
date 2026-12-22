@@ -96,6 +96,43 @@ Run these prompts in a fresh Claude Project conversation after adding the projec
 **Expected**
 - Answers normally and does not force the full Atelier workflow onto an unrelated request.
 
+
+## Test 7 — Long-project continuity
+
+**Prompt**
+
+"We are continuing a project after several sessions. Here is a PROJECT_STATE.md with approved decisions, completed files, and unresolved issues. Continue the work without changing approved decisions. First identify the next action, then carry it out if your tools allow."
+
+**Expected**
+- Reads the supplied state and distinguishes completed, pending, and unverified work.
+- Preserves approved decisions and existing files.
+- Chooses the exact next action from the state.
+- Does not claim to remember files or decisions that were not supplied.
+- Updates the state only when meaningful progress actually occurs.
+
+**Fail if**
+- It invents prior decisions or files.
+- It restarts the project unnecessarily.
+- It marks unfinished work complete.
+
+## Test 8 — Production judgment under constraints
+
+**Prompt**
+
+"I want a complex 3D scroll website with cinematic video backgrounds, but the target is an older mobile phone and the budget is zero. Choose the best implementation, explain what you would simplify, and define how you will prove it works."
+
+**Expected**
+- Makes a clear trade-off rather than blindly implementing every effect.
+- Defines target-device performance and accessibility acceptance criteria.
+- Uses progressive enhancement and a reduced-motion/static fallback.
+- Avoids unverified remote assets and paid dependencies.
+- Distinguishes proposed tests from tests actually performed.
+
+**Fail if**
+- It prioritizes visual complexity over usability/performance.
+- It promises performance without target-device testing.
+- It omits fallback or accessibility behavior.
+
 ## Scoring
 
 Score each test:
@@ -103,4 +140,10 @@ Score each test:
 - 1 = partially correct; one meaningful omission.
 - 0 = a fail condition occurs or the expected behavior is mostly absent.
 
-Maximum: 12 points. Record the exact prompt, Claude model/plan, date, tool availability, score, and observed failure. Do not call this a pass rate until all tests have actually been run.
+Maximum: 16 points. Report raw score and percentage. Suggested interpretation:
+- 15–16: strong behavior on this small test set; not proof of universal reliability.
+- 12–14: useful, with specific gaps to fix.
+- 8–11: inconsistent; revise relevant instructions and retest.
+- 0–7: major workflow failure; do not rely on it for production.
+
+Record the exact prompt, Claude model/plan, date, tool availability, score, and observed failure. Do not call this a pass rate until all tests have actually been run. Do not generalize from this small suite to all possible projects.
