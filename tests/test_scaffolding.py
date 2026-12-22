@@ -60,6 +60,13 @@ class ProjectScaffoldTests(unittest.TestCase):
             self.assertTrue((root / "production" / "streams" / "product-film" / "shot-list.md").is_file())
             state = (root / "PROJECT_STATE.md").read_text(encoding="utf-8")
             self.assertIn("- Secondary workstreams: SCROLL_WEB, PRODUCT_FILM", state)
+            audit = self.run_script(PROJECT_AUDIT, str(root))
+            self.assertEqual(audit.returncode, 1)
+            missing = root / "production" / "streams" / "scroll-web" / "story-map.md"
+            missing.unlink()
+            audit = self.run_script(PROJECT_AUDIT, str(root))
+            self.assertEqual(audit.returncode, 1)
+            self.assertIn("missing/empty secondary workstream file for SCROLL_WEB", audit.stdout)
 
     def test_project_audit_requires_populated_critical_criterion(self) -> None:
         with tempfile.TemporaryDirectory() as temp:
