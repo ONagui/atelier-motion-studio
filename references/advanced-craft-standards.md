@@ -1,130 +1,59 @@
 # Advanced Craft Standards
 
-This reference raises the bar from a competent plan to a production-ready brief, implementation, or review. Apply only the sections relevant to the deliverable. Do not add complexity that does not improve the audience's experience.
+Raise the bar from a competent plan to a production-ready brief, implementation, or review. Apply only relevant sections. Do not add complexity without audience benefit. Overall status and evidence terminology are governed exclusively by decision-and-delivery-framework.md.
 
 ## 1. Creative decision quality
 
-Before producing, write:
-- **Audience:** who this is for and what they already know.
-- **Single takeaway:** what they should understand, feel, or do.
-- **Creative thesis:** one sentence connecting the message to the visual idea.
-- **Proof:** what visual, factual, or interactive evidence supports the message.
-- **Constraint hierarchy:** non-negotiable requirements, trade-offs, and optional polish.
-
-Reject decorative choices that do not support the thesis. When two approaches are equally viable, choose the simpler, more reliable one.
+Before producing, define audience, single takeaway, creative thesis, proof, constraint hierarchy, and intended action. Reject decoration that does not support the thesis. Prefer the simpler reliable approach when outcomes are comparable.
 
 ## 2. Cinematography and product imagery
 
-For every shot, define:
-- subject scale and composition;
-- camera height, angle, lens character, focus/depth behavior;
-- camera movement, speed, start/end framing, and motivation;
-- key/fill/rim or practical-light logic;
-- material response and reflection control;
-- subject action and exact temporal progression;
-- transition logic and continuity anchors.
+For each shot define subject scale/composition, camera height/angle/lens character, focus/depth behavior, movement/speed/start/end framing, lighting logic, material response, subject action/timing, transition, and continuity anchors.
 
-Continuity anchors include product silhouette, proportions, orientation, color, labels, ports/buttons, surface finish, screen content, and relative position. Do not invent hidden product features. If source photos do not establish a detail, label it unknown and avoid presenting it as fact.
+Continuity anchors include silhouette, proportions, orientation, color, labels, controls, surface finish, screen content, and relative position. Never invent unseen product features. For generated footage, request one primary action, inspect a sample before batching, and reject deformation, changing labels, flicker, impossible reflections, teleporting camera, or unmotivated motion. Composite exact brand marks/type in post.
 
-For generated footage, request one primary action per shot. Use reference images where the tool supports them. Inspect the first output before generating a batch. Reject deformed geometry, changing labels, inconsistent hands, flicker, impossible reflections, camera teleportation, or unmotivated motion. Use compositing or post-production for exact brand marks and typography.
+## 3. Motion systems and typography
 
-## 3. Motion systems and visual hierarchy
+Define grid, type roles/scale, spacing, color/contrast, easing families, duration ranges, transition vocabulary, and rules for entrances/exits/emphasis/holds before animation.
 
-Define a small motion system before animating:
-- spacing and alignment grid;
-- type roles and scale hierarchy;
-- easing families and duration ranges;
-- transition vocabulary;
-- rules for entrances, exits, emphasis, and holds.
+Use motion for cause, focus, state change, or rhythm. Avoid competing simultaneous movement. Important text must remain readable at the actual display size and at a realistic viewing speed. A practical starting point for short-form kinetic titles is to keep a short phrase on screen long enough for an ordinary viewer to read twice; verify with a real-time playback review rather than relying on a universal words-per-second claim. Keep essential meaning available in a static/reduced-motion state.
 
-Use motion to communicate cause, focus, state change, or rhythm. Avoid stacking multiple competing movements. Preserve readable hold time for important text. Check motion at the actual delivery size, not only on a large preview.
+Motion specification should record trigger, start/end state, duration, easing, stagger, hold, and exit. Use consistent easing families; avoid arbitrary per-element timing.
 
 ## 4. Edit architecture
 
-Build a paper edit before polishing:
-1. Hook.
-2. Context or reveal.
-3. Evidence / progression.
-4. Payoff.
-5. Clear ending or call to action.
+Build a paper edit: hook → context/reveal → evidence/progression → payoff → ending. Each cut must improve meaning, pace, continuity, or emotional impact. Remove repetition. Protect dialogue comprehension and allow important visuals to register.
 
-For each cut, ask whether it improves meaning, pace, continuity, or emotional impact. Remove a shot if it repeats information without adding value. Protect dialogue comprehension and allow important visuals to register. Use transitions only when they communicate a spatial, temporal, or conceptual relationship.
-
-For vertical reframing, define a subject-safe region and caption-safe region. Inspect every cut for headroom, clipped hands/products, unreadable text, and changing crop position. Never stretch the source.
+For vertical reframing, define subject-safe and caption-safe regions. Inspect every cut for headroom, clipped hands/products, unreadable text, and crop jumps. Never stretch source footage.
 
 ## 5. Sound and mix
 
-Treat dialogue, music, effects, and ambience as separate roles. Dialogue is the intelligibility priority. Use ducking rather than simply lowering all sound. Avoid clipping and abrupt tails. Check transitions for clicks, unnatural silence, and mismatched ambience. Review on headphones and a small speaker when possible. Do not claim loudness compliance without measuring it against the target platform's current specification.
+Separate dialogue, music, effects, and ambience. Dialogue is intelligibility priority where present. Use clip gain/automation before aggressive processing; duck music under speech. Avoid clipping, clicks, abrupt tails, and unintended silence. Check mono compatibility where relevant.
+
+Do not claim loudness compliance without a named current delivery target and actual measurement. Record meter/tool, integrated loudness and true-peak values only when actually measured. Listening review and numeric compliance are different evidence.
 
 ## 6. Interactive 3D and web engineering
 
-Separate the experience into:
-- semantic content layer;
-- interaction/state layer;
-- visual scene/render layer;
-- asset loading and fallback layer.
+Separate semantic content, interaction/state, render scene, and asset/fallback layers. Use one normalized progress model, clamp values, handle resize, avoid expensive synchronous scroll work, and dispose GPU resources/listeners.
 
-Use one normalized progress/state model rather than unrelated scroll calculations across components. Clamp progress, handle resize, and avoid expensive synchronous work in scroll handlers. Avoid layout thrashing. Dispose GPU resources and event listeners when components are removed. Provide loading, error, reduced-motion, and no-WebGL states.
+Accessibility: semantic landmarks/heading order, keyboard-operable controls, visible focus, meaningful alt text, sufficient contrast, reduced-motion behavior, and content available without WebGL.
 
-Accessibility requirements:
-- semantic landmarks and heading order;
-- keyboard-operable controls and visible focus;
-- meaningful alternative text;
-- sufficient contrast;
-- reduced-motion behavior;
-- content that remains available when WebGL fails.
+Performance: set budgets from the weakest target device and scene complexity. Record actual device/browser, asset sizes, loading observations, frame-rate method if measured, and issues. Compress/lazy-load assets, avoid unnecessary real-time shadows/post-processing, and pause offscreen work. Do not invent universal polygon, draw-call, or texture limits: establish project-specific budgets, document the target device and measurement method, and revise based on observed performance.
 
-Performance requirements:
-- set a polygon/texture/draw-call budget appropriate to the target;
-- compress and lazy-load assets;
-- avoid unnecessary real-time shadows and post-processing;
-- pause or reduce offscreen work;
-- test on the weakest target device available;
-- report the actual device/browser and observed issues.
+## 7. Technical delivery
 
-Do not add a 3D canvas merely because the brief says "3D". If the intended story works better with CSS, SVG, or still imagery, explain and choose the lighter solution.
+For code: provide file tree, run instructions, dependency versions/ranges, no placeholder URLs, useful loading/error states, responsive behavior, and fallback content.
 
-## 7. Technical delivery standards
+For media: state frame size, frame rate, duration, codec/container, audio format, and color assumptions. Distinguish editable project from rendered export. Inspect full export when possible; verify metadata and playback before recording EXPORT VERIFIED.
 
-For code projects:
-- include a clear file tree and run instructions;
-- pin or document dependencies;
-- avoid placeholder URLs and undeclared external assets;
-- provide useful error/loading states;
-- keep configuration separate from content where practical;
-- include responsive behavior and fallback content;
-- make the simplest successful path easy to run.
-
-For media projects:
-- state frame size, frame rate, duration, codec/container, audio format, and color assumptions;
-- distinguish timeline/project files from rendered exports;
-- inspect the entire final export when possible;
-- verify metadata and playback before marking EXPORT VERIFIED.
+For graphics: state canvas, dimensions, color mode/profile, safe areas, fonts, linked assets, and intended usage. Verify legibility at actual output size and preserve editable source.
 
 ## 8. Iteration and review
 
-Use this loop:
-1. Compare artifact against the acceptance criteria.
-2. Identify the three highest-impact defects.
-3. Correct those defects without destabilizing passing areas.
-4. Re-run only the affected checks.
-5. Record evidence and remaining limitations.
+Review message, craft, technical behavior, and delivery separately. Compare against acceptance criteria; identify three highest-impact defects; correct without destabilizing passing areas; rerun affected checks; record evidence and remaining limitations.
 
-Use separate reviews for:
-- **message:** is the intended meaning clear?
-- **craft:** are composition, motion, timing, sound, and detail convincing?
-- **technical:** does it run, render, export, and adapt as required?
-- **delivery:** can the user open, edit, and continue the work?
-
-A polished appearance cannot compensate for a broken deliverable. A technically correct deliverable cannot compensate for missing the brief.
+A polished appearance cannot compensate for a broken deliverable. A technically correct artifact cannot compensate for missing the brief.
 
 ## 9. Release gate
 
-Do not call a deliverable complete until:
-- all critical acceptance criteria are mapped to evidence;
-- known defects are fixed or disclosed;
-- source and output files are inventoried;
-- required run/export instructions are present;
-- the final status matches the strongest evidence actually collected.
-
-If a critical check cannot be performed in the current environment, status must remain UNVERIFIED or APPROVED WITH RESERVATIONS, as appropriate.
+Use the canonical status decision in decision-and-delivery-framework.md. In particular, if any critical check is unperformed or evidence is insufficient, the overall status must be UNVERIFIED—not APPROVED WITH RESERVATIONS. Reservations are only for disclosed non-critical limitations after all critical criteria pass.
