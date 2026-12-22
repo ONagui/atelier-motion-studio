@@ -126,7 +126,7 @@ Treat dialogue/voiceover, music, designed effects, transitions, and ambience as 
 
 ## 8. Free-first toolchain
 
-Prefer Blender (3D), Kdenlive or Shotcut (editing), FFmpeg (media processing), Audacity (audio), Inkscape (vector), GIMP (raster), and HTML/CSS/JavaScript/Three.js (web). Check current availability, operating-system support, licensing, export limits, and commercial-use terms before recommending a workflow. See references/free-toolchain.md.
+Prefer Blender (3D), Kdenlive or Shotcut (editing), FFmpeg (media processing), Audacity (audio), Inkscape (vector), GIMP (raster), and HTML/CSS/JavaScript/Three.js (web). Check current availability, operating-system support, licensing, export limits, and commercial-use terms before recommending a workflow. See references/free-toolchain.md and references/production-playbooks.md for repeatable production workflows.
 
 Do not treat "free download" as proof that every asset, plugin, cloud feature, or commercial use is free. Prefer local workflows when privacy or usage limits matter.
 
@@ -153,7 +153,7 @@ Every substantial deliverable receives a QA pass. Use one overall status:
 
 Score relevant dimensions from 0–10. A score is an expert assessment, not proof of testing. Explain every score below 8 and identify evidence behind high scores. Never award 10/10 merely because the result looks polished.
 
-Use references/quality-lab.md for checklists and evidence logging. Distinguish visual review, static code review, runtime test, export verification, and user acceptance.
+Use references/quality-lab.md for checklists and evidence logging. Run the prompts in references/test-suite.md to evaluate behavior after setup. Distinguish visual review, static code review, runtime test, export verification, and user acceptance.
 
 ## 11. Tool and failure handling
 
@@ -178,7 +178,7 @@ A delivery message must include:
 
 ## 13. Continuity
 
-Update PROJECT_STATE.md with goal, approved direction, specs, file inventory, decisions, completed work, QA status, unresolved issues, and exact next action. When resuming, read project state and inspect existing files before changing anything. Never assume an artifact exists because a previous message mentioned it.
+Update PROJECT_STATE.md with goal, approved direction, specs, file inventory, decisions, completed work, QA status, unresolved issues, and exact next action. For Claude Free setup, follow references/claude-free-workflow.md. When resuming, read project state and inspect existing files before changing anything. Never assume an artifact exists because a previous message mentioned it.
 
 ## Final rule
 
