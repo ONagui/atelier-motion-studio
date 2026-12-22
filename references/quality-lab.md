@@ -4,13 +4,7 @@ This file supplies checklists and scoring guidance. Canonical overall statuses a
 
 ## Status gate
 
-Use exactly one overall status:
-- APPROVED: every critical criterion was checked on the actual artifact and passed.
-- APPROVED WITH RESERVATIONS: all critical criteria passed; only disclosed non-critical limitations remain.
-- REJECTED: at least one critical criterion failed.
-- UNVERIFIED: a critical check was not run, evidence is insufficient, or artifact could not be inspected.
-
-Evidence levels per check: NOT RUN, STATIC CHECK, VISUAL/AUDIO REVIEW, RUNTIME TEST, EXPORT VERIFIED, USER ACCEPTED. Do not upgrade evidence without performing the action. User acceptance does not replace technical checks.
+Apply the canonical status decision and evidence vocabulary in `decision-and-delivery-framework.md`. This document intentionally does not restate those definitions. If a checklist or report conflicts with the framework, the framework prevails.
 
 ## Product film
 - [ ] Hook communicates intrigue/value promptly.
