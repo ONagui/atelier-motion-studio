@@ -61,6 +61,23 @@ def main() -> int:
                 if not path.is_file() or path.stat().st_size == 0:
                     problems.append(f"missing/empty modality file for {modality}: {item}")
 
+        secondary_value = ""
+        for line in state.splitlines():
+            if line.startswith("- Secondary workstreams:"):
+                secondary_value = line.split(":", 1)[1].strip()
+                break
+        if secondary_value and secondary_value.lower() not in {"none", "n/a"}:
+            for secondary in (item.strip().upper() for item in secondary_value.split(",")):
+                if secondary not in MODALITY_FILES or secondary == "HYBRID":
+                    problems.append(f"unsupported secondary workstream in PROJECT_STATE.md: {secondary}")
+                    continue
+                folder = secondary.lower().replace("_", "-")
+                for item in MODALITY_FILES[secondary]:
+                    filename = Path(item).name
+                    path = root / "production" / "streams" / folder / filename
+                    if not path.is_file() or path.stat().st_size == 0:
+                        problems.append(f"missing/empty secondary workstream file for {secondary}: production/streams/{folder}/{filename}")
+
         marker = "## Acceptance criteria and traceability"
         if marker not in state:
             problems.append("PROJECT_STATE.md missing acceptance/traceability section")
