@@ -14,6 +14,8 @@ All notable architecture and documentation changes are recorded here. Dates use 
 - Expanded Skill audit to check required files, frontmatter, and repository-relative references.
 - Expanded the acceptance suite from 8 to 12 scenarios.
 - Clarified that all scripts perform static checks only and do not establish creative quality or runtime correctness.
+- Added unit tests for all seven modality scaffolds, Unicode-safe project naming, overwrite protection, and acceptance-audit behavior.
+- Added GitHub Actions CI for structural audits and scaffold tests.
 
 ## 1.0.0 — 2026-12-22
 
