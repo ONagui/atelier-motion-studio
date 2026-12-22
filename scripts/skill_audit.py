@@ -107,7 +107,7 @@ def main() -> int:
                 problems.append(f"missing modality playbook: {heading}")
 
     quality = ROOT / "references/quality-lab.md"
-    if quality.is_file() and "does not redefine them" not in quality.read_text(encoding="utf-8"):
+    if quality.is_file() and "does not restate those definitions" not in quality.read_text(encoding="utf-8"):
         problems.append("Quality Lab must defer canonical status definitions to the decision framework")
 
     # Semantic anchors: verify required decision definitions, not token presence alone.
