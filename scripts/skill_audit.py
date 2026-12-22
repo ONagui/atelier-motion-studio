@@ -4,8 +4,9 @@
 Usage from repository root:
     python3 scripts/skill_audit.py
 
-This does not test Claude activation, plan availability, code execution,
-creative quality, or external tool behavior.
+This checks repository structure and basic frontmatter only. It does not test
+Claude activation, plan availability, runtime behavior, creative quality,
+code execution, or external tool behavior.
 """
 from __future__ import annotations
 
@@ -16,6 +17,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SKILL = ROOT / "SKILL.md"
 
 REQUIRED_FILES = (
+    "references/decision-and-delivery-framework.md",
     "references/free-toolchain.md",
     "references/quality-lab.md",
     "references/production-playbooks.md",
