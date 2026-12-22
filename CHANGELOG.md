@@ -7,7 +7,7 @@ All notable architecture and documentation changes are recorded here. Dates use 
 - Added explicit modality activation triggers, exclusions, and hybrid-selection rules to SKILL.md.
 - Added reproducible, conditional starting parameters for FFmpeg, Blender, contrast, captions, motion, audio measurement, and web performance.
 - Added a worked project example with route scoring, traceable acceptance criteria, QA state, and delivery manifest.
-- Strengthened project audit to require a populated Critical criterion and meaningful final-output/QA manifest fields when delivery is marked complete.
+- Strengthened project audit to require a populated Critical criterion, validate every declared hybrid secondary stream, and require meaningful final-output/QA manifest fields when delivery is marked complete.
 - Added explicit hybrid integration planning and optional per-modality secondary workstream scaffolds.
 - Fixed automatic Primary modality population in generated creative briefs and added secondary workstreams to PROJECT_STATE.
 - Strengthened Skill audit with semantic definition checks and broader repository-path validation.
