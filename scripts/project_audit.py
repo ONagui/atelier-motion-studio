@@ -1,42 +1,56 @@
 #!/usr/bin/env python3
-"""Basic structural audit for an Atelier Motion Studio project.
+"""Check the expected Atelier Motion Studio project structure.
 
-Run from the project root:
+Usage:
     python3 scripts/project_audit.py
+    python3 scripts/project_audit.py ./projects/my-project
 
-This checks expected folders and continuity files only. It does not validate
-creative quality, render correctness, browser behavior, or licensing.
+This checks file/folder presence only. It does not assess creative quality,
+render correctness, browser behavior, accessibility, or licensing.
 """
+from __future__ import annotations
+
+import argparse
 from pathlib import Path
 
-ROOT = Path.cwd()
 REQUIRED_DIRS = (
-    "brief",
-    "assets/originals",
-    "assets/working",
-    "production",
-    "output",
-    "qa",
+    "brief", "assets/originals", "assets/working",
+    "production", "output", "qa",
 )
 REQUIRED_FILES = (
     "PROJECT_STATE.md",
     "brief/creative-brief.md",
+    "production/storyboard.md",
+    "production/shot-list.md",
+    "production/edit-notes.md",
+    "qa/quality-report.md",
 )
 
 
 def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("project", nargs="?", type=Path, default=Path.cwd())
+    root = parser.parse_args().project.expanduser().resolve()
+
+    if not root.is_dir():
+        print(f"PROJECT STRUCTURE: INVALID — folder not found: {root}")
+        return 2
+
     missing = []
     for item in REQUIRED_DIRS:
-        if not (ROOT / item).is_dir():
+        if not (root / item).is_dir():
             missing.append(f"directory: {item}")
     for item in REQUIRED_FILES:
-        if not (ROOT / item).is_file():
+        path = root / item
+        if not path.is_file():
             missing.append(f"file: {item}")
+        elif path.stat().st_size == 0:
+            missing.append(f"empty file: {item}")
 
     if missing:
         print("PROJECT STRUCTURE: INCOMPLETE")
         for item in missing:
-            print(f"- Missing {item}")
+            print(f"- Missing or invalid {item}")
         return 1
 
     print("PROJECT STRUCTURE: OK")
