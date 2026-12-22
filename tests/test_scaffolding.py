@@ -20,7 +20,7 @@ class ProjectScaffoldTests(unittest.TestCase):
             check=False,
         )
 
-    def test_each_modality_creates_its_own_scaffold(self) -> None:
+    def test_each_modality_creates_its_own_scaffold_and_fills_brief(self) -> None:
         cases = {
             "product-film": ("production/storyboard.md", "PRODUCT_FILM"),
             "scroll-web": ("production/story-map.md", "SCROLL_WEB"),
@@ -39,25 +39,77 @@ class ProjectScaffoldTests(unittest.TestCase):
                 root = parent / f"projeto-{index}"
                 self.assertTrue((root / starter).is_file())
                 state = (root / "PROJECT_STATE.md").read_text(encoding="utf-8")
+                brief = (root / "brief" / "creative-brief.md").read_text(encoding="utf-8")
                 self.assertIn(f"- Primary modality: {state_value}", state)
+                self.assertIn(f"- Primary modality: {state_value}", brief)
                 self.assertIn("## Acceptance criteria and traceability", state)
                 self.assertIn("## Delivery manifest", state)
 
-    def test_project_audit_requires_real_acceptance_criteria(self) -> None:
+    def test_hybrid_scaffold_creates_requested_secondary_streams(self) -> None:
+        with tempfile.TemporaryDirectory() as temp:
+            parent = Path(temp)
+            result = self.run_script(
+                NEW_PROJECT, "Site e Filme", "--type", "hybrid",
+                "--secondary", "scroll-web", "--secondary", "product-film",
+                "--parent", str(parent),
+            )
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            root = parent / "site-e-filme"
+            self.assertTrue((root / "production" / "integration-plan.md").is_file())
+            self.assertTrue((root / "production" / "streams" / "scroll-web" / "story-map.md").is_file())
+            self.assertTrue((root / "production" / "streams" / "product-film" / "shot-list.md").is_file())
+            state = (root / "PROJECT_STATE.md").read_text(encoding="utf-8")
+            self.assertIn("- Secondary workstreams: SCROLL_WEB, PRODUCT_FILM", state)
+
+    def test_project_audit_requires_populated_critical_criterion(self) -> None:
         with tempfile.TemporaryDirectory() as temp:
             parent = Path(temp)
             result = self.run_script(NEW_PROJECT, "Auditável", "--type", "motion-graphics", "--parent", str(parent))
             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
             root = parent / "auditavel"
-            audit = self.run_script(PROJECT_AUDIT, str(root))
-            self.assertEqual(audit.returncode, 1)
-            self.assertIn("no populated acceptance criterion row", audit.stdout)
-
             state_path = root / "PROJECT_STATE.md"
             state = state_path.read_text(encoding="utf-8")
             state = state.replace(
                 "| A1 | | Critical / Important / Optional | | | NOT RUN | |",
+                "| A1 | Add optional flourish | Optional | Optional element appears | Visual review | NOT RUN | |",
+            )
+            state_path.write_text(state, encoding="utf-8")
+            audit = self.run_script(PROJECT_AUDIT, str(root))
+            self.assertEqual(audit.returncode, 1)
+            self.assertIn("at least one populated Critical acceptance criterion", audit.stdout)
+
+            state = state.replace(
+                "| A1 | Add optional flourish | Optional | Optional element appears | Visual review | NOT RUN | |",
                 "| A1 | Confirm title legibility | Critical | All titles readable at target size | Visual review | NOT RUN | |",
+            )
+            state_path.write_text(state, encoding="utf-8")
+            audit = self.run_script(PROJECT_AUDIT, str(root))
+            self.assertEqual(audit.returncode, 0, audit.stdout + audit.stderr)
+
+    def test_completed_delivery_requires_real_manifest_fields(self) -> None:
+        with tempfile.TemporaryDirectory() as temp:
+            parent = Path(temp)
+            self.run_script(NEW_PROJECT, "Entrega", "--type", "video-edit", "--parent", str(parent))
+            root = parent / "entrega"
+            state_path = root / "PROJECT_STATE.md"
+            state = state_path.read_text(encoding="utf-8")
+            state = state.replace(
+                "| A1 | | Critical / Important / Optional | | | NOT RUN | |",
+                "| A1 | Export opens | Critical | MP4 plays from start to end | Full playback | PASS | qa/quality-report.md |",
+            )
+            state = state.replace("- Overall status: UNVERIFIED", "- Overall status: APPROVED")
+            state_path.write_text(state, encoding="utf-8")
+            audit = self.run_script(PROJECT_AUDIT, str(root))
+            self.assertEqual(audit.returncode, 1)
+            self.assertIn("real Final output path/specification", audit.stdout)
+            self.assertIn("Evidence/QA report location", audit.stdout)
+
+            state = state.replace(
+                "| Final output | | |",
+                "| Final output | output/final.mp4 — 1080x1920 H.264 | Verified playback |",
+            ).replace(
+                "| Evidence/QA report | | |",
+                "| Evidence/QA report | qa/quality-report.md | Export playback and metadata recorded |",
             )
             state_path.write_text(state, encoding="utf-8")
             audit = self.run_script(PROJECT_AUDIT, str(root))
