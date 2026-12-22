@@ -1,12 +1,11 @@
 #!/usr/bin/env python3
-"""Static structural audit for the Atelier Motion Studio Skill repository.
+"""Static structural audit for the Atelier Motion Studio repository.
 
-Usage from repository root:
+Run from any directory:
     python3 scripts/skill_audit.py
 
-This checks repository structure and basic frontmatter only. It does not test
-Claude activation, plan availability, runtime behavior, creative quality,
-code execution, or external tool behavior.
+This does not test Claude activation, runtime behavior, creative quality,
+external services, or the semantic correctness of every instruction.
 """
 from __future__ import annotations
 
@@ -15,8 +14,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SKILL = ROOT / "SKILL.md"
-
 REQUIRED_FILES = (
+    "README.md",
     "references/decision-and-delivery-framework.md",
     "references/free-toolchain.md",
     "references/quality-lab.md",
@@ -31,10 +30,17 @@ REQUIRED_FILES = (
     "scripts/project_audit.py",
     "scripts/skill_audit.py",
 )
-
+CANONICAL_STATUSES = ("APPROVED", "APPROVED WITH RESERVATIONS", "REJECTED", "UNVERIFIED")
+CANONICAL_EVIDENCE = ("NOT RUN", "STATIC CHECK", "VISUAL/AUDIO REVIEW", "RUNTIME TEST", "EXPORT VERIFIED", "USER ACCEPTED")
+LINK_RE = re.compile(r"\[[^\]]+\]\(([^)]+)\)")
+INLINE_PATH_RE = re.compile(r"(?<![\w/])((?:references|templates|scripts)/[A-Za-z0-9_.-]+\.md|(?:references|templates|scripts)/[A-Za-z0-9_.-]+\.py)")
 
 def main() -> int:
     problems: list[str] = []
+    for relative in REQUIRED_FILES:
+        if not (ROOT / relative).is_file():
+            problems.append(f"required file missing: {relative}")
+
     if not SKILL.is_file():
         print("SKILL AUDIT: FAILED — SKILL.md not found")
         return 1
@@ -51,28 +57,44 @@ def main() -> int:
             name = re.search(r"(?m)^name:\s*([a-z0-9-]+)\s*$", frontmatter)
             description = re.search(r"(?m)^description:\s*(.+)$", frontmatter)
             if not name:
-                problems.append("name is missing or not lowercase kebab-case")
+                problems.append("name missing or not lowercase kebab-case")
             elif len(name.group(1)) > 64:
                 problems.append("name exceeds 64 characters")
             if not description or not description.group(1).strip():
-                problems.append("description is missing or empty")
+                problems.append("description missing or empty")
             elif len(description.group(1).strip()) > 1024:
                 problems.append("description exceeds 1024 characters")
 
-    for relative in REQUIRED_FILES:
-        if not (ROOT / relative).is_file():
-            problems.append(f"required supporting file missing: {relative}")
+    # Validate repository-relative paths mentioned in Markdown.
+    for file_path in ROOT.rglob("*.md"):
+        if ".git" in file_path.parts:
+            continue
+        text = file_path.read_text(encoding="utf-8")
+        for target in INLINE_PATH_RE.findall(text):
+            if not (ROOT / target).is_file():
+                problems.append(f"broken internal path in {file_path.relative_to(ROOT)}: {target}")
+        for target in LINK_RE.findall(text):
+            if target.startswith(("http://", "https://", "mailto:", "#")):
+                continue
+            local = (file_path.parent / target.split("#", 1)[0]).resolve()
+            if not local.exists():
+                problems.append(f"broken Markdown link in {file_path.relative_to(ROOT)}: {target}")
+
+    framework = ROOT / "references/decision-and-delivery-framework.md"
+    if framework.is_file():
+        authority = framework.read_text(encoding="utf-8")
+        for token in CANONICAL_STATUSES + CANONICAL_EVIDENCE:
+            if token not in authority:
+                problems.append(f"canonical status/evidence missing from framework: {token}")
 
     if problems:
-        print("SKILL AUDIT: INCOMPLETE")
+        print("SKILL AUDIT: FAILED")
         for problem in problems:
             print(f"- {problem}")
         return 1
-
-    print("SKILL AUDIT: STRUCTURE OK")
-    print("Static checks only; Claude activation and runtime behavior remain untested.")
+    print("SKILL AUDIT: STRUCTURE AND REFERENCE CHECKS PASSED")
+    print("Static checks only; this does not validate Claude activation, runtime behavior, or creative quality.")
     return 0
-
 
 if __name__ == "__main__":
     raise SystemExit(main())
