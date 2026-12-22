@@ -1,108 +1,112 @@
 # Quality Lab
 
-The Quality Lab prevents polished-looking but incomplete work from being called finished.
+This file supplies checklists and scoring guidance. Canonical overall statuses and evidence levels are defined in decision-and-delivery-framework.md; this document does not redefine them.
 
-## Status definitions
+## Status gate
 
-- **APPROVED:** every critical requirement was checked in the actual artifact and passed.
-- **APPROVED WITH RESERVATIONS:** usable; only non-critical limitations remain and are disclosed.
-- **REJECTED:** at least one critical requirement failed.
-- **UNVERIFIED:** test access or evidence was insufficient.
+Use exactly one overall status:
+- APPROVED: every critical criterion was checked on the actual artifact and passed.
+- APPROVED WITH RESERVATIONS: all critical criteria passed; only disclosed non-critical limitations remain.
+- REJECTED: at least one critical criterion failed.
+- UNVERIFIED: a critical check was not run, evidence is insufficient, or artifact could not be inspected.
 
-Never use APPROVED when a required check was not run.
+Evidence levels per check: NOT RUN, STATIC CHECK, VISUAL/AUDIO REVIEW, RUNTIME TEST, EXPORT VERIFIED, USER ACCEPTED. Do not upgrade evidence without performing the action. User acceptance does not replace technical checks.
 
-## Evidence levels
-
-For each check, label the evidence:
-- **NOT RUN:** no test was performed.
-- **STATIC CHECK:** inspected source, structure, settings, or metadata without executing the result.
-- **VISUAL/AUDIO REVIEW:** inspected the rendered output or playback.
-- **RUNTIME TEST:** executed the website/app and interacted with it.
-- **EXPORT VERIFIED:** opened or probed the final exported file and checked its properties.
-- **USER ACCEPTED:** the user confirmed it meets the intended need.
-
-Do not upgrade an evidence level without performing the corresponding action.
-
-## Product film checklist
-
-- [ ] Hook communicates intrigue/value immediately.
-- [ ] Product identity, dimensions, color, labels, and logo remain consistent.
-- [ ] Each shot has one clear purpose.
-- [ ] Camera movement is motivated and readable.
-- [ ] Lighting reveals materials without clipping key highlights.
-- [ ] Screen direction and transitions preserve continuity.
-- [ ] Text and logo are accurate, legible, and safe from distortion.
+## Product film
+- [ ] Hook communicates intrigue/value promptly.
+- [ ] Product identity matches supplied evidence.
+- [ ] Every shot has a clear purpose.
+- [ ] Camera movement is motivated/readable.
+- [ ] Lighting reveals material without losing important detail.
+- [ ] Screen direction/transitions preserve continuity.
+- [ ] Text/logo are accurate and legible.
 - [ ] Dialogue/music/effects are balanced.
-- [ ] No obvious flicker, warping, morphs, broken frames, or temporal jumps.
-- [ ] Duration, aspect ratio, frame rate, codec, and file playback are verified.
+- [ ] No obvious flicker, warping, morphs, broken frames, temporal jumps.
+- [ ] Duration, aspect, frame rate, codec, playback verified.
 
-## Scroll experience checklist
-
-- [ ] Story remains understandable without animation.
-- [ ] Chapters map to explicit, testable scene states.
+## Scroll experience
+- [ ] Story understandable without animation.
+- [ ] Chapters map to explicit states.
 - [ ] No scroll hijacking or trapped navigation.
-- [ ] Layout has no major shifts or overflow.
+- [ ] No major layout shift/overflow.
 - [ ] Narrow and wide layouts checked.
 - [ ] Keyboard navigation and visible focus checked.
-- [ ] Reduced-motion preference respected.
-- [ ] Loading, error, and no-WebGL fallbacks work.
+- [ ] Reduced motion respected.
+- [ ] Loading, error, no-WebGL fallbacks work.
 - [ ] Touch and mouse interaction checked.
-- [ ] Performance checked on a representative device.
-- [ ] Contrast, semantic structure, labels, and alt text reviewed.
-- [ ] No console/build errors remain, if tools permit inspection.
+- [ ] Performance checked on representative device.
+- [ ] Contrast, semantics, labels, alt text reviewed.
+- [ ] Build/console errors checked where possible.
 
-## Video edit checklist
+## Video edit
+- [ ] No accidental gaps, black/frozen frames, clipped shots.
+- [ ] Reframing preserves important subjects/context.
+- [ ] Dialogue/music/effects balanced.
+- [ ] Captions match speech and stay in safe areas.
+- [ ] Color/exposure continuity acceptable.
+- [ ] Full export plays through to end.
+- [ ] Dimensions, frame rate, duration, codec verified.
 
-- [ ] No accidental gaps, black frames, frozen frames, or clipped shots.
-- [ ] Reframing preserves important subjects and text.
-- [ ] Dialogue, music, and effects are balanced.
-- [ ] Captions match speech and stay inside safe areas.
-- [ ] Color and exposure are reasonably consistent.
-- [ ] Export plays through to the end.
-- [ ] Dimensions, frame rate, duration, and codec are verified.
+## Motion graphics
+- [ ] Reading order/hierarchy clear without motion.
+- [ ] Motion communicates meaning/state.
+- [ ] Text readable at final display size.
+- [ ] Easing/timing consistent.
+- [ ] Safe areas, clipping, contrast, line breaks checked.
+- [ ] Reduced-motion/static alternative exists when appropriate.
+- [ ] Editable source and export inventoried.
 
-## Code and delivery checklist
+## Sound
+- [ ] Dialogue intelligibility preserved where relevant.
+- [ ] No unintended clipping, clicks, abrupt cuts/tails.
+- [ ] Music/effects do not mask critical speech.
+- [ ] Mono compatibility checked where relevant.
+- [ ] Listening devices/conditions recorded.
+- [ ] Loudness/peak compliance claimed only with known target and measurement.
+- [ ] Source/session/master distinguished.
 
-- [ ] Dependencies and referenced assets are present.
-- [ ] No placeholder links or missing assets remain.
-- [ ] Build/console errors checked when runtime access exists.
+## Graphic assets
+- [ ] Canvas dimensions/use correct.
+- [ ] Hierarchy/legibility checked at actual size.
+- [ ] Contrast/safe areas acceptable.
+- [ ] Fonts/assets present and licensed for intended use.
+- [ ] Color mode/profile/transparency correct.
+- [ ] Editable source and exports inventoried separately.
+
+## Code and delivery
+- [ ] Dependencies/referenced assets present.
+- [ ] No placeholder links/missing assets.
+- [ ] Build/console errors checked where runtime access exists.
 - [ ] Main interaction tested with actual input.
-- [ ] Responsive and fallback states tested.
-- [ ] Editable sources and outputs are organized.
-- [ ] README or handoff explains how to run/use the result.
+- [ ] Responsive/fallback states tested.
+- [ ] Sources and outputs organized.
+- [ ] Run/use instructions present.
 
-## Scoring rubric
+## Scoring
 
-Score only relevant dimensions from 0–10:
-- 0–2: unusable or fundamentally misses the brief.
-- 3–4: major weaknesses; substantial rework required.
-- 5–6: partially successful; noticeable issues remain.
+- 0–2: unusable or fundamentally misses brief.
+- 3–4: major weaknesses; substantial rework.
+- 5–6: partly successful; noticeable issues.
 - 7–8: solid and usable; limited issues.
-- 9: excellent; only minor, clearly identified compromises.
-- 10: exceptional against explicit criteria, all critical checks passed, and no meaningful known compromise.
+- 9: excellent; only minor identified compromises.
+- 10: exceptional against explicit criteria; all critical checks passed; no meaningful known compromise.
 
-A score is an expert assessment, not proof of testing. Explain every score below 8. A 10 requires strong evidence and must never be awarded solely from a plan, prompt, code snippet, or screenshot.
+A score is an expert assessment, not proof of testing. Explain every score below 8. Never give 10 solely from a plan, prompt, source snippet, or screenshot when acceptance criteria require execution/export review.
 
-## Evidence log template
+## Evidence log
 
-| Requirement/check | Evidence level | Environment/tool | Result | Issue / evidence |
-|---|---|---|---|---|
-| | NOT RUN | | | |
+| Requirement ID | Check | Evidence level | Environment/tool | Result | Issue/evidence |
+|---|---|---|---|---|---|
+| | | NOT RUN | | | |
 
 ## Correction protocol
 
-1. List all failed or uncertain checks.
-2. Rank by impact on the user's goal, then by effort.
-3. Fix the three highest-impact issues.
-4. Re-run affected checks only; do not claim unrelated checks passed.
-5. Stop after three focused correction passes and report remaining issues.
+1. List failed and uncertain checks.
+2. Rank by user impact, then effort.
+3. Fix three highest-impact issues.
+4. Re-run affected checks only.
+5. Stop after three focused passes and disclose remaining issues.
 
 ## Final QA report
 
-Include:
-- Overall status.
-- Dimension scores and brief rationale.
-- Critical requirements passed/failed/unverified.
-- Exact tests performed and environment.
-- Known limitations and risks.
-- Exact next action, if any.
+Include overall status; criterion IDs/results; dimension scores/rationale; exact checks/environment; known limitations/risks; one exact next action.
