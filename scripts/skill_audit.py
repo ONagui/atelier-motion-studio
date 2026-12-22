@@ -16,6 +16,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SKILL = ROOT / "SKILL.md"
 REQUIRED_FILES = (
     "README.md",
+    "LICENSE",
     "CHANGELOG.md",
     "references/decision-and-delivery-framework.md",
     "references/free-toolchain.md",
@@ -108,6 +109,27 @@ def main() -> int:
     quality = ROOT / "references/quality-lab.md"
     if quality.is_file() and "does not redefine them" not in quality.read_text(encoding="utf-8"):
         problems.append("Quality Lab must defer canonical status definitions to the decision framework")
+
+    # Semantic anchors: verify required decision definitions, not token presence alone.
+    activation = ("Modality activation and boundaries", "Use when…", "Do not use when…",
+                  "PRODUCT_FILM", "SCROLL_WEB", "VIDEO_EDIT", "MOTION_GRAPHICS",
+                  "SOUND", "GRAPHIC_ASSET", "HYBRID")
+    for phrase in activation:
+        if phrase not in content:
+            problems.append(f"SKILL.md missing activation boundary: {phrase}")
+
+    if framework.is_file():
+        required_definitions = (
+            "APPROVED — every critical acceptance criterion was checked on the actual artifact and passed.",
+            "APPROVED WITH RESERVATIONS — all critical criteria passed; only disclosed non-critical limitations remain.",
+            "REJECTED — at least one critical criterion failed.",
+            "UNVERIFIED — evidence is insufficient, a critical check was not run, or the artifact could not be inspected.",
+            "Any failed critical criterion → REJECTED.",
+            "No failed critical criterion, but any critical criterion lacks evidence → UNVERIFIED.",
+        )
+        for definition in required_definitions:
+            if definition not in authority:
+                problems.append(f"decision framework semantic definition missing/changed: {definition}")
 
     if "NOT RUN, CHECKED, or PASSED" in content:
         problems.append("SKILL.md contains obsolete evidence labels")
