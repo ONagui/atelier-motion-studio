@@ -150,3 +150,75 @@ Recovery: stop failing operation; preserve successful work/originals; record obs
 ## 8. Scope control
 
 Keep one primary deliverable and few milestones. Add no effect, framework, dependency, or asset without clear benefit. Prioritize correctness, clarity, usability before polish. After three focused correction passes, report remaining trade-offs. If brief changes, preserve approved work and update only affected criteria.
+
+
+## 9. Worked example — zero-budget vertical product edit
+
+This compact example demonstrates a filled brief, route decision, state record, QA evidence, and delivery manifest. It is illustrative; its checks are not claims about a real exported file.
+
+### Brief snapshot
+
+- Working title: Portable Speaker — 20-second social cut
+- Primary modality: VIDEO_EDIT (existing footage/photos are the main source; no new 3D film is required).
+- Audience/takeaway: Viewers should understand the speaker's compact design and intended use.
+- Destination/spec: vertical social review, 1080×1920, 30 fps only if the source/platform supports it; H.264 MP4.
+- Assets: three user-supplied photos and one approved music track; product features not visible in assets remain unknown.
+- Constraints: zero paid credits, local workflow, modest hardware, editable project required.
+- Critical acceptance: (A1) product identity is not altered; (A2) output is 9:16 without stretching; (A3) narration/music remain intelligible and unclipped; (A4) export opens and plays through.
+
+### Route score
+
+Scores are 0–2. Weighted contribution = score ÷ 2 × weight.
+
+| Dimension | Weight | Local Kdenlive + FFmpeg | Cloud generative video |
+|---|---:|---:|---:|
+| Brief fidelity | 25 | 2 = 25 | 1 = 12.5 |
+| Quality potential | 20 | 1 = 10 | 2 = 20 |
+| Availability/cost | 15 | 2 = 15 | 0 = 0 |
+| Hardware/device fit | 10 | 1 = 5 | 2 = 10 |
+| Rights/privacy | 10 | 2 = 10 | 1 = 5 |
+| Editability/handoff | 10 | 2 = 10 | 1 = 5 |
+| Reliability/recovery | 10 | 2 = 10 | 1 = 5 |
+| **Total** | **100** | **85** | **57.5** |
+
+The cloud route is disqualified if it requires paid credits or uploading assets without permission. Choose the local route. Its compromise is less complex motion than a generated 3D film; disclose that instead of implying equivalent output.
+
+### PROJECT_STATE snapshot
+
+```markdown
+## Project identity
+- Project: Portable Speaker — 20-second social cut
+- Primary modality: VIDEO_EDIT
+- Goal and deliverable: editable vertical edit and H.264 review export
+
+## Approved direction
+- Chosen route: Kdenlive timeline + FFmpeg probe/export verification
+- Why this route: zero-credit, local, editable, preserves supplied product imagery
+- Rejected alternative: cloud generation; paid-credit and asset-upload constraints
+
+## Acceptance criteria and traceability
+| ID | Requirement | Priority | Observable pass condition | Evidence method | Status | Evidence/location |
+|---|---|---|---|---|---|---|
+| A1 | Product identity | Critical | No invented labels/features or shape changes | Visual review | NOT RUN | |
+| A2 | Vertical framing | Critical | 9:16 canvas; no stretched source | Export probe + visual review | NOT RUN | |
+| A3 | Audio clarity | Critical | No clipping; speech/music intelligible | Full playback | NOT RUN | |
+| A4 | Export playback | Critical | File opens and plays to end | Export verified | NOT RUN | |
+
+## QA and evidence
+- Overall status: UNVERIFIED
+- Failed/unverified critical criteria: A1–A4 (not yet tested)
+
+## Delivery manifest
+| Item | Exact verified path/specification | Notes |
+|---|---|---|
+| Editable source | output/speaker-edit.kdenlive | Planned; not yet created |
+| Final output | output/speaker-review.mp4 | Planned; not yet exported |
+| Dependencies/licenses | Kdenlive version; approved audio license | Verify before delivery |
+| Evidence/QA report | qa/quality-report.md | NOT RUN |
+```
+
+Because all four critical criteria are still NOT RUN, the correct current status is UNVERIFIED. After production, replace planned paths with actual verified paths and update each criterion with performed evidence. Do not promote the status merely because the timeline exists.
+
+### Completion rule
+
+When PROJECT_STATE declares APPROVED or APPROVED WITH RESERVATIONS, the manifest must contain a real final-output path/specification and a QA/evidence report location. If the deliverable is genuinely source-only, record that exact scope in the manifest and do not label the project as an exported/finished media deliverable.
