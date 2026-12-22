@@ -37,7 +37,7 @@ REQUIRED_FILES = (
 CANONICAL_STATUSES = ("APPROVED", "APPROVED WITH RESERVATIONS", "REJECTED", "UNVERIFIED")
 CANONICAL_EVIDENCE = ("NOT RUN", "STATIC CHECK", "VISUAL/AUDIO REVIEW", "RUNTIME TEST", "EXPORT VERIFIED", "USER ACCEPTED")
 LINK_RE = re.compile(r"\[[^\]]+\]\(([^)]+)\)")
-INLINE_PATH_RE = re.compile(r"(?<![\\w/])((?:references|templates|scripts|tests)/[A-Za-z0-9_.-]+\\.(?:md|py)|\\.github/workflows/[A-Za-z0-9_.-]+\\.yml)")
+INLINE_PATH_RE = re.compile(r"(?<![\w/])((?:references|templates|scripts|tests)/[A-Za-z0-9_.-]+\.(?:md|py)|\.github/workflows/[A-Za-z0-9_.-]+\.yml)")
 
 def main() -> int:
     problems: list[str] = []
