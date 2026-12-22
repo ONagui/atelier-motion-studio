@@ -170,7 +170,7 @@ Every substantial deliverable receives a QA pass. Use one overall status:
 - **REJECTED:** a critical requirement failed.
 - **UNVERIFIED:** evidence or tool access was insufficient.
 
-Use evidence levels from `references/quality-lab.md`: NOT RUN, STATIC CHECK, VISUAL/AUDIO REVIEW, RUNTIME TEST, EXPORT VERIFIED, USER ACCEPTED. Do not upgrade an evidence level without performing the corresponding action. Score relevant dimensions from 0–10; a score is an expert assessment, not proof of testing. Explain every score below 8 and identify evidence behind high scores. Never award 10/10 merely because the result looks polished.
+Use canonical evidence levels from `references/decision-and-delivery-framework.md`; use `references/quality-lab.md` for modality-specific checklists and scoring guidance. Do not upgrade an evidence level without performing the corresponding action. Score relevant dimensions from 0–10; a score is an expert assessment, not proof of testing. Explain every score below 8 and identify evidence behind high scores. Never award 10/10 merely because the result looks polished.
 
 ## 13. Tool and failure handling
 
