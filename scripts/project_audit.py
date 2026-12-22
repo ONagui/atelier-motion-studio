@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Static structural audit for an Atelier Motion Studio project.
 
-Checks structure and required planning fields only. It does not assess creative
-quality, render correctness, runtime behavior, accessibility, or licensing.
+Checks structure and minimum planning/manifest fields only. It does not assess
+creative quality, render correctness, runtime behavior, accessibility, or licensing.
 """
 from __future__ import annotations
 
@@ -16,10 +16,17 @@ MODALITY_FILES = {
     "MOTION_GRAPHICS": ("production/motion-spec.md", "production/style-frame.md"),
     "SOUND": ("production/track-map.md", "production/mix-notes.md"),
     "GRAPHIC_ASSET": ("production/asset-register.md", "production/style-spec.md"),
-    "HYBRID": ("production/deliverable-map.md",),
+    "HYBRID": ("production/deliverable-map.md", "production/integration-plan.md"),
 }
 COMMON_DIRS = ("brief", "assets/originals", "assets/working", "production", "output", "qa")
 COMMON_FILES = ("PROJECT_STATE.md", "brief/creative-brief.md", "qa/quality-report.md")
+PLACEHOLDERS = {"", "-", "tbd", "todo", "not yet", "not run", "planned", "n/a", "not applicable"}
+
+def table_cells(line: str) -> list[str]:
+    return [cell.strip() for cell in line.strip().strip("|").split("|")]
+
+def meaningful(value: str) -> bool:
+    return value.strip().lower() not in PLACEHOLDERS
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
@@ -53,22 +60,59 @@ def main() -> int:
                 path = root / item
                 if not path.is_file() or path.stat().st_size == 0:
                     problems.append(f"missing/empty modality file for {modality}: {item}")
-        if "## Acceptance criteria and traceability" not in state:
+
+        marker = "## Acceptance criteria and traceability"
+        if marker not in state:
             problems.append("PROJECT_STATE.md missing acceptance/traceability section")
-        if "| ID | Requirement | Priority | Observable pass condition | Evidence method | Status |" not in state:
-            problems.append("PROJECT_STATE.md missing required acceptance table schema")
-        acceptance_lines = state.split("## Acceptance criteria and traceability", 1)[-1].split("## ", 1)[0].splitlines()
-        populated_criteria = [
-            line for line in acceptance_lines
-            if line.startswith("| A") and line.count("|") >= 7
-            and len(line.strip("|").split("|")) >= 4
-            and line.strip("|").split("|")[1].strip()
-            and line.strip("|").split("|")[3].strip()
-        ]
-        if not populated_criteria:
-            problems.append("PROJECT_STATE.md has no populated acceptance criterion row")
-        if "## Delivery manifest" not in state:
+            acceptance_lines = []
+        else:
+            acceptance_lines = state.split(marker, 1)[1].split("## ", 1)[0].splitlines()
+
+        populated_critical = []
+        for line in acceptance_lines:
+            if not line.lstrip().startswith("| A"):
+                continue
+            cells = table_cells(line)
+            if len(cells) < 7:
+                continue
+            criterion_id, requirement, priority, pass_condition, evidence_method, status = cells[:6]
+            if (criterion_id.startswith("A") and meaningful(requirement)
+                    and priority.lower() == "critical"
+                    and meaningful(pass_condition) and meaningful(evidence_method)):
+                populated_critical.append(criterion_id)
+        if not populated_critical:
+            problems.append("PROJECT_STATE.md must contain at least one populated Critical acceptance criterion (requirement, pass condition, and evidence method)")
+
+        manifest_marker = "## Delivery manifest"
+        if manifest_marker not in state:
             problems.append("PROJECT_STATE.md missing delivery manifest section")
+            manifest_lines = []
+        else:
+            manifest_lines = state.split(manifest_marker, 1)[1].split("## ", 1)[0].splitlines()
+
+        overall_status = None
+        for line in state.splitlines():
+            if line.startswith("- Overall status:"):
+                overall_status = line.split(":", 1)[1].strip().upper()
+                break
+
+        if overall_status in {"APPROVED", "APPROVED WITH RESERVATIONS"}:
+            manifest = {}
+            for line in manifest_lines:
+                if not line.lstrip().startswith("|"):
+                    continue
+                cells = table_cells(line)
+                if len(cells) >= 3 and cells[0].lower() not in {"item", "---"}:
+                    manifest[cells[0].lower()] = cells[1]
+            final_output = manifest.get("final output", "")
+            qa_report = manifest.get("evidence/qa report", "")
+            if not meaningful(final_output):
+                problems.append("completed delivery requires a real Final output path/specification in the manifest")
+            if not meaningful(qa_report):
+                problems.append("completed delivery requires an Evidence/QA report location in the manifest")
+            for key, value in (("Final output", final_output), ("Evidence/QA report", qa_report)):
+                if meaningful(value) and any(token in value.lower() for token in ("planned", "todo", "tbd", "not yet", "placeholder")):
+                    problems.append(f"completed delivery has placeholder text in manifest field: {key}")
 
     if problems:
         print("PROJECT AUDIT: INCOMPLETE")
