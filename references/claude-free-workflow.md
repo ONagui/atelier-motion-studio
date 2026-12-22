@@ -1,45 +1,46 @@
-# Using Atelier Motion Studio with Claude Free
+# Using Atelier Motion Studio with Claude
 
-## Important distinction
+**Plan/feature snapshot verified: 2026-12-22.** Anthropic's current Help Center says custom Skills are available on Free, Pro, Max, Ultra, Team, and Enterprise, provided Code execution and file creation is enabled for individual plans. Claude Projects are also available on Free; the current Help Center states a maximum of five Projects for Free accounts. These limits and interface labels can change.
 
-Claude.ai custom Skills and Claude Projects are different features. Check Anthropic's current Help Center for the latest plan and regional availability before relying on a specific limit or upload capability.
+Official references:
+- Skills overview: https://support.claude.com/en/articles/12512176-what-are-skills
+- Use/upload Skills: https://support.claude.com/en/articles/12512180-use-skills-in-claude
+- Projects: https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects
 
-## Recommended Project setup
+## Recommended: upload as a Custom Skill
 
-1. Open Claude and go to Projects.
-2. Create a project named **Atelier Motion Studio**.
-3. Open Project Instructions.
-4. Paste the complete contents of `templates/claude-project-instructions.md`.
-5. Add `SKILL.md` to Project Knowledge.
-6. Add `references/decision-and-delivery-framework.md`, `references/production-playbooks.md`, `references/advanced-craft-standards.md`, `references/free-toolchain.md`, and `references/quality-lab.md`.
-7. Add only the modality-specific references and project files needed for the current task; add `references/test-suite.md` when evaluating the Skill itself.
-8. Start a new conversation inside the Project and describe one clear deliverable.
+1. In Claude, open Settings → Capabilities and enable Code execution and file creation (the exact label may change).
+2. Open the Skills area. If the upload option is not visible, check the current Help Center instructions and account availability.
+3. Package the Skill folder as a ZIP with `SKILL.md` at the root and the required `references/`, `templates/`, and `scripts/` folders inside.
+4. Upload the ZIP and enable the Skill.
+5. Start a new conversation and test it with the prompts in `references/test-suite.md`.
 
-If the Project feature is missing in the account or region, use the manual fallback below.
+The Skill supplies instructions, scripts, and reference material; it does not grant Blender, a local filesystem, browser control, video generation, deployment, paid credits, or permissions that the active Claude environment does not expose.
 
-## Knowledge-file usage
+## Alternative: Claude Project
 
-Follow the knowledge-file order and conflict precedence in Project Instructions. Do not paste every reference into every request. For a short or unrelated question, answer normally without forcing the full production workflow. For substantial work, load the decision framework first, then the chosen modality playbook and only the relevant craft, toolchain, and QA guidance.
+Use a Project when you want a persistent workspace with project-specific instructions and knowledge:
+
+1. Create a Project named **Atelier Motion Studio**.
+2. Paste `templates/claude-project-instructions.md` into Project Instructions.
+3. Add `SKILL.md` and the core references: decision framework, production playbooks, advanced craft standards, free toolchain, and Quality Lab.
+4. Add only the modality-specific reference and current project files needed for the task.
+5. Start a fresh chat inside the Project and run a relevant acceptance prompt.
+
+Projects are available on Free according to Anthropic's Help Center; Free accounts currently have a stated maximum of five. Project instructions/knowledge are useful, but are not identical to dynamically activated Custom Skills.
+
+## Context and usage discipline
+
+- Give one clear deliverable per request.
+- Attach only assets needed for the current milestone.
+- Work in stages: brief/route, first artifact, QA, correction, delivery.
+- Keep local copies of the brief and PROJECT_STATE.md.
+- If a usage limit is reached, resume from saved state rather than assuming work was preserved.
 
 ## Manual fallback
 
-Start a new chat and paste:
-- the contents of `templates/claude-project-instructions.md`;
-- `SKILL.md`;
-- the decision framework and the specific relevant playbook/reference;
-- the project brief and only the assets needed for the current milestone.
+If Skills or Projects are unavailable in the account, paste the contents of `templates/claude-project-instructions.md`, then provide `SKILL.md`, the decision framework, and only the relevant modality playbook/reference. This uses more context and is less persistent.
 
-This is less persistent and may consume more context. Keep a local copy of the brief and PROJECT_STATE.md.
+## Verification record
 
-## Usage-limit strategy
-
-- Give Claude one clear deliverable per request.
-- Attach only the assets needed for the current milestone.
-- Ask for a concise plan before requesting a large code or document output.
-- Work in stages: brief/plan, first version, QA, corrections.
-- Save important outputs and state outside the chat.
-- If usage limits are reached, do not assume the project or files were lost; resume from saved state when access returns.
-
-## What this setup does not provide
-
-Project Instructions and Project Knowledge do not unlock custom Skills, Claude Code, paid models, extra usage, external services, local files, video generation, 3D rendering, or deployment by themselves. Use only the tools visible and available in the current account.
+Last checked: 2026-12-22. Re-check the three official Anthropic links above before relying on plan limits, UI labels, or upload procedures. This document records the state found on that date; it is not a promise that the feature remains unchanged.
