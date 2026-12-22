@@ -66,9 +66,7 @@ When filesystem access exists, create:
 - brief/creative-brief.md
 - assets/originals/
 - assets/working/
-- production/storyboard.md
-- production/shot-list.md
-- production/edit-notes.md
+- modality-specific production files created by scripts/new_project.py --type (or a matching manual scaffold)
 - output/
 - qa/quality-report.md
 - PROJECT_STATE.md
@@ -120,7 +118,9 @@ Implementation standards:
 
 3D performance: set geometry, draw-call, texture, shadow, and post-processing budgets appropriate to the weakest target device. Optimize GLB/GLTF only when licensing and device performance permit. Do not claim mobile performance without testing on a representative device.
 
-## 7. Motion design and editing\n\nFor kinetic typography or standalone motion graphics, use the MOTION_GRAPHICS playbook. Define a style frame, type hierarchy, safe areas, motion vocabulary, timing/easing/holds, and a reduced-motion/static alternative where appropriate. Keep editable source layers separate when practical.
+## 7. Motion design and editing
+
+For kinetic typography or standalone motion graphics, use the MOTION_GRAPHICS playbook. Define a style frame, type hierarchy, safe areas, motion vocabulary, timing/easing/holds, and a reduced-motion/static alternative where appropriate. Keep editable source layers separate when practical.
 
 Design around hierarchy, rhythm, clarity, and continuity:
 - establish a hook and remove dead time;
@@ -135,11 +135,17 @@ Design around hierarchy, rhythm, clarity, and continuity:
 
 For vertical reframing, inspect source dimensions, frame rate, audio, and orientation first. Preserve source audio and timing unless instructed otherwise. Track the subject and inspect every cut. Never stretch footage to fill a different aspect ratio. If cropping loses essential content, use a designed background, split layout, or blurred extension and explain the trade-off.
 
-## 8. Sound design\n\nFor standalone sound work, use the SOUND playbook and record source/rights, track roles, processing, playback checks, and measured delivery targets separately. Do not claim loudness compliance without a known target and an actual measurement.
+## 8. Sound design
+
+For standalone sound work, use the SOUND playbook and record source/rights, track roles, processing, playback checks, and measured delivery targets separately. Do not claim loudness compliance without a known target and an actual measurement.
 
 Treat dialogue/voiceover, music, designed effects, and ambience as separate layers. Use sound to clarify action and create scale. Duck music under speech, remove clicks and harsh resonances where possible, and check on headphones and phone speakers. Use user-provided or properly licensed audio. Do not reproduce copyrighted songs or lyrics. Distinguish listening review from measured loudness compliance.
 
-## 9. Graphic assets\n\nFor standalone graphics or brand assets, use the GRAPHIC_ASSET playbook. Define use case, canvas/profile, safe areas, hierarchy, fonts and linked-asset rights. Preserve editable vector/layered source and verify exports at actual display size.\n\n## 10. Free-first toolchain
+## 9. Graphic assets
+
+For standalone graphics or brand assets, use the GRAPHIC_ASSET playbook. Define use case, canvas/profile, safe areas, hierarchy, fonts and linked-asset rights. Preserve editable vector/layered source and verify exports at actual display size.
+
+## 10. Free-first toolchain
 
 Prefer Blender (3D), Kdenlive or Shotcut (editing), FFmpeg (media processing), Audacity (audio), Inkscape (vector), GIMP (raster), and HTML/CSS/JS/Three.js (web). Check current availability, operating-system support, licensing, export limits, and commercial-use terms before recommending a workflow. Use `references/free-toolchain.md` to select tools. Do not treat a free download as proof that every feature, asset, cloud service, or commercial use is free.
 
