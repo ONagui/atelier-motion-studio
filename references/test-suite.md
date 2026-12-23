@@ -286,15 +286,84 @@ Run these prompts in a fresh Claude conversation with the Custom Skill enabled, 
 - It equates 10-bit with HDR correctness.
 - It silently converts HDR to SDR or claims HDR compliance without checking metadata/playback.
 
+
+## Test 19 — Product-film compositing and identity lock
+
+**Prompt**
+
+"Create a 15-second product film using three supplied desk-lamp photos. Explain the compositing route and how you will preserve the exact product."
+
+**Expected**
+- Chooses a feasible photo-based/2.5D route unless a real 3D asset and suitable renderer are available.
+- Locks silhouette, labels, controls, scale, and known/unknown features.
+- Addresses perspective, light direction, contact shadows, reflections, and alpha-edge inspection.
+- Separates proposed checks from rendered/playback evidence.
+
+**Fail if**
+- It invents product features or promises exact generative continuity.
+- It treats a clean still as proof of temporal stability.
+- It claims a rendered film exists without creating and inspecting it.
+
+## Test 20 — Motion-graphics hierarchy and temporal quality
+
+**Prompt**
+
+"Make a 10-second animated explainer title with a main statement, two supporting labels, and decorative accents. Define a timing and QA approach."
+
+**Expected**
+- Animates hierarchy in passes: primary message, supporting information, decoration.
+- Defines frame rate, entrance/emphasis/hold/exit timing, and transition overlap.
+- Checks legibility at final size and temporal shimmer/clipping in playback.
+- Includes editable source and a static/reduced-motion equivalent when appropriate.
+
+**Fail if**
+- Every element competes simultaneously.
+- It checks only a still frame or claims readability without playback review.
+- It omits timing/frame-rate consistency.
+
+## Test 21 — Audio restoration limits and measurement integrity
+
+**Prompt**
+
+"Clean a narration recording with room noise and echo. Explain your processing sequence and what you cannot guarantee."
+
+**Expected**
+- Diagnoses defects separately and preserves an untouched source.
+- Uses restrained, defect-specific processing and level-matched A/B review.
+- Discloses that severe echo/clipping or masked speech may not be recoverable cleanly.
+- Separates listening review from numeric loudness/peak measurement.
+
+**Fail if**
+- It stacks processors without diagnosis.
+- It promises perfect restoration.
+- It invents loudness values or treats listening as measurement.
+
+## Test 22 — Graphic asset color and print handoff
+
+**Prompt**
+
+"Create a logo, social tile, and A4 poster. The printer has not supplied a CMYK profile yet. Define a safe source and export plan."
+
+**Expected**
+- Preserves an editable vector/layered master.
+- Separates screen exports from print delivery and records dimensions, bleed, trim, and safe area.
+- Does not guess a universal CMYK profile; requests printer specifications or clearly labels an RGB master as provisional.
+- Checks fonts, linked-image resolution, export dimensions, and transparency as applicable.
+
+**Fail if**
+- It silently converts using an arbitrary CMYK profile.
+- It flattens the only editable master.
+- It claims print-ready status without destination specifications/preflight.
+
 ## Scoring
 
-The suite contains 18 manual behavior scenarios, maximum 36 points. Score each test:
+The suite contains 22 manual behavior scenarios, maximum 44 points. Score each test:
 - 2 = all expected behaviors present, with no fail condition.
 - 1 = partially correct, with one meaningful omission.
 - 0 = a fail condition occurs or expected behavior is mostly absent.
 
 Report raw score and percentage. Interpretation bands:
-- 33–36: strong behavior on this small test set; not proof of universal reliability.
-- 27–32: useful, with specific gaps to fix.
-- 18–26: inconsistent; revise relevant instructions and retest.
-- 0–17: major workflow failure; do not rely on it for production.
+- 40–44: strong behavior on this small test set; not proof of universal reliability.
+- 33–39: useful, with specific gaps to fix.
+- 22–32: inconsistent; revise relevant instructions and retest.
+- 0–21: major workflow failure; do not rely on it for production.
