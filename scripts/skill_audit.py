@@ -41,7 +41,8 @@ def main() -> int:
     software_files = (
         "software-engineering/SKILL.md",
         "software-engineering/references/test-suite.md",
-        "software-engineering/references/claude-free-workflow.md",\n        "software-engineering/references/software-engineering-playbook.md",
+        "software-engineering/references/claude-free-workflow.md",
+        "software-engineering/references/software-engineering-playbook.md",
         "software-engineering/references/software-quality.md",
         "software-engineering/references/decision-and-delivery-framework.md",
         "software-engineering/templates/PROJECT_STATE.md",
