@@ -29,7 +29,9 @@ Apply the canonical status decision and evidence vocabulary in `decision-and-del
 - [ ] Loading, error, no-WebGL fallbacks work.
 - [ ] Touch and mouse interaction checked.
 - [ ] Performance checked on representative device.
-- [ ] Contrast, semantics, labels, alt text reviewed.
+- [ ] Contrast measured for default, hover, focus, and text-over-image states; WCAG target sizes checked.
+- [ ] Keyboard order, focus visibility, 200% zoom/reflow, reduced-motion, captions/transcript, and flash risk reviewed as applicable.
+- [ ] Core Web Vitals and transfer budgets measured on a representative device; lab and field evidence distinguished.
 - [ ] Build/console errors checked where possible.
 
 ## Video edit
@@ -37,9 +39,10 @@ Apply the canonical status decision and evidence vocabulary in `decision-and-del
 - [ ] Reframing preserves important subjects/context.
 - [ ] Dialogue/music/effects balanced.
 - [ ] Captions match speech and stay in safe areas.
-- [ ] Color/exposure continuity acceptable.
+- [ ] Color/exposure continuity and source-to-output color transform acceptable.
+- [ ] SDR/HDR, primaries, transfer function, range, bit depth, and output tags checked when relevant.
 - [ ] Full export plays through to end.
-- [ ] Dimensions, frame rate, duration, codec verified.
+- [ ] Dimensions, frame rate, duration, codec/container, audio, and playback compatibility verified.
 
 ## Motion graphics
 - [ ] Reading order/hierarchy clear without motion.
@@ -64,7 +67,7 @@ Apply the canonical status decision and evidence vocabulary in `decision-and-del
 - [ ] Hierarchy/legibility checked at actual size.
 - [ ] Contrast/safe areas acceptable.
 - [ ] Fonts/assets present and licensed for intended use.
-- [ ] Color mode/profile/transparency correct.
+- [ ] Color mode/profile/transparency correct; wide-gamut/HDR assets transformed intentionally.
 - [ ] Editable source and exports inventoried separately.
 
 ## Code and delivery
