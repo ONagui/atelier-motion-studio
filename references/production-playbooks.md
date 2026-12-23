@@ -163,7 +163,7 @@ Use this playbook for a complete application, internal business system, API, or 
 - Identify users and roles, business goals, jobs-to-be-done, current workflow, pain points, success measures, and decision owner.
 - Convert broad requests into user stories and observable acceptance criteria. Separate must-have launch scope from later enhancements.
 - Map primary journeys, navigation, permissions, data lifecycle, integrations, edge cases, and failure states.
-- For financial/business systems, define each metric precisely: revenue versus cash received, cost categories, gross/net profit, margin, forecast versus actual, date range, tax treatment, currency, rounding, and source of truth. Never invent accounting rules; mark assumptions and request confirmation where they materially affect decisions.
+- For financial/business systems, define each metric precisely: revenue versus cash received, cost categories, gross/net profit, profit margin, forecast versus actual, date range, tax treatment, currency, rounding, and source of truth. Never invent accounting rules; mark assumptions and request confirmation where they materially affect decisions.
 - Use realistic synthetic sample data. Never require real client, payroll, banking, or credential data to prototype.
 
 ### 2. Inspect before designing or coding
