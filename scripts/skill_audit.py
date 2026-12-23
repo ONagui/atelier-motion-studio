@@ -306,7 +306,7 @@ def main() -> int:
     project_instructions = ROOT / "templates/claude-project-instructions.md"
     if project_instructions.is_file():
         project_text = project_instructions.read_text(encoding="utf-8")
-        for phrase in ("repository references are the specification", "Do not load every reference", "HYBRID requires independently necessary deliverables"):
+        for phrase in ("Repository references are the specification", "Never load every reference", "HYBRID requires independently necessary deliverables"):
             if phrase not in project_text:
                 problems.append(f"Project Instructions missing context/authority rule: {phrase}")
 
