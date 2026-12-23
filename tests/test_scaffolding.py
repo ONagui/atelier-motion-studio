@@ -135,6 +135,8 @@ class ProjectScaffoldTests(unittest.TestCase):
     def test_free_packages_are_separate_and_minimal(self) -> None:
         result = self.run_script(ROOT / "scripts" / "package_skills.py")
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertLessEqual(len((ROOT / "templates" / "RESUME_CHECKPOINT.md").read_text(encoding="utf-8").splitlines()), 15)
+        self.assertLessEqual(len((ROOT / "software-engineering" / "templates" / "RESUME_CHECKPOINT.md").read_text(encoding="utf-8").splitlines()), 15)
         motion = ROOT / "dist" / "Atelier-Motion-Studio-Free.zip"
         software = ROOT / "dist" / "Atelier-Software-Engineering-Free.zip"
         try:
@@ -149,6 +151,8 @@ class ProjectScaffoldTests(unittest.TestCase):
                 self.assertIn("SKILL.md", names)
                 self.assertIn("references/software-engineering-playbook.md", names)
                 self.assertNotIn("references/playbooks/motion-graphics.md", names)
+                self.assertIn("references/claude-free-workflow.md", names)
+                self.assertNotIn("references/test-suite.md", names)
         finally:
             for path in (motion, software):
                 if path.exists(): path.unlink()
