@@ -163,13 +163,13 @@ def main() -> int:
     suite = ROOT / "references/test-suite.md"
     if suite.is_file():
         suite_text = suite.read_text(encoding="utf-8")
-        for number in range(1, 19):
+        for number in range(1, 23):
             if f"## Test {number} —" not in suite_text:
                 problems.append(f"test suite missing scenario {number}")
-        last_test = suite_text.rfind("## Test 18 —")
+        last_test = suite_text.rfind("## Test 22 —")
         scoring = suite_text.rfind("## Scoring")
-        if scoring < last_test or not re.search(r"maximum\s+36\s+points", suite_text, re.IGNORECASE):
-            problems.append("test suite scoring must follow all 18 scenarios and use a 36-point maximum")
+        if scoring < last_test or not re.search(r"maximum\s+44\s+points", suite_text, re.IGNORECASE):
+            problems.append("test suite scoring must follow all 22 scenarios and use a 44-point maximum")
 
     project_instructions = ROOT / "templates/claude-project-instructions.md"
     if project_instructions.is_file():
