@@ -26,7 +26,7 @@ A Skill provides instructions and resources, not extra quota, a stronger model, 
 Projects are available on Free, currently up to five per account. Use a Project for persistent context around a specific ongoing project, not as a dump of the whole repository.
 
 - Paste the compact `templates/claude-project-instructions.md` into Project Instructions.
-- Add only the current brief, compact PROJECT_STATE, and the only the selected modality's playbook and QA file.
+- Add only the current brief, compact PROJECT_STATE, and only the selected modality's playbook and QA file.
 - Do not upload all playbooks, all examples, the full test suite, and unrelated source assets by default.
 - Keep approved source assets in the Project only when Claude needs them for the current milestone.
 
