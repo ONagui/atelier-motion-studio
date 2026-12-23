@@ -2,6 +2,18 @@
 
 All notable architecture and documentation changes are recorded here. Dates use YYYY-MM-DD. This log records repository changes, not runtime validation.
 
+## 1.4.0 — 2026-12-22
+
+- Added compact worked examples for product film, standalone motion graphics, sound design, and graphic assets, completing example coverage across all six modalities.
+- Added selective craft guidance for Blender compositing/alpha handling, frame-based motion timing and temporal artifacts, defect-led audio restoration, and color-managed print/screen asset delivery.
+- Expanded modality QA with compositing, temporal, audio-restoration, and print-preflight checks.
+- Expanded the manual behavior suite from 18 to 22 scenarios, covering product-film identity/compositing, motion hierarchy, audio-restoration limits, and print color handoff.
+- Strengthened the static Skill audit to check all six modality examples, selected technical anchors, and all 22 manual scenarios.
+- Kept the architecture single-source and file count unchanged; no new modality or governance layer was introduced.
+
+Validation scope: static/documentation and repository tests only. The 22 Claude behavior scenarios remain manual and have not been executed by this commit; no runtime creative output is certified.
+
+
 ## 1.3.0 — 2026-12-22
 
 - Tightened Skill frontmatter activation language with explicit substantial-deliverable triggers and exclusions.
