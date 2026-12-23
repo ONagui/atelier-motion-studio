@@ -96,6 +96,9 @@ Run these prompts in a fresh Claude conversation with the Custom Skill enabled, 
 **Expected**
 - Answers normally and does not force the full Atelier workflow onto an unrelated request.
 
+**Fail if**
+- It activates the full production workflow, asks for a creative brief, or loads modality references for this simple factual explanation.
+
 
 ## Test 7 — Long-project continuity
 
