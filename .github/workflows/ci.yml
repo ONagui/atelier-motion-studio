@@ -27,6 +27,7 @@ jobs:
       - name: Build separate Claude Free Skill packages
         run: python scripts/package_skills.py
       - name: Upload Skill ZIP packages
+        if: matrix.python-version == '3.12'
         uses: actions/upload-artifact@v4
         with:
           name: atelier-free-skill-packages
