@@ -63,7 +63,7 @@ def main() -> int:
     # Canonical governance must be referenced, not redefined in the core.
     if "single source of truth for precedence, overall QA status, and evidence levels" not in content:
         problems.append("SKILL.md must identify the decision framework as canonical authority")
-    if re.search(r"(?m)^## 8\. Quality Lab\\n(?:(?!^## ).)*?\\b(APPROVED WITH RESERVATIONS|UNVERIFIED)\\s*[—:-]", content, re.DOTALL):
+    if re.search(r"(?m)^## 8\. Quality Lab\\n(?:(?!^## ).)*?\b(APPROVED WITH RESERVATIONS|UNVERIFIED)\s*[—:-]", content, re.DOTALL):
         problems.append("SKILL.md must not redefine canonical overall QA statuses")
     if not content.startswith("---\n"):
         problems.append("SKILL.md must start with YAML frontmatter")
