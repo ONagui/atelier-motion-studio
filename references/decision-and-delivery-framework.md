@@ -104,6 +104,10 @@ Handoff: dimensions, frame rate, duration, codec/audio, source-vs-output invento
 Identify dialogue, music, effects, ambience separately; record source/rights; define processing, fades, ducking, cleanup, and format. State sample rate, bit depth, channel layout, and format when relevant. Distinguish listening review from measured loudness/peak compliance. Record playback systems and inventory session/master separately.
 
 ### E. Design assets
+Plan: define purpose, audience, canvas, aspect, color mode/profile, screen/print use, and safe areas.
+Source: preserve an editable vector/layered master, organized linked images, font records, and license/provenance notes.
+Handoff: dimensions, bleed, safe area, color/profile, editable source, export inventory, fonts/assets/licenses, and preflight evidence.
+
 ### F. Software product
 
 Plan: users/roles, business goals, core journeys, measurable requirements, metric definitions, data classification, domain model, architecture decisions, authorization model, threat model, deployment/rollback, and operational ownership.
