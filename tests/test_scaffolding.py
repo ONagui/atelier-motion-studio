@@ -28,6 +28,7 @@ class ProjectScaffoldTests(unittest.TestCase):
             "motion-graphics": ("production/motion-spec.md", "MOTION_GRAPHICS"),
             "sound": ("production/track-map.md", "SOUND"),
             "graphic-asset": ("production/asset-register.md", "GRAPHIC_ASSET"),
+            "software-product": ("production/product-spec.md", "SOFTWARE_PRODUCT"),
             "hybrid": ("production/deliverable-map.md", "HYBRID"),
         }
         with tempfile.TemporaryDirectory() as temp:
@@ -44,6 +45,33 @@ class ProjectScaffoldTests(unittest.TestCase):
                 self.assertIn(f"- Primary modality: {state_value}", brief)
                 self.assertIn("## Acceptance criteria and traceability", state)
                 self.assertIn("## Delivery manifest", state)
+
+    def test_software_product_scaffold_creates_engineering_artifacts(self) -> None:
+        with tempfile.TemporaryDirectory() as temp:
+            parent = Path(temp)
+            result = self.run_script(
+                NEW_PROJECT, "Sistema Empresarial", "--type", "software-product",
+                "--parent", str(parent),
+            )
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            root = parent / "sistema-empresarial"
+            for relative in (
+                "production/product-spec.md",
+                "production/architecture.md",
+                "production/test-plan.md",
+                "production/security-review.md",
+            ):
+                self.assertTrue((root / relative).is_file(), relative)
+            state = (root / "PROJECT_STATE.md").read_text(encoding="utf-8")
+            self.assertIn("## Software engineering state", state)
+            state_path = root / "PROJECT_STATE.md"
+            state = state.replace(
+                "| A1 | | Critical / Important / Optional | | | NOT RUN | |",
+                "| A1 | Login and role access work | Critical | Each role can access only permitted screens and records | Runtime test | NOT RUN | |",
+            )
+            state_path.write_text(state, encoding="utf-8")
+            audit = self.run_script(PROJECT_AUDIT, str(root))
+            self.assertEqual(audit.returncode, 0, audit.stdout + audit.stderr)
 
     def test_hybrid_scaffold_creates_requested_secondary_streams(self) -> None:
         with tempfile.TemporaryDirectory() as temp:
