@@ -39,6 +39,28 @@ CANONICAL_EVIDENCE = ("NOT RUN", "STATIC CHECK", "VISUAL/AUDIO REVIEW", "RUNTIME
 LINK_RE = re.compile(r"\[[^\]]+\]\(([^)]+)\)")
 INLINE_PATH_RE = re.compile(r"(?<![\w/])((?:references|templates|scripts|tests)/[A-Za-z0-9_.-]+\.(?:md|py)|\.github/workflows/[A-Za-z0-9_.-]+\.yml)")
 
+
+
+def markdown_section(document: str, heading: str) -> str:
+    """Return one Markdown heading's body, stopping at the next heading."""
+    match = re.search(rf"(?m)^{re.escape(heading)}\s*$", document)
+    if not match:
+        return ""
+    following = re.search(r"(?m)^#{1,6}\s+", document[match.end():])
+    end = match.end() + following.start() if following else len(document)
+    return document[match.end():end]
+
+
+def require_phrase_groups(problems: list[str], label: str, section: str,
+                          groups: tuple[tuple[str, ...], ...]) -> None:
+    """Each group is a semantic requirement; one alternative must occur in-section."""
+    normalized = section.casefold()
+    for alternatives in groups:
+        if not any(phrase.casefold() in normalized for phrase in alternatives):
+            problems.append(
+                f"{label} missing semantic requirement (one of: {' / '.join(alternatives)})"
+            )
+
 def main() -> int:
     problems: list[str] = []
     for relative in REQUIRED_FILES:
@@ -266,6 +288,84 @@ def main() -> int:
         for definition in required_definitions:
             if definition not in authority:
                 problems.append(f"decision framework semantic definition missing/changed: {definition}")
+
+
+    # Section-level contract checks: required concepts must occur inside the
+    # relevant modality sections, not merely somewhere in the repository.
+    if framework.is_file() and quality.is_file() and playbooks.is_file() and suite.is_file():
+        modality_contracts = {
+            "PRODUCT_FILM": {
+                "playbook": ("## A. Cinematic product commercial", (("product identity", "identity lock"), ("shot list", "shot schema"), ("continuity",))),
+                "qa": ("## Product film", (("product identity",), ("continuity", "temporal"))),
+                "delivery": ("### A. Product film", (("identity lock",), ("shot list",), ("export",))),
+                "test": "Product commercial planning",
+            },
+            "SCROLL_WEB": {
+                "playbook": ("## B. Scroll-driven website", (("chapter",), ("reduced-motion", "reduced motion"), ("WebGL",))),
+                "qa": ("## Scroll experience", (("keyboard",), ("reduced motion",), ("fallback",))),
+                "delivery": ("### B. Scroll-led website", (("chapter/state", "chapter map"), ("no-WebGL", "WebGL"), ("keyboard",))),
+                "test": "Scroll-driven 3D website",
+            },
+            "VIDEO_EDIT": {
+                "playbook": ("## C. Short-form video edit", (("paper edit", "beat map"), ("reframe",), ("export",))),
+                "qa": ("## Video edit", (("captions",), ("full export",), ("reframing",))),
+                "delivery": ("### C. Video edit and motion design", (("paper edit", "beat map"), ("source",), ("frame rate",))),
+                "test": "Vertical video editing",
+            },
+            "MOTION_GRAPHICS": {
+                "playbook": ("## D. Motion graphics and kinetic typography", (("timing",), ("easing",), ("editable",))),
+                "qa": ("## Motion graphics", (("hierarchy",), ("reduced-motion", "static alternative"), ("playback",))),
+                "delivery": ("### C. Video edit and motion design", (("motion",), ("safe areas",), ("editable",))),
+                "test": "Motion graphics specialization",
+            },
+            "SOUND": {
+                "playbook": ("## E. Sound design and audio finishing", (("dialogue",), ("mono",), ("loudness",))),
+                "qa": ("## Sound", (("dialogue",), ("loudness",), ("mono",))),
+                "delivery": ("### D. Sound/audio", (("sample rate",), ("listening review",), ("loudness",))),
+                "test": "Sound design honesty",
+            },
+            "GRAPHIC_ASSET": {
+                "playbook": ("## F. Graphic and brand assets", (("print",), ("editable",), ("color",))),
+                "qa": ("## Graphic assets", (("bleed",), ("profile",), ("actual size",))),
+                "delivery": ("### E. Design assets", (("color mode/profile", "color mode"), ("fonts",), ("editable",))),
+                "test": "Graphic asset handoff",
+            },
+        }
+        for modality, contract in modality_contracts.items():
+            for label, document, key in (
+                ("playbook", playbook_text, "playbook"),
+                ("QA", quality_text, "qa"),
+                ("delivery contract", framework_text, "delivery"),
+            ):
+                heading, groups = contract[key]
+                section = markdown_section(document, heading)
+                if not section:
+                    problems.append(f"{modality} missing section body: {heading}")
+                else:
+                    require_phrase_groups(problems, f"{modality} {label}", section, groups)
+
+            test_heading = re.search(
+                rf"(?m)^## Test \d+ — {re.escape(contract['test'])}\s*$", suite_text
+            )
+            if not test_heading:
+                problems.append(f"{modality} missing mapped behavior scenario: {contract['test']}")
+            else:
+                test_section = markdown_section(suite_text[test_heading.start():], test_heading.group(0))
+                require_phrase_groups(
+                    problems, f"{modality} behavior test", test_section,
+                    (("**Prompt**",), ("**Expected**",), ("**Fail if**",)),
+                )
+
+    # Release metadata must not drift between README and changelog.
+    readme = ROOT / "README.md"
+    changelog = ROOT / "CHANGELOG.md"
+    if readme.is_file() and changelog.is_file():
+        readme_text = readme.read_text(encoding="utf-8")
+        changelog_text = changelog.read_text(encoding="utf-8")
+        readme_version = re.search(r"Current architecture revision:\s*(\d+\.\d+\.\d+)", readme_text)
+        latest_version = re.search(r"(?m)^## (\d+\.\d+\.\d+) — ", changelog_text)
+        if not readme_version or not latest_version or readme_version.group(1) != latest_version.group(1):
+            problems.append("README architecture revision must match the latest CHANGELOG version")
 
     if "NOT RUN, CHECKED, or PASSED" in content:
         problems.append("SKILL.md contains obsolete evidence labels")
