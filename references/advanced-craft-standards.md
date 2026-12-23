@@ -40,25 +40,11 @@ Accessibility: semantic landmarks/heading order, keyboard-operable controls, vis
 
 Performance: set budgets from the weakest target device and scene complexity. Record actual device/browser, asset sizes, loading observations, frame-rate method if measured, and issues. Compress/lazy-load assets, avoid unnecessary real-time shadows/post-processing, and pause offscreen work. Do not invent universal polygon, draw-call, or texture limits: establish project-specific budgets, document the target device and measurement method, and revise based on observed performance.
 
-## 7. Compositing, restoration, and color-managed design
+## 7. Specialized craft references
 
-### Blender compositing
-- Separate render layers/passes by purpose; name them consistently and document alpha mode, color space, and dependencies.
-- Match perspective, exposure, light direction, contact shadows, reflections, grain, and motion blur before adding atmosphere or glow.
-- Inspect alpha edges against both light and dark backgrounds; check premultiplication, fringe, and color shifts after interchange.
-- Render a representative frame and short motion sample before a full sequence. A clean still does not prove temporal stability.
+Use the matching technical subsection in references/production-playbooks.md §J for compositing, motion timing, audio restoration/mix, and graphic/print delivery. That section owns the actionable modality-specific procedures; this file supplies cross-modal principles. This avoids maintaining two competing copies of the same checklist.
 
-### Audio restoration
-- Identify the defect before selecting a processor. Preserve the untouched source and level-match A/B comparisons.
-- Apply only processing that addresses an observed problem; excessive denoising, gating, EQ, or compression can damage intelligibility and naturalness.
-- Distinguish repair limits from mix decisions. Irrecoverable clipping, severe room echo, or masked speech must be disclosed rather than promised away.
-- Keep listening review separate from peak/loudness measurement and record the target, meter, and result when measured.
-
-### Graphic color and print
-- Establish screen/print destination, document profile, physical dimensions, resolution, bleed, trim, and safe area before export.
-- Use a printer/vendor-supplied CMYK profile when available; never guess a universal CMYK conversion. Preserve a managed RGB master when destination specs are unknown.
-- Check font embedding/outlining requirements, linked-image resolution, overprint/knockout, and PDF preflight/separations when applicable.
-- Verify exported dimensions, transparency, and appearance at actual size; profile conversion is not a substitute for proofing.
+For simulation-heavy work, treat caches, collision behavior, solver settings, scale, and deterministic re-renders as production dependencies—not decorative details. Validate a low-cost representative range before committing to a full bake/render.
 
 ## 8. Technical delivery
 
