@@ -362,7 +362,7 @@ def main() -> int:
     if readme.is_file() and changelog.is_file():
         readme_text = readme.read_text(encoding="utf-8")
         changelog_text = changelog.read_text(encoding="utf-8")
-        readme_version = re.search(r"Current architecture revision:\s*(\d+\.\d+\.\d+)", readme_text)
+        readme_version = re.search(r"Current architecture revision: .(\d+\.\d+\.\d+)", readme_text)
         latest_version = re.search(r"(?m)^## (\d+\.\d+\.\d+) — ", changelog_text)
         if not readme_version or not latest_version or readme_version.group(1) != latest_version.group(1):
             problems.append("README architecture revision must match the latest CHANGELOG version")
