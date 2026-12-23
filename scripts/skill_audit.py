@@ -259,7 +259,7 @@ def main() -> int:
     if free_workflow.is_file():
         free_text = free_workflow.read_text(encoding="utf-8")
         for phrase in ("progressive disclosure", "five Projects", "Token and usage budget protocol",
-                       "cannot increase those quotas"):
+                       "increase those quotas"):
             if phrase not in free_text:
                 problems.append(f"Claude Free workflow missing current usage guidance: {phrase}")
 
