@@ -308,6 +308,19 @@ def main() -> int:
                 if field not in example:
                     problems.append(f"{example_title} missing package field {field}")
 
+    if "SOFTWARE_PRODUCT" in content:
+        for phrase in ("use available authorized repository, file, terminal, test, and browser tools",
+                       "complete patch/file set and exact commands"):
+            if phrase not in content:
+                problems.append(f"SKILL.md software execution contract missing: {phrase}")
+    free_workflow = ROOT / "references/claude-free-workflow.md"
+    if free_workflow.is_file():
+        free_text = free_workflow.read_text(encoding="utf-8")
+        for phrase in ("one complete vertical slice", "smallest relevant error excerpt",
+                       "whether the app is truly deployed"):
+            if phrase not in free_text:
+                problems.append(f"Claude Free software workflow missing: {phrase}")
+
     # Software-product scaffolding must create the engineering packet, not only a web shell.
     scaffold_script = ROOT / "scripts/new_project.py"
     project_audit_script = ROOT / "scripts/project_audit.py"
