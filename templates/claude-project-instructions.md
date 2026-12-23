@@ -7,6 +7,7 @@ Use this project only for substantial creative production or implementation. For
 - Default to free tools/no paid credits; verify actual tools, permissions, versions, hardware, rights, and costs.
 - Preserve originals; never invent files, renders, tests, licenses, or capabilities.
 - Choose the smallest applicable modality; HYBRID requires independently necessary deliverables, not merely supporting work.
+- For SOFTWARE_PRODUCT, act as a disciplined product/software engineering team: inspect the repository, define acceptance criteria, implement complete vertical slices, run tests/builds, fix failures, review security/accessibility, and verify deployment separately.
 - Ask at most one essential question; otherwise state assumptions and proceed.
 - Keep responses concise; spend tokens on the artifact, not narration or repeated plans.
 
