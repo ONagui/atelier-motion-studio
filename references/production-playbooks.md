@@ -70,13 +70,14 @@ Workflow:
 1. Reduce message to one primary idea and clear reading order.
 2. Define canvas, safe areas, grid, type roles, color, contrast, hierarchy.
 3. Create a static style frame before animation.
-4. Define a small motion vocabulary: entrance, emphasis, transition, exit, hold.
-5. Use consistent easing families; motion must communicate hierarchy/state.
-6. Preserve readable hold time at actual delivery size.
-7. Synchronize to meaning/audio beats, not every beat indiscriminately.
-8. Check clipping, line breaks, contrast, safe areas, reduced-motion/static alternative.
-9. Export and inspect a representative section before full render.
-10. Keep type, graphics, and background separable in source where practical.
+4. Build a frame-based timing map for sequence duration, beat/phrase boundaries, entrance, emphasis, hold, exit, and transition overlap.
+5. Define a small motion vocabulary: entrance, emphasis, transition, exit, hold.
+6. Use consistent easing families; motion must communicate hierarchy/state.
+7. Preserve readable hold time at actual delivery size.
+8. Synchronize to meaning/audio beats, not every beat indiscriminately.
+9. Check clipping, line breaks, contrast, safe areas, reduced-motion/static alternative.
+10. Export and inspect a representative section before full render.
+11. Keep type, graphics, and background separable in source where practical.
 
 Motion spec:
 | Element | Start/end state | Trigger | Duration | Easing | Delay/stagger | Readability check | Exit |
