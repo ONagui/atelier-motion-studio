@@ -177,7 +177,7 @@ class ProjectScaffoldTests(unittest.TestCase):
             audit = self.run_script(PROJECT_AUDIT, str(root))
             self.assertEqual(audit.returncode, 1)
             self.assertIn("populated engineering field: test/build commands", audit.stdout)
-            self.assertIn("software QA report must record", audit.stdout)
+            self.assertIn("QA report must record software/runtime tests and results", audit.stdout)
 
             state = state.replace(
                 "- Test/build commands and latest results:",
