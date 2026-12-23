@@ -2,7 +2,7 @@ name: Atelier Motion Studio CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, 2.0-free-first]
   pull_request:
     branches: [main]
 
