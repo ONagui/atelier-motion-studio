@@ -9,7 +9,7 @@ REQUIRED = [
     "references/decision-and-delivery-framework.md", "references/free-toolchain.md",
     "references/quality-lab.md", "references/shared-production.md",
     "references/advanced-craft-standards.md", "references/claude-free-workflow.md",
-    "references/test-suite.md", "software-engineering/references/test-suite.md",
+    "references/test-suite.md", "software-engineering/references/test-suite.md","software-engineering/references/claude-free-workflow.md",
     "templates/PROJECT_STATE.md", "templates/RESUME_CHECKPOINT.md",
     "templates/creative-brief.md", "templates/claude-project-instructions.md",
     "scripts/new_project.py", "scripts/project_audit.py", "scripts/package_skills.py",
@@ -41,7 +41,7 @@ def main() -> int:
     software_files = (
         "software-engineering/SKILL.md",
         "software-engineering/references/test-suite.md",
-        "software-engineering/references/software-engineering-playbook.md",
+        "software-engineering/references/claude-free-workflow.md",\n        "software-engineering/references/software-engineering-playbook.md",
         "software-engineering/references/software-quality.md",
         "software-engineering/references/decision-and-delivery-framework.md",
         "software-engineering/templates/PROJECT_STATE.md",
