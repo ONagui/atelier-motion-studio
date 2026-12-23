@@ -229,6 +229,40 @@ def main() -> int:
             ):
                 problems.append("test scoring bands must be contiguous, non-overlapping, and cover the full score range")
 
+    # Token economy and animation-library contracts.
+    if "## 3. Context and token economy" not in content:
+        problems.append("SKILL.md missing the token-economy protocol")
+    for phrase in ("QUICK", "STANDARD", "DEEP", "Do not load the whole repository",
+                   "Keep progress updates and final explanations concise"):
+        if phrase not in content:
+            problems.append(f"SKILL.md token-economy protocol missing: {phrase}")
+
+    if playbooks.is_file():
+        animation_heading = "### Motion pattern library"
+        if animation_heading not in playbook_text:
+            problems.append("production playbooks missing the motion pattern library")
+        for family in ("| Transform |", "| Reveals/mattes |", "| Typography |",
+                       "| Shape/vector |", "| 2D/2.5D |", "| Camera/3D |",
+                       "| Character |", "| Particles/procedural |", "| Simulation |",
+                       "| UI/interaction |", "| Scroll-linked |", "| Data motion |",
+                       "| Transitions |", "| Loops/ambient |"):
+            if family not in playbook_text:
+                problems.append(f"motion pattern library missing family: {family}")
+
+    if suite.is_file():
+        for title in ("Token-efficient execution on Claude Free",
+                      "Animation pattern breadth and purposeful selection"):
+            if title not in suite_text:
+                problems.append(f"test suite missing new acceptance scenario: {title}")
+
+    free_workflow = ROOT / "references/claude-free-workflow.md"
+    if free_workflow.is_file():
+        free_text = free_workflow.read_text(encoding="utf-8")
+        for phrase in ("progressive disclosure", "five Projects", "Token and usage budget protocol",
+                       "cannot increase those quotas"):
+            if phrase not in free_text:
+                problems.append(f"Claude Free workflow missing current usage guidance: {phrase}")
+
     # Cross-document modality traceability: each primary modality must exist in
     # the core, playbook, QA checklist, delivery contract, and behavior suite.
     if framework.is_file() and quality.is_file() and playbooks.is_file() and suite.is_file():
