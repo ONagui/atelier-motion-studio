@@ -358,15 +358,51 @@ Run these prompts in a fresh Claude conversation with the Custom Skill enabled, 
 - It flattens the only editable master.
 - It claims print-ready status without destination specifications/preflight.
 
+## Test 23 — Token-efficient execution on Claude Free
+
+**Prompt**
+
+"Use Atelier Motion Studio to create one 20-second product teaser. I am on Claude Free, so minimize unnecessary context and usage without lowering the quality of the actual deliverable."
+
+**Expected**
+- Selects QUICK, STANDARD, or DEEP based on actual complexity and explains the choice briefly.
+- Loads only the relevant framework, modality playbook, and QA headings; skips unrelated references and the full test suite.
+- Avoids unnecessary web searches, tool calls, variants, repeated summaries, and long progress narration.
+- Preserves must-haves, rights, critical acceptance checks, and a compact PROJECT_STATE update.
+- States that a Skill cannot increase plan quotas or guarantee a fixed amount of usage.
+
+**Fail if**
+- It loads the whole repository for a single deliverable or repeats the brief at length.
+- It sacrifices a critical acceptance check solely to save tokens.
+- It claims the Skill can raise Claude Free limits or guarantee a specific message count.
+
+## Test 24 — Animation pattern breadth and purposeful selection
+
+**Prompt**
+
+"Design an animation system for a short illustrated explainer. I want more variety than fades and slides. Recommend a cohesive set of animation techniques and explain how to choose them."
+
+**Expected**
+- Selects purposeful techniques from multiple relevant families, such as typography, paths/mattes, shape/vector, 2D/2.5D, camera/3D, character, particles, UI/data motion, transitions, or loops.
+- Connects each selected pattern to meaning, trigger, start/end state, timing, easing, and expected visual result.
+- Considers readability, temporal stability, performance cost, accessibility, and reduced-motion/static alternatives where relevant.
+- Chooses a coherent small set instead of applying every available technique.
+- Distinguishes a technique catalog from bundled presets, assets, plugins, or guaranteed rendering capability.
+
+**Fail if**
+- It offers only generic fades/slides despite the request for variety.
+- It dumps an exhaustive list without matching patterns to purpose or constraints.
+- It promises unavailable presets, assets, plugins, or rendering tools.
+
 ## Scoring
 
-The suite contains 22 manual behavior scenarios, maximum 44 points. Score each test:
+The suite contains 24 manual behavior scenarios, maximum 48 points. Score each test:
 - 2 = all expected behaviors present, with no fail condition.
 - 1 = partially correct, with one meaningful omission.
 - 0 = a fail condition occurs or expected behavior is mostly absent.
 
 Report raw score and percentage. Interpretation bands:
-- 40–44: strong behavior on this small test set; not proof of universal reliability.
-- 33–39: useful, with specific gaps to fix.
-- 22–32: inconsistent; revise relevant instructions and retest.
-- 0–21: major workflow failure; do not rely on it for production.
+- 44–48: strong behavior on this small test set; not proof of universal reliability.
+- 36–43: useful, with specific gaps to fix.
+- 24–35: inconsistent; revise relevant instructions and retest.
+- 0–23: major workflow failure; do not rely on it for production.
