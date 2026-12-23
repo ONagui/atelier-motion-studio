@@ -60,7 +60,7 @@ Select one primary route; add a secondary route only for a real dependency.
 | CSS/SVG/2D | Story works without real-time 3D | Spatial interaction is essential |
 | 3D/WebGL | Spatial depth materially improves understanding | Device/accessibility/loading budget cannot support it |
 | Manual handoff | Active environment cannot create/export artifact | Suitable authorized tool is available |
-| Software product | A running application, API, workflow, or maintained feature is the accepted outcome | A static prototype or one-off script fully satisfies the brief |
+|  | A running application, API, workflow, or maintained feature is the accepted outcome | A static prototype or one-off script fully satisfies the brief |
 
 ### Gate C — Weighted route scoring
 
@@ -108,14 +108,6 @@ Plan: define purpose, audience, canvas, aspect, color mode/profile, screen/print
 Source: preserve an editable vector/layered master, organized linked images, font records, and license/provenance notes.
 Handoff: dimensions, bleed, safe area, color/profile, editable source, export inventory, fonts/assets/licenses, and preflight evidence.
 
-### F. Software product
-
-Plan: users/roles, business goals, core journeys, measurable requirements, metric definitions, data classification, data model/domain model, architecture decisions, authorization model, threat model, deployment/rollback, and operational ownership.
-Source: editable repository, maintainable code, dependency lock/bounds, environment example without secrets, schema/migrations, automated tests, accessible responsive UI, useful loading/empty/error states, and setup/run/test/build/deploy instructions.
-Handoff: exact revision, verified commands/results, supported runtime, environment-variable names only, migration and backup/restore steps, deployment URL only if published and checked, rollback plan, known defects, security/privacy limitations, and source/output distinction. A local preview, passing build, or deployment configuration is not a live deployment.
-
-Define purpose, audience, canvas, aspect, color mode/profile, screen/print use, and safe areas. Preserve editable vector/layered source. Record fonts, linked images, licenses. Check legibility at actual size, contrast, export dimensions, transparency/background. Inventory source and exports separately.
-
 ## 5. Acceptance and traceability
 
 Before substantial production create:
@@ -161,7 +153,6 @@ Recovery: stop failing operation; preserve successful work/originals; record obs
 ## 8. Scope control
 
 Keep one primary deliverable and few milestones. Add no effect, framework, dependency, or asset without clear benefit. Prioritize correctness, clarity, usability before polish. After three focused correction passes, report remaining trade-offs. If brief changes, preserve approved work and update only affected criteria.
-
 
 ## 9. Worked example — zero-budget vertical product edit
 

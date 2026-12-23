@@ -4,22 +4,11 @@
 
 ## Project identity
 - Project:
-- Primary modality: PRODUCT_FILM / SCROLL_WEB / VIDEO_EDIT / MOTION_GRAPHICS / SOUND / GRAPHIC_ASSET / SOFTWARE_PRODUCT / HYBRID
+- Primary modality: PRODUCT_FILM / SCROLL_WEB / VIDEO_EDIT / MOTION_GRAPHICS / SOUND / GRAPHIC_ASSET / HYBRID
 - Secondary workstreams: None; list only independently required modalities
 - Goal and deliverable:
 - Audience:
 - Main message/takeaway:
-
-## Software engineering state (complete only for SOFTWARE_PRODUCT)
-- Users/roles and permission model:
-- Core workflows and acceptance IDs:
-- Stack/runtime and rationale:
-- Architecture decisions:
-- Data model/migrations:
-- Security/privacy risks and mitigations:
-- Test/build commands and latest results:
-- Deployment target/status (not published unless verified):
-- Backup/rollback plan:
 
 ## Approved direction
 - Creative thesis:

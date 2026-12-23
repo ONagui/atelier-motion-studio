@@ -3,6 +3,7 @@ from __future__ import annotations
 import subprocess
 import sys
 import tempfile
+import zipfile
 import unittest
 from pathlib import Path
 
@@ -28,7 +29,6 @@ class ProjectScaffoldTests(unittest.TestCase):
             "motion-graphics": ("production/motion-spec.md", "MOTION_GRAPHICS"),
             "sound": ("production/track-map.md", "SOUND"),
             "graphic-asset": ("production/asset-register.md", "GRAPHIC_ASSET"),
-            "software-product": ("production/product-spec.md", "SOFTWARE_PRODUCT"),
             "hybrid": ("production/deliverable-map.md", "HYBRID"),
         }
         with tempfile.TemporaryDirectory() as temp:
@@ -45,33 +45,6 @@ class ProjectScaffoldTests(unittest.TestCase):
                 self.assertIn(f"- Primary modality: {state_value}", brief)
                 self.assertIn("## Acceptance criteria and traceability", state)
                 self.assertIn("## Delivery manifest", state)
-
-    def test_software_product_scaffold_creates_engineering_artifacts(self) -> None:
-        with tempfile.TemporaryDirectory() as temp:
-            parent = Path(temp)
-            result = self.run_script(
-                NEW_PROJECT, "Sistema Empresarial", "--type", "software-product",
-                "--parent", str(parent),
-            )
-            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-            root = parent / "sistema-empresarial"
-            for relative in (
-                "production/product-spec.md",
-                "production/architecture.md",
-                "production/test-plan.md",
-                "production/security-review.md",
-            ):
-                self.assertTrue((root / relative).is_file(), relative)
-            state = (root / "PROJECT_STATE.md").read_text(encoding="utf-8")
-            self.assertIn("## Software engineering state", state)
-            state_path = root / "PROJECT_STATE.md"
-            state = state.replace(
-                "| A1 | | Critical / Important / Optional | | | NOT RUN | |",
-                "| A1 | Login and role access work | Critical | Each role can access only permitted screens and records | Runtime test | NOT RUN | |",
-            )
-            state_path.write_text(state, encoding="utf-8")
-            audit = self.run_script(PROJECT_AUDIT, str(root))
-            self.assertEqual(audit.returncode, 0, audit.stdout + audit.stderr)
 
     def test_hybrid_scaffold_creates_requested_secondary_streams(self) -> None:
         with tempfile.TemporaryDirectory() as temp:
@@ -150,56 +123,6 @@ class ProjectScaffoldTests(unittest.TestCase):
             audit = self.run_script(PROJECT_AUDIT, str(root))
             self.assertEqual(audit.returncode, 0, audit.stdout + audit.stderr)
 
-    def test_approved_software_product_requires_engineering_and_runtime_evidence(self) -> None:
-        with tempfile.TemporaryDirectory() as temp:
-            parent = Path(temp)
-            result = self.run_script(
-                NEW_PROJECT, "Sistema Seguro", "--type", "software-product",
-                "--parent", str(parent),
-            )
-            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-            root = parent / "sistema-seguro"
-            state_path = root / "PROJECT_STATE.md"
-            state = state_path.read_text(encoding="utf-8")
-            state = state.replace(
-                "| A1 | | Critical / Important / Optional | | | NOT RUN | |",
-                "| A1 | Role access is enforced | Critical | Each role sees only authorized records | Runtime test | PASS | qa/quality-report.md |",
-            )
-            state = state.replace("- Overall status: UNVERIFIED", "- Overall status: APPROVED")
-            state = state.replace(
-                "| Final output | | |",
-                "| Final output | output/app-release.zip | Verified artifact |",
-            ).replace(
-                "| Evidence/QA report | | |",
-                "| Evidence/QA report | qa/quality-report.md | Runtime test record |",
-            )
-            state_path.write_text(state, encoding="utf-8")
-            audit = self.run_script(PROJECT_AUDIT, str(root))
-            self.assertEqual(audit.returncode, 1)
-            self.assertIn("populated engineering field: test/build commands", audit.stdout)
-            self.assertIn("QA report must record software/runtime tests and results", audit.stdout)
-
-            state = state.replace(
-                "- Test/build commands and latest results:",
-                "- Test/build commands and latest results: pytest -q (passed); npm run build (passed)",
-            ).replace(
-                "- Deployment target/status (not published unless verified):",
-                "- Deployment target/status: Not deployed; approved hosting account not connected",
-            ).replace(
-                "- Backup/rollback plan:",
-                "- Backup/rollback plan: Database backup before migrations; documented restore procedure",
-            )
-            state_path.write_text(state, encoding="utf-8")
-            (root / "qa" / "quality-report.md").write_text(
-                "# Software QA Report\n\n"
-                "- Runtime tests: critical role journeys executed in the test environment.\n"
-                "- Test result: all defined checks passed; no production deployment was performed.\n"
-                "- Build result: production build completed successfully in the recorded environment.\n",
-                encoding="utf-8",
-            )
-            audit = self.run_script(PROJECT_AUDIT, str(root))
-            self.assertEqual(audit.returncode, 0, audit.stdout + audit.stderr)
-
     def test_scaffold_refuses_to_overwrite(self) -> None:
         with tempfile.TemporaryDirectory() as temp:
             parent = Path(temp)
@@ -208,6 +131,33 @@ class ProjectScaffoldTests(unittest.TestCase):
             self.assertEqual(first.returncode, 0)
             self.assertEqual(second.returncode, 2)
             self.assertIn("Refusing to overwrite", second.stdout)
+
+    def test_free_packages_are_separate_and_minimal(self) -> None:
+        result = self.run_script(ROOT / "scripts" / "package_skills.py")
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertLessEqual(len((ROOT / "templates" / "RESUME_CHECKPOINT.md").read_text(encoding="utf-8").splitlines()), 15)
+        self.assertLessEqual(len((ROOT / "software-engineering" / "templates" / "RESUME_CHECKPOINT.md").read_text(encoding="utf-8").splitlines()), 15)
+        motion = ROOT / "dist" / "Atelier-Motion-Studio-Free.zip"
+        software = ROOT / "dist" / "Atelier-Software-Engineering-Free.zip"
+        try:
+            with zipfile.ZipFile(motion) as z:
+                names = set(z.namelist())
+                self.assertIn("SKILL.md", names)
+                self.assertIn("references/playbooks/motion-graphics.md", names)
+                self.assertNotIn("references/test-suite.md", names)
+                self.assertNotIn("software-engineering/SKILL.md", names)
+            with zipfile.ZipFile(software) as z:
+                names = set(z.namelist())
+                self.assertIn("SKILL.md", names)
+                self.assertIn("references/software-engineering-playbook.md", names)
+                self.assertNotIn("references/playbooks/motion-graphics.md", names)
+                self.assertIn("references/claude-free-workflow.md", names)
+                self.assertNotIn("references/test-suite.md", names)
+        finally:
+            for path in (motion, software):
+                if path.exists(): path.unlink()
+            if (ROOT / "dist").exists() and not any((ROOT / "dist").iterdir()):
+                (ROOT / "dist").rmdir()
 
 if __name__ == "__main__":
     unittest.main()

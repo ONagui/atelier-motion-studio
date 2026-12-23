@@ -12,7 +12,7 @@ import re
 import unicodedata
 from pathlib import Path
 
-MODALITIES = ("product-film", "scroll-web", "video-edit", "motion-graphics", "sound", "graphic-asset", "software-product", "hybrid")
+MODALITIES = ("product-film", "scroll-web", "video-edit", "motion-graphics", "sound", "graphic-asset", "hybrid")
 SECONDARY_MODALITIES = MODALITIES[:-1]
 COMMON_DIRS = ("brief", "assets/originals", "assets/working", "production", "output", "qa")
 
@@ -40,12 +40,6 @@ STARTERS = {
     "graphic-asset": {
         "production/asset-register.md": "# Asset Register\n\n| Asset | Purpose | Dimensions/profile | Editable source | Dependencies | Rights | Export |\n|---|---|---|---|---|---|---|\n",
         "production/style-spec.md": "# Visual Specification\n\n- Use case:\n- Canvas/color profile:\n- Grid/hierarchy:\n- Typography:\n- Safe areas:\n- Export variants:\n",
-    },
-    "software-product": {
-        "production/product-spec.md": "# Product Specification\n\n- Users and roles:\n- Business outcome:\n- Primary workflows:\n- User stories:\n- Functional requirements:\n- Non-functional requirements:\n- Acceptance criteria with examples:\n- Out of scope:\n",
-        "production/architecture.md": "# Architecture\n\n- Existing repository/baseline inspected:\n- Stack/runtime and rationale:\n- System context/components:\n- Data entities/relationships:\n- API contracts:\n- Authentication/authorization model:\n- Architecture decisions and trade-offs:\n- Deployment target/constraints:\n",
-        "production/test-plan.md": "# Test Plan\n\n- Baseline test/build result:\n- Unit tests (domain rules/calculations):\n- Integration tests (API/database/auth):\n- End-to-end critical journeys:\n- Role/permission denial tests:\n- Accessibility/responsive checks:\n- Security checks (authorized, non-destructive):\n- Build/startup/deployment verification:\n",
-        "production/security-review.md": "# Security and Privacy Review\n\n- Data classification/minimization:\n- Trust boundaries/threats:\n- Roles and server-side authorization:\n- Input/output validation:\n- Secrets/session handling:\n- Dependency risks:\n- Logging/retention/backups:\n- Authorized checks performed and evidence:\n- Known risks/mitigations:\n",
     },
     "hybrid": {
         "production/deliverable-map.md": "# Deliverable Map\n\n| Deliverable | Primary modality | Required source | Dependencies | Acceptance IDs | Integration owner/order |\n|---|---|---|---|---|---|\n",

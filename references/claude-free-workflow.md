@@ -17,7 +17,7 @@ Official sources:
 1. In Claude, open Settings → Capabilities and enable Code execution and file creation (labels may change).
 2. Open Skills and upload a ZIP whose root contains `SKILL.md`, plus only the supporting `references/`, `templates/`, and `scripts/` needed by the Skill.
 3. Enable Atelier Motion Studio. Start a fresh chat and request one clear deliverable.
-4. Keep `references/test-suite.md` for occasional Skill evaluation; do not load it for normal projects.
+4. The source repository keeps separate manual behavior suites for occasional evaluation; they are excluded from both runtime ZIP packages and should never be loaded for normal projects.
 
 A Skill provides instructions and resources, not extra quota, a stronger model, or automatic access to Blender, local files, browser control, video generation, paid credits, or permissions.
 
@@ -26,7 +26,7 @@ A Skill provides instructions and resources, not extra quota, a stronger model, 
 Projects are available on Free, currently up to five per account. Use a Project for persistent context around a specific ongoing project, not as a dump of the whole repository.
 
 - Paste the compact `templates/claude-project-instructions.md` into Project Instructions.
-- Add only the current brief, compact PROJECT_STATE, and the one or two references needed for the active modality.
+- Add only the current brief, compact PROJECT_STATE, and only the selected modality's playbook and QA file.
 - Do not upload all playbooks, all examples, the full test suite, and unrelated source assets by default.
 - Keep approved source assets in the Project only when Claude needs them for the current milestone.
 
@@ -40,13 +40,13 @@ To get more useful work from each session:
 
 1. **One deliverable per chat.** Combine tightly related requirements, but do not turn one prompt into several unrelated projects.
 2. **Start focused chats.** For a new major deliverable, begin a fresh conversation and carry over only the latest compact PROJECT_STATE and necessary assets.
-3. **Keep context small.** Use QUICK / STANDARD / DEEP from SKILL.md. Load only relevant headings, not whole references.
+3. **Keep context small.** Use QUICK / STANDARD / DEEP from SKILL.md. Load only the selected modality's playbook and QA file, not combined reference files.
 4. **Choose effort proportionally.** Use the lowest available effort/model that meets the task; reserve deeper reasoning for high-risk decisions and difficult QA. If the interface offers no effort control, simply keep the task scoped.
 5. **Use tools selectively.** Search the web only for changing facts or when requested. Do not invoke connectors, code execution, or file generation unless they materially help create or verify the deliverable.
 6. **Avoid wasteful output.** Ask for one recommended route, not a list of alternatives. Do not ask Claude to repeat the brief, summarize every source, or narrate every step.
 7. **Make assets do work.** Attach only relevant source files; avoid repeated uploads and oversized unrelated bundles.
 8. **Stop at acceptance.** Use the agreed criteria and a limited correction pass; do not chase endless micro-polish.
-9. **Save continuity compactly.** PROJECT_STATE records decisions, changed files, evidence, blockers, and next action—not a transcript.
+9. **Save continuity compactly.** PROJECT_STATE records decisions, changed files, evidence, blockers, and next action—not a transcript. At each meaningful milestone and before likely usage exhaustion, emit RESUME_CHECKPOINT.md (maximum 15 lines) using the template; include exact next action and verified evidence.
 
 Anthropic notes that project content may be cached and count less against usage, but this is not a guarantee of unlimited or fixed usage. Start a new focused chat when a long conversation becomes expensive.
 

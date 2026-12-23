@@ -2,6 +2,21 @@
 
 All notable architecture and documentation changes are recorded here. Dates use YYYY-MM-DD. This log records repository changes, not runtime validation.
 
+## 2.0.0 — 2026-12-23
+
+- Refocused Atelier Motion Studio on six creative modalities plus creative HYBRID; removed operational software engineering from its activation scope.
+- Created independent Atelier Software Engineering Skill with its own engineering workflow, QA, evidence contract and templates.
+- Split production playbooks and modality QA into one file per modality; retained shared recovery/parameter and common QA references separately.
+- Added explicit SCROLL_WEB versus operational-software boundary examples.
+- Added Portuguese and English activation phrases.
+- Added QUICK/STANDARD/DEEP output budgets without sacrificing complete deliverables, code, evidence or safety information.
+- Added a maximum-15-line resume checkpoint protocol for milestones, long operations and likely usage exhaustion.
+- Added separate minimal Claude Custom Skill ZIP packaging, package-integrity tests and CI artifact upload.
+- Removed software-only scaffolding fields and requirements from the creative project scaffold.
+- Preserved the motion-pattern library and creative QA depth while enabling selective loading.
+
+Validation scope: repository static audit, scaffold tests and package-integrity tests in CI. No Claude runtime, creative output, software runtime or deployment is certified by these checks.
+
 ## 1.9.0 — 2026-12-23
 
 - Added SOFTWARE_PRODUCT as a seventh primary/secondary modality for complete web, desktop, mobile, API, and internal business applications.

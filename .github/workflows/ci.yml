@@ -2,7 +2,7 @@ name: Atelier Motion Studio CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, 2.0-free-first]
   pull_request:
     branches: [main]
 
@@ -22,5 +22,15 @@ jobs:
           python-version: ${{ matrix.python-version }}
       - name: Run repository structural audit
         run: python scripts/skill_audit.py
-      - name: Run scaffold and project-audit tests
+      - name: Run scaffold, package and project-audit tests
         run: python -m unittest discover -s tests -v
+      - name: Build separate Claude Free Skill packages
+        run: python scripts/package_skills.py
+      - name: Upload Skill ZIP packages
+        if: matrix.python-version == '3.12'
+        uses: actions/upload-artifact@v4
+        with:
+          name: atelier-free-skill-packages
+          path: dist/*.zip
+          if-no-files-found: error
+          retention-days: 30
