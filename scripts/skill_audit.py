@@ -118,6 +118,50 @@ def main() -> int:
         if phrase not in content:
             problems.append(f"SKILL.md missing activation boundary: {phrase}")
 
+    description_match = re.search(r"(?m)^description:\\s*(.+)$", content.split("---", 2)[1] if content.startswith("---\\n") else "")
+    if description_match:
+        description = description_match.group(1).lower()
+        for phrase in ("activate for substantial", "do not activate for", "smallest applicable modality"):
+            if phrase not in description:
+                problems.append(f"frontmatter description missing activation rule: {phrase}")
+
+    toolchain = ROOT / "references/free-toolchain.md"
+    if toolchain.is_file():
+        tool_text = toolchain.read_text(encoding="utf-8")
+        for heading in (
+            "OS-aware installation and version control",
+            "Editing-project setup: Kdenlive and Shotcut",
+            "Codec/container decision table",
+            "Color management and HDR safeguards",
+            "Accessibility acceptance beyond contrast",
+            "Example performance budget for a modest mobile target",
+        ):
+            if heading not in tool_text:
+                problems.append(f"free-toolchain missing technical guidance: {heading}")
+
+    if playbooks.is_file():
+        for example in ("Worked examples — scroll-web and hybrid", "Example 1 — Scroll-led product microsite", "Example 2 — Product launch site plus separate film"):
+            if example not in playbook_text:
+                problems.append(f"missing worked example: {example}")
+
+    suite = ROOT / "references/test-suite.md"
+    if suite.is_file():
+        suite_text = suite.read_text(encoding="utf-8")
+        for number in range(1, 19):
+            if f"## Test {number} —" not in suite_text:
+                problems.append(f"test suite missing scenario {number}")
+        last_test = suite_text.rfind("## Test 18 —")
+        scoring = suite_text.rfind("## Scoring")
+        if scoring < last_test or "Maximum: 36 points." not in suite_text:
+            problems.append("test suite scoring must follow all 18 scenarios and use a 36-point maximum")
+
+    project_instructions = ROOT / "templates/claude-project-instructions.md"
+    if project_instructions.is_file():
+        project_text = project_instructions.read_text(encoding="utf-8")
+        for phrase in ("repository references are the specification", "Do not load every reference", "HYBRID requires independently necessary deliverables"):
+            if phrase not in project_text:
+                problems.append(f"Project Instructions missing context/authority rule: {phrase}")
+
     if framework.is_file():
         required_definitions = (
             "APPROVED — every critical acceptance criterion was checked on the actual artifact and passed.",
