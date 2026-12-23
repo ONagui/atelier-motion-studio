@@ -211,3 +211,33 @@ These are compact decision examples, not evidence that a runtime build has been 
 - H5: Shared assets and licenses are traceable across both workstreams.
 
 **Delivery:** Two separately identified deliverables, one integration record, shared asset register, per-workstream QA, and one overall status determined by the critical criteria across both. If either critical workstream is unverified, the hybrid project cannot be APPROVED.
+
+
+## J. Modality-specific technical depth and worked examples
+
+Use these notes only for the matching deliverable. They are decision aids, not substitutes for testing the actual project.
+
+### Product film — compositing and continuity
+- Separate the product plate, environment, reflections/shadows, atmosphere, and typography into controllable layers when the source permits. Keep a clean product silhouette and avoid adding reflections that contradict the scene's light sources.
+- For Blender composites, name render passes/layers deliberately (for example, beauty, shadow, emission, and utility masks); verify alpha interpretation and premultiplication at the handoff. A pass that exists is not proof that its values are useful.
+- Match camera perspective, focal character, horizon, light direction, contact shadow, grain, and motion blur before adding decorative effects. Review a representative frame at 100% and in motion.
+- **Example — product film:** Brief: a 15-second launch film for a supplied desk lamp, using three approved photos and no paid generation. Classification: PRODUCT_FILM. Route: build a 4-shot 2.5D sequence from the real photos, with restrained parallax and separately typeset labels; use Blender only if a genuine 3D asset is supplied. Critical checks: silhouette/label fidelity, no invented controls or features, readable end card, audio clarity, and full export playback. Delivery: editable composition, original-image register, shot timing, export specs, and QA evidence. Mark any unrendered step UNVERIFIED.
+
+### Motion graphics — complex timing and compositing
+- Build a timing map before keyframing: sequence duration, beat/phrase boundaries, entrance, emphasis, hold, exit, and transition overlap. Use a master frame rate and frame-based timing for deterministic exports.
+- Animate hierarchy in passes: primary message first, supporting labels second, decorative accents last. If all elements compete for attention, remove motion rather than accelerating everything.
+- Use motion blur selectively; inspect thin strokes, small type, and fast movement for rasterization, clipping, and temporal shimmer. Check alpha edges and color shifts when compositing across applications.
+- **Example — standalone motion graphic:** Brief: a 10-second animated explainer title for one factual statement. Classification: MOTION_GRAPHICS, not HYBRID. Route: vector type/shape layers with three timing beats and a static final frame. Critical checks: reading order is clear without motion, all wording matches approved copy, text remains readable at target size, transitions do not clip, and the export matches the requested frame rate/dimensions. Delivery: editable source, font/asset notes, preview, final export, and playback evidence.
+
+### Sound — restoration, dialogue, and mix control
+- Diagnose before processing: identify hum, broadband noise, clicks, clipping, room echo, plosives, and masking separately. Preserve an untouched source and compare processed audio at matched perceived level to avoid mistaking loudness for improvement.
+- Use the least destructive order that fits the defect: clip repair/de-click → high-pass only when rumble is present → modest noise reduction → corrective EQ → compression/automation → de-essing if needed → limiting only for a defined peak ceiling. Do not stack processors by habit.
+- Noise reduction can create watery/metallic artifacts; room reverb cannot reliably be removed without trade-offs. If speech is damaged or masked, disclose the limit rather than promising pristine restoration.
+- **Example — sound design:** Brief: clean narration and create a subtle 20-second ambience/effects bed for a product reveal. Classification: SOUND. Route: dialogue-led session with separate voice, ambience, music, and effects tracks; use clip gain/automation before compression. Critical checks: words remain intelligible, no clicks/clipping/abrupt tails, mono fold-down remains usable where required, and any loudness claim has a named target plus meter evidence. Delivery: editable session, source/rights register, WAV master and review copy, listening notes, and separate measurement record.
+
+### Graphic assets — color, print, and export integrity
+- Decide screen versus print before authoring. Record dimensions, physical size/resolution where relevant, bleed, trim, safe area, transparency, and intended output profile; do not assume a generic CMYK profile is correct for every printer or paper.
+- Keep a color-managed source. Convert to a printer/vendor-specified CMYK profile only when supplied; otherwise request the destination specification or deliver a clearly labeled RGB master with the limitation stated.
+- Check rich black versus text black, overprint/knockout, spot colors, embedded/outlined font requirements, linked-image resolution, and PDF export settings when the job is print-bound. Verify the exported PDF opens and inspect separations/preflight when tools and destination specs allow.
+- For screen assets, verify sRGB or explicitly requested wide-gamut output, transparency, pixel dimensions, and legibility at actual display size. Avoid repeated profile conversions.
+- **Example — graphic asset pack:** Brief: a small identity pack for a fictional school robotics event: logo, square social tile, and A4 poster. Classification: GRAPHIC_ASSET. Route: Inkscape vector master with linked raster assets only where necessary; create screen and print exports separately. Critical checks: consistent logo geometry, readable type at intended sizes, correct bleed/safe area for the poster, embedded/available fonts, documented profile assumptions, and verified export dimensions/transparency. Delivery: SVG source, PDF print file, PNG social tile, font/asset register, and QA report.
