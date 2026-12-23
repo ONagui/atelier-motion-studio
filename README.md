@@ -24,7 +24,7 @@ See `references/claude-free-workflow.md` for the current Custom Skill upload and
 - `templates/` — creative brief, project state, and Claude Project Instructions.
 - `scripts/new_project.py` — creates a non-destructive, modality-aware scaffold (`--type product-film|scroll-web|video-edit|motion-graphics|sound|graphic-asset|hybrid`); hybrid projects accept repeated `--secondary` options.
 - `scripts/project_audit.py` — checks primary and declared secondary workstream files, requires a populated critical criterion, and validates final-output and QA manifest fields when delivery is marked complete.
-- `scripts/skill_audit.py` — checks required files, activation boundaries, contiguous core-section numbering, canonical status ownership, cross-document modality traceability, filled-example fields, falsifiable test structure, scoring consistency, frontmatter, and repository-relative references. These semantic consistency checks are not proof of model behavior.
+- `scripts/skill_audit.py` — checks required files, activation boundaries, contiguous core-section numbering, canonical status ownership, section-level modality semantics, filled-example fields, falsifiable test structure, scoring consistency, release-version parity, frontmatter, and repository-relative references. These semantic consistency checks are not proof of model behavior.
 
 ## Installing as a Custom Skill
 
@@ -46,7 +46,7 @@ GitHub Actions runs the structural audit and Python scaffold tests on pushes and
 
 ## Versioning
 
-Current architecture revision: `1.6.0` (2026-12-22). See `CHANGELOG.md` for the revision summary.
+Current architecture revision: `1.7.0` (2026-12-22). See `CHANGELOG.md` for the revision summary.
 
 ## Principles
 
