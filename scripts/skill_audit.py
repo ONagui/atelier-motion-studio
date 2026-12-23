@@ -46,7 +46,8 @@ def markdown_section(document: str, heading: str) -> str:
     match = re.search(rf"(?m)^{re.escape(heading)}\s*$", document)
     if not match:
         return ""
-    following = re.search(r"(?m)^#{1,6}\s+", document[match.end():])
+    level = len(heading.split(" ", 1)[0])
+    following = re.search(rf"(?m)^#{{1,{level}}}\s+", document[match.end():])
     end = match.end() + following.start() if following else len(document)
     return document[match.end():end]
 
@@ -363,7 +364,7 @@ def main() -> int:
                 "test": "Sound design honesty",
             },
             "SOFTWARE_PRODUCT": {
-                "playbook": ("## G. Software product engineering", (("users and roles",), ("vertical slices",), ("least privilege", "server-side authorization"), ("deployment",))),
+                "playbook": ("## Software product engineering", (("users and roles",), ("vertical slices",), ("least privilege", "server-side authorization"), ("deployment",))),
                 "qa": ("## Software product engineering", (("server-side authorization",), ("unit/integration/end-to-end",), ("live deployment", "deployment"))),
                 "delivery": ("### F. Software product", (("data model",), ("automated tests",), ("deployment URL",))),
                 "test": "Enterprise software delivery",
