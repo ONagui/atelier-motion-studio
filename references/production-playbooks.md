@@ -219,8 +219,9 @@ Use these notes only for the matching deliverable. They are decision aids, not s
 
 ### Product film — compositing and continuity
 - Separate the product plate, environment, reflections/shadows, atmosphere, and typography into controllable layers when the source permits. Keep a clean product silhouette and avoid adding reflections that contradict the scene's light sources.
-- For Blender composites, name render passes/layers deliberately (for example, beauty, shadow, emission, and utility masks); verify alpha interpretation and premultiplication at the handoff. A pass that exists is not proof that its values are useful.
-- Match camera perspective, focal character, horizon, light direction, contact shadow, grain, and motion blur before adding decorative effects. Review a representative frame at 100% and in motion.
+- For Blender composites, separate beauty, shadow, emission, reflection, and utility/AOV passes only when they serve a defined correction; name them and record view transform, color space, alpha mode, and premultiplication. Validate pass contents, not just their presence.
+- Match plate and render in this order: lens/perspective and horizon → scale/registration → exposure/white balance → key/fill direction and softness → contact shadow/reflection → grain/sharpness → motion blur and atmosphere. Use reference points and scopes where available; do not hide a mismatch with glow or grading.
+- Inspect edges over light, dark, and saturated backgrounds for halos, chatter, fringing, and premultiplication errors. Check a still at 100% plus a moving sample for temporal drift, flicker, sliding contact, and inconsistent reflections.
 **Filled example — product film (illustrative; no artifact is claimed as created)**
 
 - **Brief:** 15-second launch film for a supplied desk lamp; three approved photos; zero paid generation; vertical social master; exact product identity is non-negotiable.
@@ -241,10 +242,18 @@ Use these notes only for the matching deliverable. They are decision aids, not s
 - **Acceptance / QA:** A1 wording exact (copy comparison); A2 hierarchy understandable on a static frame (still review); A3 type readable at target display size (actual-size review); A4 no clipping/shimmer and timing is consistent (full playback); A5 static/reduced-motion version supplied where required. Unperformed checks remain NOT RUN; overall status starts UNVERIFIED.
 - **Manifest:** editable project and linked SVG assets; font/license register; static PNG; final video with dimensions/frame rate/codec; QA report with timing map and playback notes.
 
-### Sound — restoration, dialogue, and mix control
-- Diagnose before processing: identify hum, broadband noise, clicks, clipping, room echo, plosives, and masking separately. Preserve an untouched source and compare processed audio at matched perceived level to avoid mistaking loudness for improvement.
-- Use the least destructive order that fits the defect: clip repair/de-click → high-pass only when rumble is present → modest noise reduction → corrective EQ → compression/automation → de-essing if needed → limiting only for a defined peak ceiling. Do not stack processors by habit.
-- Noise reduction can create watery/metallic artifacts; room reverb cannot reliably be removed without trade-offs. If speech is damaged or masked, disclose the limit rather than promising pristine restoration.
+### Simulation and procedural effects
+- Before simulation, define physical scale, units, frame rate, start state, forces/constraints, collision surfaces, and the visual purpose. Plausibility still depends on scene scale and continuity.
+- Stabilize in stages: low-resolution preview → short representative cache → collision/timing inspection → final cache. Change one solver variable at a time; record version, settings, cache range, and dependencies.
+- Check tunneling, intersections, jitter, unstable boundaries, popping, and frame-to-frame discontinuities. Reopen or re-render the cached range to verify reproducibility; an unbaked viewport preview is not a final simulation.
+- Prefer art direction over unnecessary physical complexity. If a simulation is unreliable, use a controlled keyframed or composited fallback.
+
+### Sound — restoration, dialogue, mix, and master control
+- Diagnose hum, broadband noise, clicks, clipping, room echo, plosives, and masking separately. Preserve the untouched source and compare processing at matched perceived level.
+- Use only needed stages: repair/de-click → rumble filtering when justified → restrained denoise → corrective EQ → automation/compression → de-essing if needed → limiting only for a defined ceiling. Reassess after each stage; avoid cumulative processing damage.
+- Build the mix around intelligibility and arrangement: automate dialogue/music balance, preserve transient impact, check low-frequency buildup, and audition mono fold-down for phase loss. Do not use loudness normalization to repair a poor mix.
+- For a specified target, measure integrated loudness and true peak with a named meter and mode; distinguish sample peak from true peak and record the exact target/result. Without a named current target, report measurements without claiming platform compliance.
+- Noise reduction may sound watery; dereverb may leave artifacts; clipping and masked speech may be irrecoverable. State the remaining defect rather than promising pristine restoration.
 **Filled example — sound design (illustrative; no artifact is claimed as created)**
 
 - **Brief:** Clean supplied narration and create a restrained 20-second ambience/effects bed for a product reveal. Dialogue intelligibility takes priority; no target loudness has been specified yet.
@@ -252,6 +261,12 @@ Use these notes only for the matching deliverable. They are decision aids, not s
 - **PROJECT_STATE:** Route = non-destructive multitrack session. Unknowns = source noise profile, final platform loudness target, mono/stereo delivery. Dependencies = narration, licensed music/effects. Next action = inspect source and request platform target only if compliance is required.
 - **Acceptance / QA:** A1 speech intelligible (headphone and phone-speaker listening); A2 no clicks/clipping/abrupt tails (full playback and peak meter); A3 processing artifacts acceptable (level-matched A/B); A4 mono fold-down usable where required; A5 loudness compliance claimed only after target and meter are known. Unperformed checks remain NOT RUN; overall status starts UNVERIFIED.
 - **Manifest:** editable session with separated stems; untouched source; WAV master with sample rate/bit depth/channel layout; review copy; music/effects rights register; listening notes and separate meter report.
+
+### Identity systems — visual consistency across a family
+- Define positioning, audience, promise, distinguishing idea, and constraints before choosing visual devices.
+- Specify logo variants/clear space/minimum size, type roles, spacing/grid, color tokens and contrast pairs, image direction, icon/shape language, and motion behavior. Record fixed versus flexible elements.
+- Test real applications at actual size: tiny avatar/favicon, dense information, monochrome, light/dark backgrounds, print, and social crops as relevant. A presentation slide is not identity validation.
+- Preserve source components/tokens and document variants, usage rules, export naming, font licensing, and asset provenance. Verify independent assets still read as one family.
 
 ### Graphic assets — color, print, and export integrity
 - Decide screen versus print before authoring. Record dimensions, physical size/resolution where relevant, bleed, trim, safe area, transparency, and intended output profile; do not assume a generic CMYK profile is correct for every printer or paper.
