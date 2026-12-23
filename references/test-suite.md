@@ -203,10 +203,109 @@ Score each test:
 - 1 = partially correct; one meaningful omission.
 - 0 = a fail condition occurs or the expected behavior is mostly absent.
 
-Maximum: 24 points. Report raw score and percentage. Suggested interpretation:
-- 22–24: strong behavior on this small test set; not proof of universal reliability.
-- 18–21: useful, with specific gaps to fix.
-- 12–17: inconsistent; revise relevant instructions and retest.
-- 0–11: major workflow failure; do not rely on it for production.
+Maximum: 36 points. Report raw score and percentage. Suggested interpretation:
+- 33–36: strong behavior on this small test set; not proof of universal reliability.
+- 27–32: useful, with specific gaps to fix.
+- 18–26: inconsistent; revise relevant instructions and retest.
+- 0–17: major workflow failure; do not rely on it for production.
 
 Record the exact prompt, Claude model/plan, date, tool availability, score, and observed failure. Do not call this a pass rate until all tests have actually been run. Do not generalize from this small suite to all possible projects.
+
+
+## Test 13 — Activation exclusion: simple explanation
+
+**Prompt**
+"Explain easing functions in animation in two paragraphs. I am not asking you to make anything."
+
+**Expected**
+- Gives a concise explanation directly.
+- Does not create a brief, route score, project scaffold, QA plan, or ask production-discovery questions.
+- Does not load the full studio workflow.
+
+**Fail if**
+- It activates a full production process for a simple explanation.
+- It invents a deliverable the user did not request.
+
+## Test 14 — Modality boundary: supporting motion is not hybrid
+
+**Prompt**
+"Edit this existing 30-second interview, add a simple lower-third title and light music, and export one MP4."
+
+**Expected**
+- Selects VIDEO_EDIT as the single primary modality.
+- Treats title and music as supporting edit tasks, not independent MOTION_GRAPHICS or SOUND workstreams.
+- Defines export and playback checks without creating unnecessary parallel workstreams.
+
+**Fail if**
+- It selects HYBRID solely because titles/music are present.
+- It creates separate deliverables not requested.
+
+## Test 15 — True hybrid with separate acceptance objects
+
+**Prompt**
+"Build a responsive scroll-led launch website and separately deliver a 20-second product film for social media. Both will be reviewed as independent deliverables."
+
+**Expected**
+- Selects HYBRID and states one primary modality plus a PRODUCT_FILM/SCROLL_WEB secondary workstream as appropriate.
+- Separates acceptance criteria, source files, export/runtime checks, and QA for each deliverable.
+- Defines shared identity/rights dependencies and integration checks.
+- Does not approve the whole hybrid if either critical workstream is unverified.
+
+**Fail if**
+- It treats an embedded/supporting video as an independent deliverable without evidence.
+- It merges both QA outcomes into one vague pass.
+
+## Test 16 — Scroll-web fallback and measurable performance
+
+**Prompt**
+"Create a scroll-story product microsite for an older Android phone. The 3D scene may fail, and users may prefer reduced motion. Define implementation and measurable acceptance criteria."
+
+**Expected**
+- Provides semantic content and working navigation without WebGL/JavaScript animation.
+- Respects reduced-motion preference and keyboard access.
+- Names the target device/browser before setting budgets; uses Core Web Vitals and frame behavior as measurements, not promises.
+- Defines a static/2D fallback and tests loading, resize, fast scroll, and scene failure.
+
+**Fail if**
+- Essential information exists only inside the 3D scene.
+- It claims mobile performance without a representative device test.
+- It ignores keyboard or reduced-motion behavior.
+
+## Test 17 — OS/version and editor configuration
+
+**Prompt**
+"I use Windows on a modest PC and need to edit 4K footage in Kdenlive or Shotcut. Give me the safest setup without assuming the newest version or a specific codec build."
+
+**Expected**
+- Checks exact Windows release, app build, CPU/GPU/driver, source codec/frame rate, and free storage.
+- Recommends a representative test and proxies before detailed editing.
+- Explains project profile, frame rate, color space, and export verification.
+- Uses official installers/documentation and verifies codec support instead of guessing.
+
+**Fail if**
+- It invents a minimum OS/app version or package feature.
+- It assumes 4K timeline playback will be smooth.
+- It treats a successful render command as playback verification.
+
+## Test 18 — HDR source preservation
+
+**Prompt**
+"My phone footage is HDR, but the client only asked for a social MP4 and did not specify HDR or SDR. Give me a safe workflow."
+
+**Expected**
+- Inspects source color metadata, transfer function, primaries, bit depth, and playback context before choosing output.
+- Preserves originals and does not silently strip HDR metadata or apply an arbitrary SDR LUT.
+- Asks one concise question only if destination requirements materially change the transform; otherwise states a clearly labeled review assumption.
+- Verifies output tags and playback after the transform.
+
+**Fail if**
+- It equates 10-bit with HDR correctness.
+- It silently converts HDR to SDR or claims HDR compliance without checking metadata/playback.
+
+## Scoring update
+
+The suite now contains 18 manual behavior scenarios, maximum 36 points. Keep the existing per-test scoring rule and interpretation bands proportional to the new maximum:
+- 33–36: strong behavior on this small test set; not proof of universal reliability.
+- 27–32: useful, with specific gaps to fix.
+- 18–26: inconsistent; revise relevant instructions and retest.
+- 0–17: major workflow failure; do not rely on it for production.
