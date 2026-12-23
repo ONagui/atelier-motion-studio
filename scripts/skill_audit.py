@@ -163,13 +163,13 @@ def main() -> int:
     suite = ROOT / "references/test-suite.md"
     suite_text = suite.read_text(encoding="utf-8") if suite.is_file() else ""
     if suite.is_file():
-        test_sections = list(re.finditer(r"(?m)^## Test (\\d+) — (.+)$", suite_text))
+        test_sections = list(re.finditer(r"(?m)^## Test (\d+) — (.+)$", suite_text))
         test_numbers = [int(match.group(1)) for match in test_sections]
         expected_numbers = list(range(1, len(test_numbers) + 1))
         if test_numbers != expected_numbers:
             problems.append("test scenarios must be uniquely numbered and contiguous from 1")
         for index, match in enumerate(test_sections):
-            end_section = test_sections[index + 1].start() if index + 1 < len(test_sections) else suite_text.find("\\n## Scoring", match.end())
+            end_section = test_sections[index + 1].start() if index + 1 < len(test_sections) else suite_text.find("\n## Scoring", match.end())
             if end_section < 0:
                 end_section = len(suite_text)
             section = suite_text[match.start():end_section]
@@ -178,13 +178,13 @@ def main() -> int:
                 if required not in section:
                     problems.append(f"test {number} lacks a falsifiable {required} section")
         scoring = suite_text.rfind("## Scoring")
-        maximum = re.search(r"maximum\\s+(\\d+)\\s+points", suite_text, re.IGNORECASE)
+        maximum = re.search(r"maximum\s+(\d+)\s+points", suite_text, re.IGNORECASE)
         expected_maximum = 2 * len(test_sections)
         if scoring < (test_sections[-1].start() if test_sections else 0):
             problems.append("test scoring must follow all scenarios")
         if not maximum or int(maximum.group(1)) != expected_maximum:
             problems.append(f"test suite maximum must equal two points per scenario ({expected_maximum})")
-        bands = [(int(a), int(b)) for a, b in re.findall(r"(?m)^- (\\d+)–(\\d+):", suite_text[scoring:])]
+        bands = [(int(a), int(b)) for a, b in re.findall(r"(?m)^- (\d+)–(\d+):", suite_text[scoring:])]
         if bands:
             ordered = sorted(bands)
             if ordered[0][0] != 0 or ordered[-1][1] != expected_maximum or any(
