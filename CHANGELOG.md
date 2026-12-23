@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.7.0 — 2026-12-22
+
+- Centralized specialized craft procedures in the modality playbooks, removing a competing duplicate checklist from advanced-craft standards.
+- Deepened compositing guidance with a defined plate-match order, purposeful render-pass/AOV use, alpha-edge inspection, and temporal continuity checks.
+- Added simulation guidance for scale, collision/solver setup, staged caching, reproducible re-renders, and controlled fallbacks.
+- Expanded audio finishing guidance to distinguish mix decisions, mono/phase checks, sample peak versus true peak, and measured target compliance.
+- Added identity-system guidance for reusable tokens, logo variants, typography, color, real-use applications, and asset provenance.
+- Strengthened skill_audit.py with section-level semantic checks across each modality's playbook, QA checklist, delivery contract, and mapped behavior scenario; added README/CHANGELOG version-parity validation.
+- Kept the existing file set, six modalities, and governance structure; no new modality or process layer was introduced.
+
+Validation scope: static semantic-contract checks and scaffold tests only. They do not establish model runtime behavior, actual compositing/simulation/mix quality, or independent evaluator scores. The 22 behavior scenarios remain manual.
+
 All notable architecture and documentation changes are recorded here. Dates use YYYY-MM-DD. This log records repository changes, not runtime validation.
 
 ## 1.6.0 — 2026-12-22
