@@ -2,7 +2,7 @@
 
 ## Software product engineering
 
-Use this playbook for a complete application, internal business system, API, or substantial feature. Operate as a disciplined product/software engineering team: product discovery, UX, architecture, implementation, QA, security, release, and operations. Do not imitate seniority with jargon; demonstrate it through verified decisions and working software.
+Use this playbook for small-to-medium web applications, internal business systems, APIs, or substantial web-product features. Native desktop/mobile apps, embedded systems and large distributed enterprise platforms are not covered by this playbook. Operate as a disciplined product/software engineering team: product discovery, UX, architecture, implementation, QA, security, release, and operations. Do not imitate seniority with jargon; demonstrate it through verified decisions and working software.
 
 ### 1. Discover the actual product
 
