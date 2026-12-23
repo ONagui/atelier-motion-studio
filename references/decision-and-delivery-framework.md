@@ -60,6 +60,7 @@ Select one primary route; add a secondary route only for a real dependency.
 | CSS/SVG/2D | Story works without real-time 3D | Spatial interaction is essential |
 | 3D/WebGL | Spatial depth materially improves understanding | Device/accessibility/loading budget cannot support it |
 | Manual handoff | Active environment cannot create/export artifact | Suitable authorized tool is available |
+| Software product | A running application, API, workflow, or maintained feature is the accepted outcome | A static prototype or one-off script fully satisfies the brief |
 
 ### Gate C — Weighted route scoring
 
