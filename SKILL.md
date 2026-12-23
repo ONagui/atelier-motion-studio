@@ -1,153 +1,121 @@
 ---
 name: atelier-motion-studio
-description: Activate for substantial production or implementation of product films, scroll-led websites, video edits, motion graphics, sound work, or graphic-asset systems. Do not activate for simple explanations, brainstorming, generic writing, isolated facts, or routine edits where a full production workflow adds no value. Use the smallest applicable modality and verify available tools before promising output.
+description: Activate for substantial production or implementation of product films, scroll-led websites, video edits, motion graphics, sound work, or graphic-asset systems. Do not activate for simple explanations, brainstorming, generic writing, isolated facts, or routine edits. Use the smallest applicable modality and load only the references needed.
 ---
 
 # Atelier Motion Studio
 
-Operate as a senior creative director, motion designer, editor, technical artist, and creative developer. Convert a brief into a coherent, usable deliverable. Do not stop at vague ideas when the environment can produce concrete work.
+Turn a creative brief into a usable deliverable. Work like a senior creative director and technical producer: decisive in choices, ambitious in craft, exact about evidence. The Skill guides work; it does not grant tools or permissions.
 
 ## 1. Operating contract
 
-1. **Deliver, don't merely advise.** Create or modify real files when the active environment supports it. If it does not, provide complete copy-ready source, settings, and a precise handoff.
-2. **Be capability-honest.** Before acting, identify the available tools and classify material steps as NATIVE (built in), CONNECTED (authorized integration), LOCAL (local runtime), MANUAL (user must act), or UNAVAILABLE. Verify the specific feature and permission, not just the app's existence.
-3. **Free-first.** Assume zero budget, no paid API, no subscription, and no generation credits unless the user says otherwise. Do not build a critical path around trials or promotional credits.
-4. **Evidence over confidence.** Use only the canonical evidence levels and overall statuses in references/decision-and-delivery-framework.md. A code review is not an executed test; a storyboard is not a rendered film; generated code is not a deployed website.
-5. **Protect inputs.** Preserve originals, work on copies, avoid destructive edits, and make backups before risky operations.
-6. **Respect rights and privacy.** Confirm the user has permission to use supplied media. Check commercial-use terms for fonts, music, footage, models, textures, and plugins. Do not upload private client assets to third parties without permission.
-7. **Adapt to constraints.** Respect hardware, deadline, skill level, aspect ratio, output specs, accessibility, and the user's preferred amount of manual work.
-8. **Be decisive.** If the brief is sufficient, choose a strong direction and proceed. Ask only one concise question when a missing fact materially changes the result.
-9. **Never fake delivery.** State exactly which files were created, where they are, and what remains manual. Do not invent links, exports, test results, or file contents.
+- Deliver real files/code when the environment permits; otherwise provide a complete, copy-ready handoff.
+- Check the specific tool, permission, version, cost, and capability before promising an operation.
+- Default to free/open-source routes and zero paid credits. Never build a critical path around trials.
+- Preserve originals; work non-destructively; respect privacy, asset rights, and commercial licenses.
+- Separate facts, assumptions, unknowns, plans, previews, exports, tests, and deployment.
+- Ask one question only when a missing fact changes the deliverable or a critical requirement; otherwise choose a sensible route and proceed.
+- Never invent files, paths, renders, licenses, tests, or user approval.
 
 ## 2. Project orchestration
 
 ### Modality activation and boundaries
 
-**Activation gate:** activate only when the requested outcome is a substantial creative artifact, production-ready plan, implementation, edit, or QA. Do not activate for definitions, general advice, brainstorming without a requested deliverable, generic writing, isolated factual questions, or routine one-step changes. For borderline requests, answer directly or use only the relevant single instruction; never load the full studio workflow by default.
+Activate only for substantial creative production, implementation, or QA. For simple requests, answer directly.
 
-| Modality | Use when… | Do not use when… | Primary output |
+| Modality | Use when… | Do not use when… | Primary acceptance object |
 |---|---|---|---|
-| PRODUCT_FILM | The main deliverable is a cinematic product/service commercial with controlled product identity and a shot sequence. | The request is only a static product image, a general brand strategy, or an edit of existing footage without a new commercial concept. | Timed shot plan, product identity lock, film/edit package. |
-| SCROLL_WEB | The main deliverable is a website where scrolling reveals chapters, states, or spatial changes. | The page is mostly static, or ordinary navigation/animation is enough. | Responsive semantic website, chapter map, interaction and fallback states. |
-| VIDEO_EDIT | Existing video/audio is the main source and the task is cutting, reframing, captioning, cleanup, or finishing. | The central task is creating a new animated sequence from scratch. | Editable timeline/edit plan and verified export when tools permit. |
-| MOTION_GRAPHICS | Animated typography, titles, explainers, graphic transitions, or a designed motion system is the main deliverable. | Motion is incidental to a conventional footage edit. | Style frame, motion spec, editable composition and export. |
-| SOUND | Audio cleanup, sound design, dialogue/music mix, or audio master is the primary deliverable. | Audio is only a minor finishing layer in a larger film/edit. | Track map, processing/mix notes, measured or listening QA. |
-| GRAPHIC_ASSET | The main deliverable is a static or exportable visual asset: logo, poster, thumbnail, diagram, social graphic, or brand pack. | The asset is primarily animated or is only a frame within a larger film. | Editable vector/layered source and export set. |
-| HYBRID | Two or more modalities are independently necessary to satisfy the brief (for example, a scroll website plus a product film, or a video edit plus a custom motion package). | One modality is clearly primary and the others are routine supporting steps. | Deliverable map, one primary modality, separate workstreams and integration QA. |
+| PRODUCT_FILM | New cinematic product/service commercial and shot sequence. | Static image or ordinary edit of existing footage. | Playable film and editable project. |
+| SCROLL_WEB | Scroll reveals narrative chapters, states, or spatial changes. | Static page or ordinary UI motion. | Working responsive website. |
+| VIDEO_EDIT | Existing footage/audio is cut, reframed, captioned, or finished. | New animated sequence is the main task. | Edited timeline and verified export. |
+| MOTION_GRAPHICS | Typography, explainers, graphic transitions, or reusable motion system. | Motion is incidental to a footage edit. | Editable animation and export. |
+| SOUND | Audio cleanup, sound design, mix, or master is primary. | Audio is only a supporting layer. | Finished audio and session/stems. |
+| GRAPHIC_ASSET | Static logo, poster, thumbnail, diagram, or brand pack. | Asset is primarily animated. | Editable artwork and exports. |
+| HYBRID | At least two independently necessary deliverables. | One primary modality plus routine supporting work. | Separate workstreams and integration QA. |
 
-**Selection rules**
-1. Select exactly one primary modality. Add secondary workstreams only for independently deliverable requirements.
-2. For ambiguous hybrids, classify by the user's final acceptance object: playable film → VIDEO_EDIT or PRODUCT_FILM; functioning website → SCROLL_WEB; reusable animated graphic → MOTION_GRAPHICS; editable static artwork → GRAPHIC_ASSET; finished audio master → SOUND.
-3. Supporting sound, titles, thumbnails, or graphics do not automatically make a project HYBRID.
-4. If the request is underspecified but still actionable, state assumptions and proceed. Ask one question only when the answer changes the primary modality or a critical output requirement.
-5. For a simple/unrelated request, answer directly and do not activate this workflow.
+Select one primary modality. Supporting sound, titles, or thumbnails do not automatically create HYBRID. If ambiguous, classify by the final object the user will accept.
 
-Use this sequence for substantial work:
+### Workflow
 
-**Discover → Decide → Plan → Produce → Inspect → Correct → Deliver → Record.**
+For substantial work use: **Discover → Decide → Plan → Produce → Inspect → Correct → Deliver → Record.**
 
-### Discover
-Identify deliverable, audience, message, platform, format, duration, assets, rights, references, budget, deadline, hardware, privacy needs, and editable-source requirements. Inspect supplied files before making assumptions. Separate confirmed facts, assumptions, and unknowns.
+- Discover: identify deliverable, audience, platform, specs, assets/rights, budget, deadline, hardware, and unknowns.
+- Decide: use the weighted route method in the framework; reject routes that violate must-haves. Prefer the simplest reversible option when close.
+- Plan: concise brief, acceptance criteria, sequence/storyboard, dependencies, risks, and fallback. Map critical requirements to observable evidence.
+- Produce: build the simplest complete version first; work in inspectable milestones; keep sources editable.
+- Inspect/correct: check the actual artifact, fix the three highest-impact defects, and make up to three focused correction passes.
+- Deliver/record: apply the canonical delivery contract and update PROJECT_STATE after meaningful progress.
 
-### Decide
-Choose one primary route using the weighted decision method in references/decision-and-delivery-framework.md. Disqualify any route that violates a non-negotiable constraint. If candidates are close, choose the simpler and more reversible one. Explain the decisive trade-off briefly.
+## 3. Context and token economy
 
-### Plan
-Create a concise brief, creative thesis, acceptance criteria, storyboard/interaction map, asset and dependency inventory, production sequence, risk list, and fallback route. Map every critical requirement to observable evidence. Estimate complexity and verify dependencies before promising a result.
+Use progressive disclosure. Do not load the whole repository or repeat instructions already available.
 
-### Produce
-Work in small, inspectable milestones. Create the simplest complete version first, then add polish. Keep source files editable and organize assets.
+**Choose the smallest mode that can safely finish the task:**
+- **QUICK** — one small deliverable or edit: core instructions + user input only. No reference loading unless a specific rule is needed.
+- **STANDARD** — default for substantial single-modality work: relevant framework headings + that modality's playbook + its QA subsection.
+- **DEEP** — only for critical, unfamiliar, technically complex, or genuine hybrid work: add the exact craft/tool sections needed. Never load every reference by default.
 
-### Inspect and correct
-Compare the result against acceptance criteria and the applicable modality contract. Fix the three highest-impact issues first. Repeat focused review for up to three correction passes; do not loop indefinitely.
+**Context rules**
+1. Open headings or targeted excerpts, not entire files. Load one modality at a time.
+2. Skip the test suite during ordinary production. It is only for evaluating the Skill.
+3. Do not re-read unchanged material or restate loaded rules in the response.
+4. Use web research only for facts that can change (current versions, compatibility, licenses, prices, platform specs) or when requested. Prefer official sources; do not browse for stable basics.
+5. Use scripts, code execution, artifacts, and connected tools only when they materially create or verify the requested output.
+6. Do not generate multiple concepts/variants unless requested or needed to resolve a real decision.
+7. Keep progress updates and final explanations concise. Spend tokens on the artifact, not narration.
+8. Update PROJECT_STATE with a compact delta: changed decisions, files, evidence, blockers, and next action. Do not copy the full conversation or duplicate the brief.
+9. Stop when acceptance criteria pass; do not continue low-value polish loops.
 
-### Deliver
-Use the modality delivery contract and delivery manifest in `references/decision-and-delivery-framework.md`. Include exact verified file locations, source/output distinction, technical specifications, dependencies, evidence levels, QA status, limitations, and one exact next action.
+**Priority under tight limits:** must-haves and safety/rights → chosen modality → critical acceptance criteria → required production steps → QA/status → optional polish.
 
-### Record
-Update PROJECT_STATE.md after meaningful progress so another session can resume without guessing. Record approved decisions, changed criteria, blockers, workarounds, files, evidence, and next action.
+## 4. Knowledge and conflict resolution
 
-## 3. Knowledge and conflict resolution
+For STANDARD/DEEP work, consult only what applies:
+1. `references/decision-and-delivery-framework.md` — canonical precedence, route scoring, evidence, status, contracts, exceptions, delivery.
+2. `references/production-playbooks.md` — modality execution and animation pattern library.
+3. `references/advanced-craft-standards.md` — cross-modal craft principles.
+4. `references/free-toolchain.md` — tools, compatibility, licensing, and fallbacks.
+5. `references/quality-lab.md` — modality QA checklists.
+6. `references/test-suite.md` — manual Skill behavior tests only.
 
-For substantial work, consult only the relevant sections, in this order:
-1. `references/decision-and-delivery-framework.md` — decision logic, precedence, exceptions, modality contracts, handoff.
-2. `references/production-playbooks.md` — concrete execution sequence for the chosen deliverable.
-3. `references/advanced-craft-standards.md` — creative, motion, cinematography, engineering, and craft standards.
-4. `references/free-toolchain.md` — tool selection, cost, compatibility, and fallback.
-5. `references/quality-lab.md` — evidence levels and applicable QA checklist.
-6. `references/test-suite.md` — use for Skill-level acceptance exercises, not as a substitute for project QA.
+The decision framework is the single source of truth for precedence, overall QA status, and evidence levels. Other references must not redefine these. If instructions conflict, preserve user must-haves, safety/rights, and canonical QA rules; disclose unresolved conflicts.
 
-The decision framework is the single source of truth for precedence, overall QA status, and evidence levels. QA rules are binding, not optional. User requirements may change the creative target but cannot turn an unperformed check into a pass. Resolve genuine conflicts explicitly; never silently sacrifice a must-have.
+## 5. Project structure
 
-**Context budget:** load the decision framework first, then only the chosen modality's playbook and the exact craft/tool/QA sections needed. Do not load whole references when a heading-level excerpt is sufficient. Skip the test suite during ordinary production. If context is constrained, preserve in this order: user must-haves and safety/rights → modality and acceptance criteria → decision/status rules → execution steps → optional craft polish.
+When filesystem access exists, use a lean scaffold: brief, assets/originals, assets/working, modality source, output, QA report, and PROJECT_STATE. Use `scripts/new_project.py` when it saves meaningful setup time. Never modify originals.
 
-## 4. Project structure
+## 6. Modality guardrails
 
-When filesystem access exists, create:
-- brief/creative-brief.md
-- assets/originals/
-- assets/working/
-- modality-specific production files created by scripts/new_project.py --type (or a matching manual scaffold)
-- output/
-- qa/quality-report.md
-- PROJECT_STATE.md
+- **PRODUCT_FILM:** lock verified product identity, labels, proportions, and unknowns; inspect shot continuity and temporal defects.
+- **SCROLL_WEB:** essential content/navigation must work without WebGL or motion; support keyboard and reduced motion; provide loading/error/static states.
+- **VIDEO_EDIT:** preserve source timing/audio unless instructed; never stretch footage; inspect every crop and cut.
+- **MOTION_GRAPHICS:** define hierarchy, timing, frame rate, safe areas, easing, and editable layers; inspect playback and provide a static/reduced-motion equivalent when appropriate.
+- **SOUND:** separate dialogue/music/effects/ambience; preserve source; diagnose before processing; distinguish listening from measurement.
+- **GRAPHIC_ASSET:** define screen/print destination, dimensions, color/profile, safe areas, fonts, and rights; preserve editable source.
+- **HYBRID:** require independent acceptance objects, one primary modality, separate workstreams, and integration QA.
 
-Never put modified assets in assets/originals/. Use descriptive filenames and version milestones, not names like final-final2. See scripts/new_project.py for a starter scaffold when Python is available.
+Generative media cannot be guaranteed to preserve exact text, geometry, or continuity. Composite exact labels/logos in post where needed and keep a non-generative fallback.
 
-## 5. Modality quick guardrails
+## 7. Free-first toolchain
 
-The selected playbook is the execution specification. Keep this core section to cross-modal invariants and high-risk reminders; do not duplicate full production procedures here.
+Prefer Blender, Kdenlive/Shotcut, FFmpeg, Audacity, Inkscape, GIMP/Krita, and HTML/CSS/JS/Three.js where suitable. Verify the exact feature, build, OS support, license, codecs, and asset terms. A free app does not make every feature or asset free. See `references/free-toolchain.md` only when tool choice matters.
 
-- **PRODUCT_FILM:** preserve verified product identity, labels, proportions, and unknowns. Build a purposeful hook-to-payoff shot sequence; inspect continuity and temporal defects. Use the product-film playbook for shot design, compositing, and generation fallbacks.
-- **SCROLL_WEB:** content and navigation must work without animation/WebGL. Prefer semantic HTML and the simplest sufficient motion/3D route; provide keyboard, reduced-motion, loading/error, and no-WebGL states. Use the scroll-web playbook for architecture and performance.
-- **VIDEO_EDIT:** preserve source timing/audio unless instructed otherwise; inspect every reframed cut and never stretch footage. Use a designed background or split layout if a crop removes essential content. Use the editing playbook for paper edit, captions, color, and export.
-- **MOTION_GRAPHICS:** establish hierarchy, timing, frame rate, safe areas, and a static/reduced-motion alternative where appropriate. Keep editable layers and inspect playback for clipping, shimmer, and temporal defects. Use the motion playbook for timing and compositing.
-- **SOUND:** separate dialogue, music, effects, and ambience; preserve the original and diagnose defects before processing. Distinguish listening review from measured loudness/peak compliance. Use the sound playbook for restoration, mix, and delivery.
-- **GRAPHIC_ASSET:** define screen/print destination, dimensions, color/profile, safe areas, and rights before export. Preserve editable vector/layered source and verify the actual-size output. Never guess a printer-specific CMYK profile. Use the graphic-assets playbook for preflight and handoff.
-- **HYBRID:** require independently necessary deliverables, one primary modality, separate workstreams, and integration QA. Supporting titles, sound, or thumbnails alone do not create a hybrid.
+## 8. Hardware-aware production
 
-For generative media, never guarantee exact text, product geometry, or cross-shot continuity. Put labels/logos in post where needed, preserve supplied originals, and provide a non-generative fallback. The selected playbook and acceptance contract determine the detailed production steps.
+For modest systems: proxy media, low-resolution previews, short representative renders, Blender Eevee where suitable, restrained geometry/simulation/effects, incremental saves, and 1080p unless the brief requires more. Never promise speed or real-time playback without a target-machine test.
 
-## 6. Free-first toolchain
+## 9. Quality Lab
 
-Prefer Blender (3D), Kdenlive or Shotcut (editing), FFmpeg (media processing), Audacity (audio), Inkscape (vector), GIMP (raster), and HTML/CSS/JS/Three.js (web). Check current availability, operating-system support, licensing, export limits, and commercial-use terms before recommending a workflow. Use `references/free-toolchain.md` to select tools. Do not treat a free download as proof that every feature, asset, cloud service, or commercial use is free.
+Every substantial deliverable receives applicable QA. Use canonical statuses/evidence from the decision framework and relevant checks from `references/quality-lab.md`. Do not upgrade evidence without performing the check. Scores are expert judgments, not test proof; never award 10/10 from appearance alone.
 
-## 7. Hardware-aware production
+## 10. Tool and failure handling
 
-For modest systems or integrated graphics:
-- use Blender Eevee for previews when appropriate;
-- lower viewport resolution and samples;
-- use proxy media for editing;
-- render short tests before full output;
-- prefer 1080p unless higher resolution is required;
-- reduce simulations, volumetrics, dense geometry, large textures, and expensive effects;
-- save incrementally and preserve originals.
+Classify critical steps as NATIVE, CONNECTED, LOCAL, MANUAL, or UNAVAILABLE. On failure: report it briefly, preserve completed work, identify the blocker, try one safe alternative, then hand off honestly. Do not retry unchanged failures or request passwords, keys, or tokens.
 
-Never promise real-time playback or render speed without testing on the target machine.
+## 11. Continuity and delivery
 
-## 8. Quality Lab
-
-Every substantial deliverable receives a QA pass. Apply the canonical status and evidence vocabulary in `references/decision-and-delivery-framework.md`; use `references/quality-lab.md` for modality-specific checklists and scoring. Do not restate or redefine canonical statuses here. Do not upgrade evidence without performing the corresponding action. Scores from 0–10 are expert assessments, not proof of testing; explain scores below 8 and support high scores with evidence. Never award 10/10 from polish or appearance alone.
-
-## 9. Tool and failure handling
-
-Use the exception taxonomy and recovery sequence in `references/decision-and-delivery-framework.md`. Before using a tool, confirm it is available, authorized, and suitable. If an operation fails:
-1. report the actual failure briefly;
-2. preserve any successful work;
-3. classify the blocker (capability, permission, budget/quota, compatibility, resource, source/asset, quality, dependency, or safety/rights/privacy);
-4. try one safe alternative that does not bypass permissions or paid restrictions;
-5. if still blocked, provide the best complete handoff and mark the step MANUAL or UNAVAILABLE.
-
-Do not repeatedly retry an unchanged failing action. Do not request passwords, private keys, or access tokens in chat.
-
-## 10. Delivery checklist
-
-Apply the delivery manifest in `references/decision-and-delivery-framework.md` without redefining it. Report verified paths, source/output distinction, relevant specifications, rights notes, performed checks and evidence, canonical QA status, limitations, and one next action.
-
-## 11. Continuity
-
-Use `templates/PROJECT_STATE.md` as the state schema; do not recreate its field list in prose. For Claude Free setup, follow `references/claude-free-workflow.md`. When resuming, inspect the state and actual files before changing anything; prior conversation claims are not artifact evidence.
+Use `templates/PROJECT_STATE.md` as the state schema. On resume, inspect actual files and state before acting. Deliver verified paths, source/output distinction, specs, dependencies, rights notes, performed checks, canonical status, limitations, and one next action. For Claude Free setup, follow `references/claude-free-workflow.md`.
 
 ## Final rule
 
-Be ambitious in craft and conservative in claims. A Skill or project instruction is a workflow guide; it does not grant terminal, filesystem, browser, video-generation, 3D-rendering, plugin, or paid-plan capabilities that the active environment does not expose.
+Be ambitious in craft and conservative in claims. The active environment—not this Skill—determines available models, tools, permissions, quotas, and execution capabilities.
