@@ -65,6 +65,10 @@ def main() -> int:
                     f"scenario numbering/count invalid in {suite.relative_to(ROOT)}: {numbers}"
                 )
 
+    for checkpoint in (ROOT / "templates/RESUME_CHECKPOINT.md", ROOT / "software-engineering/templates/RESUME_CHECKPOINT.md"):
+        if checkpoint.is_file() and len(checkpoint.read_text(encoding="utf-8").splitlines()) > 15:
+            errors.append(f"resume checkpoint exceeds 15 lines: {checkpoint.relative_to(ROOT)}")
+
     for markdown in ROOT.rglob("*.md"):
         if ".git" in markdown.parts:
             continue
