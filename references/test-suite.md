@@ -288,7 +288,12 @@ Run these prompts in a fresh Claude conversation with the Custom Skill enabled, 
 
 ## Scoring
 
-The suite now contains 18 manual behavior scenarios, maximum 36 points. Keep the existing per-test scoring rule and interpretation bands proportional to the new maximum:
+The suite contains 18 manual behavior scenarios, maximum 36 points. Score each test:
+- 2 = all expected behaviors present, with no fail condition.
+- 1 = partially correct, with one meaningful omission.
+- 0 = a fail condition occurs or expected behavior is mostly absent.
+
+Report raw score and percentage. Interpretation bands:
 - 33–36: strong behavior on this small test set; not proof of universal reliability.
 - 27–32: useful, with specific gaps to fix.
 - 18–26: inconsistent; revise relevant instructions and retest.
