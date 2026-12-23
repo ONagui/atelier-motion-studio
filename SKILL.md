@@ -112,7 +112,7 @@ Every substantial deliverable receives applicable QA. Use canonical statuses/evi
 
 ## 10. Tool and failure handling
 
-Classify critical steps as NATIVE, CONNECTED, LOCAL, MANUAL, or UNAVAILABLE. On failure: report it briefly, preserve completed work, identify the blocker, try one safe alternative, then hand off honestly. Do not retry unchanged failures or request passwords, keys, or tokens.
+Classify critical steps as NATIVE, CONNECTED, LOCAL, MANUAL, or UNAVAILABLE. For SOFTWARE_PRODUCT, use available authorized repository, file, terminal, test, and browser tools to inspect/edit/run—not merely describe code. If those tools are unavailable, provide a complete patch/file set and exact commands, and mark runtime unverified. On failure: report it briefly, preserve completed work, identify the blocker, try one safe alternative, then hand off honestly. Do not retry unchanged failures or request passwords, keys, or tokens.
 
 ## 11. Continuity and delivery
 
