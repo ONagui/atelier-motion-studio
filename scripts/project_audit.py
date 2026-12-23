@@ -126,15 +126,33 @@ def main() -> int:
                 break
 
         if modality == "SOFTWARE_PRODUCT" and overall_status in {"APPROVED", "APPROVED WITH RESERVATIONS"}:
-            engineering = state.split("## Software engineering state", 1)[1].split("## ", 1)[0].lower()
-            for required in ("test/build commands and latest results", "deployment target/status", "backup/rollback plan"):
-                if required not in engineering:
-                    problems.append(f"completed SOFTWARE_PRODUCT missing verified engineering record: {required}")
+            engineering = state.split("## Software engineering state", 1)[1].split("## ", 1)[0]
+            engineering_lines = [line.strip() for line in engineering.splitlines()]
+            required_fields = (
+                "test/build commands and latest results",
+                "deployment target/status",
+                "backup/rollback plan",
+            )
+            for required in required_fields:
+                value = next(
+                    (line.split(":", 1)[1].strip() for line in engineering_lines
+                     if line.lower().startswith(f"- {required}:")),
+                    "",
+                )
+                if not meaningful(value):
+                    problems.append(
+                        f"completed SOFTWARE_PRODUCT requires a populated engineering field: {required}"
+                    )
             qa_path = root / "qa" / "quality-report.md"
-            if qa_path.is_file():
+            if not qa_path.is_file():
+                problems.append("completed SOFTWARE_PRODUCT requires a software QA report")
+            else:
                 qa_text = qa_path.read_text(encoding="utf-8").lower()
-                if "software" not in qa_text and "runtime" not in qa_text:
-                    problems.append("completed SOFTWARE_PRODUCT QA report must document software/runtime checks")
+                if not (("software" in qa_text or "runtime" in qa_text)
+                        and "test" in qa_text and "result" in qa_text and len(qa_text.strip()) >= 120):
+                    problems.append(
+                        "completed SOFTWARE_PRODUCT QA report must record software/runtime tests and results"
+                    )
 
         if overall_status in {"APPROVED", "APPROVED WITH RESERVATIONS"}:
             manifest = {}
