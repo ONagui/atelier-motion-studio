@@ -40,7 +40,27 @@ Accessibility: semantic landmarks/heading order, keyboard-operable controls, vis
 
 Performance: set budgets from the weakest target device and scene complexity. Record actual device/browser, asset sizes, loading observations, frame-rate method if measured, and issues. Compress/lazy-load assets, avoid unnecessary real-time shadows/post-processing, and pause offscreen work. Do not invent universal polygon, draw-call, or texture limits: establish project-specific budgets, document the target device and measurement method, and revise based on observed performance.
 
-## 7. Technical delivery
+## 7. Compositing, restoration, and color-managed design
+
+### Blender compositing
+- Separate render layers/passes by purpose; name them consistently and document alpha mode, color space, and dependencies.
+- Match perspective, exposure, light direction, contact shadows, reflections, grain, and motion blur before adding atmosphere or glow.
+- Inspect alpha edges against both light and dark backgrounds; check premultiplication, fringe, and color shifts after interchange.
+- Render a representative frame and short motion sample before a full sequence. A clean still does not prove temporal stability.
+
+### Audio restoration
+- Identify the defect before selecting a processor. Preserve the untouched source and level-match A/B comparisons.
+- Apply only processing that addresses an observed problem; excessive denoising, gating, EQ, or compression can damage intelligibility and naturalness.
+- Distinguish repair limits from mix decisions. Irrecoverable clipping, severe room echo, or masked speech must be disclosed rather than promised away.
+- Keep listening review separate from peak/loudness measurement and record the target, meter, and result when measured.
+
+### Graphic color and print
+- Establish screen/print destination, document profile, physical dimensions, resolution, bleed, trim, and safe area before export.
+- Use a printer/vendor-supplied CMYK profile when available; never guess a universal CMYK conversion. Preserve a managed RGB master when destination specs are unknown.
+- Check font embedding/outlining requirements, linked-image resolution, overprint/knockout, and PDF preflight/separations when applicable.
+- Verify exported dimensions, transparency, and appearance at actual size; profile conversion is not a substitute for proofing.
+
+## 8. Technical delivery
 
 For code: provide file tree, run instructions, dependency versions/ranges, no placeholder URLs, useful loading/error states, responsive behavior, and fallback content.
 
@@ -48,12 +68,12 @@ For media: state frame size, frame rate, duration, codec/container, audio format
 
 For graphics: state canvas, dimensions, color mode/profile, safe areas, fonts, linked assets, and intended usage. Verify legibility at actual output size and preserve editable source.
 
-## 8. Iteration and review
+## 9. Iteration and review
 
 Review message, craft, technical behavior, and delivery separately. Compare against acceptance criteria; identify three highest-impact defects; correct without destabilizing passing areas; rerun affected checks; record evidence and remaining limitations.
 
 A polished appearance cannot compensate for a broken deliverable. A technically correct artifact cannot compensate for missing the brief.
 
-## 9. Release gate
+## 10. Release gate
 
 Use the canonical status decision in decision-and-delivery-framework.md. In particular, if any critical check is unperformed or evidence is insufficient, the overall status must be UNVERIFIED—not APPROVED WITH RESERVATIONS. Reservations are only for disclosed non-critical limitations after all critical criteria pass.
