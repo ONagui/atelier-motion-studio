@@ -50,6 +50,21 @@ def main() -> int:
         return 1
 
     content = SKILL.read_text(encoding="utf-8")
+
+    # Main numbered sections must be a contiguous sequence beginning at 1.
+    main_sections = re.findall(r"(?m)^## (\\d+)\\. .+$", content)
+    section_numbers = [int(number) for number in main_sections]
+    if section_numbers != list(range(1, len(section_numbers) + 1)):
+        problems.append(
+            "SKILL.md main section numbers must be unique and contiguous from 1 "
+            f"(found: {section_numbers})"
+        )
+
+    # Canonical governance must be referenced, not redefined in the core.
+    if "single source of truth for precedence, overall QA status, and evidence levels" not in content:
+        problems.append("SKILL.md must identify the decision framework as canonical authority")
+    if re.search(r"(?m)^## 8\\. Quality Lab\\n(?:(?!^## ).)*?\\b(APPROVED WITH RESERVATIONS|UNVERIFIED)\\s*[—:-]", content, re.DOTALL):
+        problems.append("SKILL.md must not redefine canonical overall QA statuses")
     if not content.startswith("---\n"):
         problems.append("SKILL.md must start with YAML frontmatter")
     else:
