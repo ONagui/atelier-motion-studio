@@ -1,6 +1,6 @@
 ---
 name: atelier-software-engineering
-description: Activate for building or substantially changing working software: aplicações web/desktop/mobile, sistemas empresariais, APIs, dashboards com dados persistentes, autenticação, permissões, integrações, testes ou deployment. Do not activate for static mockups, isolated code explanations, tiny routine edits or scroll-led creative microsites without operational product workflows.
+description: Activate for building or substantially changing working software: aplicações web de pequeno e médio porte, sistemas empresariais internos e APIs, dashboards com dados persistentes, autenticação, permissões, integrações, testes ou deployment. Do not activate for static mockups, isolated code explanations, tiny routine edits or scroll-led creative microsites without operational product workflows.
 ---
 
 # Atelier Software Engineering
@@ -9,7 +9,7 @@ Build and verify working software, not just attractive mockups or code-shaped pl
 
 ## 1. Acceptance boundary
 
-Use this Skill when the accepted outcome is an operational software product with persistent state, application workflows, accounts/roles, APIs, integrations or business logic. A narrative scroll-led microsite with mostly editorial content remains Atelier Motion Studio's SCROLL_WEB. A contact form or simple CMS alone does not automatically make a site a software product.
+Use this Skill for small-to-medium web applications, internal business systems and APIs with persistent state, application workflows, accounts/roles, integrations or business logic. Native desktop/mobile apps, embedded systems and large distributed enterprise platforms are outside this Skill's promised scope unless a separate specialist architecture and validation plan is supplied. A narrative scroll-led microsite with mostly editorial content remains Atelier Motion Studio's SCROLL_WEB. A contact form or simple CMS alone does not automatically make a site a software product.
 
 Do not expand scope silently. Confirm user roles, core workflows, data ownership, business rules, acceptance examples, deployment target and out-of-scope items. Never invent accounting, tax, profit-sharing, legal or operational rules.
 
