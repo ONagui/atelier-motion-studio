@@ -98,6 +98,29 @@ Starting range: CRF 18–23 (lower means larger/higher-quality output); preset m
 
 Use proxies for high-bitrate media; low-resolution previews; textures matched to output; Eevee previews where suitable; short representative renders; reduced simulations, volumetrics, geometry, particles, and post-processing; incremental saves; and preserved originals. Prefer a stable complete output over unstable overspecification.
 
+## Software product toolchain and deployment
+
+Choose tools by existing repository, team familiarity, supported runtime, security maintenance, hosting constraints, and total operating cost. Do not select a stack from trend alone.
+
+| Need | Free/open-source-first candidates | Verify before choosing |
+|---|---|---|
+| Version control | Git; hosted Git forge or self-hosted remote | Repository access, branch protections, backups, license |
+| Web UI | HTML/CSS/TypeScript; React/Vue/Svelte or server-rendered framework | Current supported version, accessibility, bundle/runtime cost |
+| Backend/API | Python (FastAPI/Django), Node.js (Express/Nest), or existing server stack | Runtime support, security advisories, deployment compatibility |
+| Data | SQLite for local/single-user prototypes; PostgreSQL for concurrent multi-user systems | Concurrency, backups, migrations, access controls, hosting |
+| Testing | pytest, Vitest/Jest, Playwright, framework-native test tools | Browser/runtime compatibility, reproducibility, CI time |
+| Quality/security | Formatter, linter, type checker, dependency audit, secret scan, static analysis | False positives, supported language versions, data handling |
+| Packaging/deploy | Docker/Compose where useful; platform build/deploy pipeline | Free-tier limits, sleep/quotas, persistence, TLS, region, egress, ownership |
+
+**Selection rules**
+- Prefer an existing, supported stack if it meets requirements; avoid migrations without a measurable reason.
+- Keep the architecture modular but simple. A well-structured monolith is usually a better starting point than microservices for a small business system.
+- Separate client, server, domain rules, persistence, and integrations. Keep secrets server-side.
+- Use migrations and backups before changing persistent data. Never assume a free hosting tier includes durable storage or backups.
+- Pin dependency versions or lock them; check official release/security advisories for critical dependencies.
+- Verify free-tier restrictions, commercial-use terms, data location, privacy terms, inactivity/sleep behavior, build minutes, database persistence, and upgrade pricing before relying on a host.
+- Deployment is a separate capability: local filesystem access does not imply access to the user's hosting account, domain, database, or production secrets.
+
 ## Fallback ladder
 
 1. Same result in an already available local tool.
