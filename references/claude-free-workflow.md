@@ -17,7 +17,7 @@ Official sources:
 1. In Claude, open Settings → Capabilities and enable Code execution and file creation (labels may change).
 2. Open Skills and upload a ZIP whose root contains `SKILL.md`, plus only the supporting `references/`, `templates/`, and `scripts/` needed by the Skill.
 3. Enable Atelier Motion Studio. Start a fresh chat and request one clear deliverable.
-4. Keep `references/test-suite.md` for occasional Skill evaluation; do not load it for normal projects.
+4. The source repository keeps separate manual behavior suites for occasional evaluation; they are excluded from both runtime ZIP packages and should never be loaded for normal projects.
 
 A Skill provides instructions and resources, not extra quota, a stronger model, or automatic access to Blender, local files, browser control, video generation, paid credits, or permissions.
 
