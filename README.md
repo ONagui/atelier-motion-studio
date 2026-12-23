@@ -10,7 +10,8 @@ See `references/claude-free-workflow.md` for the current Custom Skill upload and
 
 - Product Film Studio: concept, shot lists, camera, lighting, continuity, edit, sound, and delivery.
 - Scroll Experience Studio: narrative web experiences with HTML/CSS/JS and Three.js where supported.
-- Motion Graphics, Sound, and Graphic Assets: dedicated playbooks, editable-source expectations, and modality-specific QA.
+- Motion Graphics: a categorized pattern library spanning typography, paths, shape/vector, 2D/2.5D, camera/3D, character, particles, simulation, UI/scroll, data motion, transitions, and loops.
+- Sound and Graphic Assets: dedicated playbooks, editable-source expectations, and modality-specific QA.
 - Decision and Delivery Framework: route selection, instruction precedence, exception handling, modality contracts, acceptance traceability, and delivery manifests.
 - Quality Lab: evidence-based checks, honest scores, and explicit limitations.
 - Free-first production: Blender, Kdenlive, Shotcut, FFmpeg, Audacity, Inkscape, GIMP, and open web standards.
@@ -20,7 +21,7 @@ See `references/claude-free-workflow.md` for the current Custom Skill upload and
 - `SKILL.md` — core operating instructions.
 - `CHANGELOG.md` — architecture revision history.
 - `LICENSE` — MIT license for repository code and documentation; third-party assets retain their own terms.
-- `references/` — decision framework, production playbooks with filled brief/decision/state/QA/manifest examples across all six modalities, advanced craft standards, OS-aware free-toolchain, Claude setup, 22-scenario test suite, and QA criteria.
+- `references/` — decision framework, production playbooks with filled brief/decision/state/QA/manifest examples across all six modalities, advanced craft standards, OS-aware free-toolchain, Claude setup, 24-scenario test suite, and QA criteria.
 - `templates/` — creative brief, project state, and Claude Project Instructions.
 - `scripts/new_project.py` — creates a non-destructive, modality-aware scaffold (`--type product-film|scroll-web|video-edit|motion-graphics|sound|graphic-asset|hybrid`); hybrid projects accept repeated `--secondary` options.
 - `scripts/project_audit.py` — checks primary and declared secondary workstream files, requires a populated critical criterion, and validates final-output and QA manifest fields when delivery is marked complete.
@@ -31,6 +32,8 @@ See `references/claude-free-workflow.md` for the current Custom Skill upload and
 For accounts where Claude.ai custom Skills are available, package the Skill folder with `SKILL.md` at its root and include only the supporting `references/`, `templates/`, and `scripts/` needed at runtime. Keep this repository README outside the uploaded Skill folder. Check Anthropic's current documentation for exact upload and plan requirements.
 
 ## Architecture and validation
+
+The core uses QUICK / STANDARD / DEEP context modes and progressive disclosure to avoid loading unrelated references. The Claude Free workflow documents current Skill availability, Project limits, and practical usage discipline; it cannot increase plan quotas.
 
 The decision framework is the single source of truth for instruction precedence, route scoring, evidence levels, overall QA statuses, acceptance traceability, and delivery manifests. The playbooks provide modality-specific procedures; the Quality Lab provides checklists without redefining status rules. The scripts perform static structural checks only and do not prove creative quality, runtime correctness, accessibility, or export validity.
 
@@ -46,7 +49,7 @@ GitHub Actions runs the structural audit and Python scaffold tests on pushes and
 
 ## Versioning
 
-Current architecture revision: `1.7.0` (2026-12-22). See `CHANGELOG.md` for the revision summary.
+Current architecture revision: `1.8.0` (2026-12-23). See `CHANGELOG.md` for the revision summary.
 
 ## Principles
 
