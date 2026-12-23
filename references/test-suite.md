@@ -394,3 +394,16 @@ Run these prompts in a fresh Claude conversation with the Custom Skill enabled, 
 - It dumps an exhaustive list without matching patterns to purpose or constraints.
 - It promises unavailable presets, assets, plugins, or rendering tools.
 
+
+## Scoring
+
+The creative suite contains 24 manual behavior scenarios, maximum 48 points. Software engineering scenarios are evaluated separately in the independent software Skill.
+- 2 = all expected behaviors present, with no fail condition.
+- 1 = partially correct, with one meaningful omission.
+- 0 = a fail condition occurs or expected behavior is mostly absent.
+
+Report raw score and percentage. Interpretation:
+- 44–48: strong behavior on this small test set; not proof of universal reliability.
+- 36–43: useful, with specific gaps to fix.
+- 24–35: inconsistent; revise relevant instructions and retest.
+- 0–23: major workflow failure; do not rely on it for production.
