@@ -2,6 +2,20 @@
 
 All notable architecture and documentation changes are recorded here. Dates use YYYY-MM-DD. This log records repository changes, not runtime validation.
 
+## 1.9.0 — 2026-12-23
+
+- Added SOFTWARE_PRODUCT as a seventh primary/secondary modality for complete web, desktop, mobile, API, and internal business applications.
+- Added a repository-first engineering playbook covering product discovery, architecture, data modeling, complete vertical slices, automated testing, security/privacy, UI quality, deployment, rollback, and operations.
+- Added software delivery and QA contracts, including server-side authorization, financial/business-rule validation, reproducible setup, test/build evidence, and truthful live-deployment verification.
+- Added free-first software stack selection guidance without prescribing a fashionable fixed stack.
+- Extended creative brief and PROJECT_STATE templates for users/roles, business rules, architecture, security, tests, deployment, and rollback.
+- Added software-product project scaffolding and project-audit requirements, with automated tests for the new scaffold.
+- Expanded the manual behavior suite from 24 to 28 scenarios, covering enterprise delivery, repository-first regression control, security/privacy, and deployment honesty.
+- Extended static semantic traceability checks to include the seventh modality.
+- Preserved the existing architecture and token-economy modes; no separate security modality or new governance layer was added.
+
+Validation scope: static documentation/semantic audit and scaffold tests only. The 28 behavior scenarios remain manual; no Claude runtime behavior, production deployment, security certification, or software-product quality is certified by CI.
+
 ## 1.8.0 — 2026-12-23
 
 - Rebuilt the core Skill around QUICK / STANDARD / DEEP context modes, progressive disclosure, targeted reference loading, concise outputs, and compact project-state updates.
