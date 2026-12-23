@@ -1,6 +1,6 @@
 # Atelier Motion Studio
 
-A capability-aware creative-production system for product films, interactive scroll websites, video editing, motion graphics, sound design, and graphic assets.
+A capability-aware creative-production and software-engineering system for product films, interactive websites, video editing, motion graphics, sound, graphic assets, and complete software products.
 
 ## Claude setup
 
@@ -12,6 +12,7 @@ See `references/claude-free-workflow.md` for the current Custom Skill upload and
 - Scroll Experience Studio: narrative web experiences with HTML/CSS/JS and Three.js where supported.
 - Motion Graphics: a categorized pattern library spanning typography, paths, shape/vector, 2D/2.5D, camera/3D, character, particles, simulation, UI/scroll, data motion, transitions, and loops.
 - Sound and Graphic Assets: dedicated playbooks, editable-source expectations, and modality-specific QA.
+- Software Product Engineering: product discovery, repository-first architecture, full-stack vertical slices, data modeling, secure authorization, automated tests, responsive UX, and verified deployment handoff.
 - Decision and Delivery Framework: route selection, instruction precedence, exception handling, modality contracts, acceptance traceability, and delivery manifests.
 - Quality Lab: evidence-based checks, honest scores, and explicit limitations.
 - Free-first production: Blender, Kdenlive, Shotcut, FFmpeg, Audacity, Inkscape, GIMP, and open web standards.
@@ -21,9 +22,9 @@ See `references/claude-free-workflow.md` for the current Custom Skill upload and
 - `SKILL.md` — core operating instructions.
 - `CHANGELOG.md` — architecture revision history.
 - `LICENSE` — MIT license for repository code and documentation; third-party assets retain their own terms.
-- `references/` — decision framework, production playbooks with filled brief/decision/state/QA/manifest examples across all six modalities, advanced craft standards, OS-aware free-toolchain, Claude setup, 24-scenario test suite, and QA criteria.
+- `references/` — decision framework, production playbooks with filled brief/decision/state/QA/manifest examples across all seven modalities, advanced craft standards, OS-aware free-toolchain, Claude setup, 28-scenario test suite, and QA criteria.
 - `templates/` — creative brief, project state, and Claude Project Instructions.
-- `scripts/new_project.py` — creates a non-destructive, modality-aware scaffold (`--type product-film|scroll-web|video-edit|motion-graphics|sound|graphic-asset|hybrid`); hybrid projects accept repeated `--secondary` options.
+- `scripts/new_project.py` — creates a non-destructive, modality-aware scaffold (`--type product-film|scroll-web|video-edit|motion-graphics|sound|graphic-asset|software-product|hybrid`); hybrid projects accept repeated `--secondary` options.
 - `scripts/project_audit.py` — checks primary and declared secondary workstream files, requires a populated critical criterion, and validates final-output and QA manifest fields when delivery is marked complete.
 - `scripts/skill_audit.py` — checks required files, activation boundaries, contiguous core-section numbering, canonical status ownership, section-level modality semantics, filled-example fields, falsifiable test structure, scoring consistency, release-version parity, frontmatter, and repository-relative references. These semantic consistency checks are not proof of model behavior.
 
@@ -49,7 +50,7 @@ GitHub Actions runs the structural audit and Python scaffold tests on pushes and
 
 ## Versioning
 
-Current architecture revision: `1.8.0` (2026-12-23). See `CHANGELOG.md` for the revision summary.
+Current architecture revision: `1.9.0` (2026-12-23). See `CHANGELOG.md` for the revision summary.
 
 ## Principles
 
