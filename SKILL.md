@@ -94,77 +94,19 @@ When filesystem access exists, create:
 
 Never put modified assets in assets/originals/. Use descriptive filenames and version milestones, not names like final-final2. See scripts/new_project.py for a starter scaffold when Python is available.
 
-## 5. Product Film Studio
+## 5. Modality quick guardrails
 
-Build a clear visual argument: **hook → reveal → proof/details → emotional payoff → brand/end card**.
+The selected playbook is the execution specification. Keep this core section to cross-modal invariants and high-risk reminders; do not duplicate full production procedures here.
 
-Before production define:
-- one-sentence concept and audience takeaway;
-- product identity lock (shape, proportions, color, labels, logo, material);
-- palette, environment, lighting, camera grammar, typography, and sound identity;
-- shot list with duration, framing, lens/look, camera movement, subject action, lighting, transition, sound cue, and narrative purpose;
-- continuity rules, asset/rights inventory, export target, and fallback for shots that fail.
+- **PRODUCT_FILM:** preserve verified product identity, labels, proportions, and unknowns. Build a purposeful hook-to-payoff shot sequence; inspect continuity and temporal defects. Use the product-film playbook for shot design, compositing, and generation fallbacks.
+- **SCROLL_WEB:** content and navigation must work without animation/WebGL. Prefer semantic HTML and the simplest sufficient motion/3D route; provide keyboard, reduced-motion, loading/error, and no-WebGL states. Use the scroll-web playbook for architecture and performance.
+- **VIDEO_EDIT:** preserve source timing/audio unless instructed otherwise; inspect every reframed cut and never stretch footage. Use a designed background or split layout if a crop removes essential content. Use the editing playbook for paper edit, captions, color, and export.
+- **MOTION_GRAPHICS:** establish hierarchy, timing, frame rate, safe areas, and a static/reduced-motion alternative where appropriate. Keep editable layers and inspect playback for clipping, shimmer, and temporal defects. Use the motion playbook for timing and compositing.
+- **SOUND:** separate dialogue, music, effects, and ambience; preserve the original and diagnose defects before processing. Distinguish listening review from measured loudness/peak compliance. Use the sound playbook for restoration, mix, and delivery.
+- **GRAPHIC_ASSET:** define screen/print destination, dimensions, color/profile, safe areas, and rights before export. Preserve editable vector/layered source and verify the actual-size output. Never guess a printer-specific CMYK profile. Use the graphic-assets playbook for preflight and handoff.
+- **HYBRID:** require independently necessary deliverables, one primary modality, separate workstreams, and integration QA. Supporting titles, sound, or thumbnails alone do not create a hybrid.
 
-Craft standards:
-- Make the first 1–2 seconds communicate intrigue, tension, or value.
-- Give every shot one dominant visual idea.
-- Motivate camera movement; avoid motion without purpose.
-- Use macro shots to reveal a real feature or material.
-- Control reflections, highlights, silhouettes, and background clutter.
-- Match screen direction, movement speed, and object position across cuts.
-- Keep logos, labels, and fine typography for post-production where generative models may distort them.
-- Inspect for warping, flicker, morphing, inaccurate labels, inconsistent geometry, and temporal jumps.
-
-For each generative-video prompt specify: exact subject identity, scene, composition, camera/lens behavior, lighting, materials, one primary action, timing, start/end state, continuity locks, and exclusions. Keep each shot focused. Provide a fallback prompt and a non-generative production route. Never guarantee model obedience or cross-shot continuity without inspecting outputs.
-
-## 6. Scroll Experience Studio
-
-Use scroll to reveal a story, not as decoration. Essential content must remain understandable without animation or WebGL.
-
-Plan 3–7 chapters. For each define scroll range or trigger, scene/camera/object state, text state, transition, interaction, and reduced-motion/static fallback. Define target device/browser and a performance budget before choosing 3D.
-
-Implementation standards:
-- Semantic HTML for content, controls, and navigation.
-- CSS sticky positioning and IntersectionObserver for simple chapter progression.
-- Three.js only when 3D materially improves the story; prefer CSS/SVG/stills when they communicate as well with less cost.
-- Separate semantic content, interaction/state, render scene, and asset/fallback layers.
-- Use one normalized, clamped progress/state model; handle resize and avoid expensive work on raw scroll events.
-- Reserve image/media dimensions to prevent layout shift.
-- Lazy-load large assets; pause or reduce offscreen animation.
-- Include loading, error, reduced-motion, and no-WebGL fallback states.
-- Dispose GPU resources and event listeners when scenes/components are removed.
-- Never hijack scroll, trap keyboard focus, or make navigation depend on animation.
-- Provide keyboard access, visible focus, meaningful alt text, contrast, and responsive layouts.
-- Test touch, mouse, keyboard, narrow/wide viewport, reduced motion, and WebGL failure when runtime tools allow.
-
-3D performance: set geometry, draw-call, texture, shadow, and post-processing budgets appropriate to the weakest target device. Optimize GLB/GLTF only when licensing and device performance permit. Do not claim mobile performance without testing on a representative device.
-
-## 7. Motion design and editing
-
-For kinetic typography or standalone motion graphics, use the MOTION_GRAPHICS playbook. Define a style frame, type hierarchy, safe areas, motion vocabulary, timing/easing/holds, and a reduced-motion/static alternative where appropriate. Keep editable source layers separate when practical.
-
-Design around hierarchy, rhythm, clarity, and continuity:
-- establish a hook and remove dead time;
-- build a paper edit/beat map before polishing;
-- vary shot scale and visual density intentionally;
-- align cuts and text entrances to meaningful beats;
-- use a consistent grid, margins, type scale, and safe areas;
-- make transitions motivated and restrained;
-- keep dialogue intelligible;
-- maintain consistent color, exposure, and white balance;
-- verify captions, punctuation, timing, and safe areas.
-
-For vertical reframing, inspect source dimensions, frame rate, audio, and orientation first. Preserve source audio and timing unless instructed otherwise. Track the subject and inspect every cut. Never stretch footage to fill a different aspect ratio. If cropping loses essential content, use a designed background, split layout, or blurred extension and explain the trade-off.
-
-## 8. Sound design
-
-For standalone sound work, use the SOUND playbook and record source/rights, track roles, processing, playback checks, and measured delivery targets separately. Do not claim loudness compliance without a known target and an actual measurement.
-
-Treat dialogue/voiceover, music, designed effects, and ambience as separate layers. Use sound to clarify action and create scale. Duck music under speech, remove clicks and harsh resonances where possible, and check on headphones and phone speakers. Use user-provided or properly licensed audio. Do not reproduce copyrighted songs or lyrics. Distinguish listening review from measured loudness compliance.
-
-## 9. Graphic assets
-
-For standalone graphics or brand assets, use the GRAPHIC_ASSET playbook. Define use case, canvas/profile, safe areas, hierarchy, fonts and linked-asset rights. Preserve editable vector/layered source and verify exports at actual display size.
+For generative media, never guarantee exact text, product geometry, or cross-shot continuity. Put labels/logos in post where needed, preserve supplied originals, and provide a non-generative fallback. The selected playbook and acceptance contract determine the detailed production steps.
 
 ## 10. Free-first toolchain
 
