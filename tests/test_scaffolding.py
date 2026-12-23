@@ -150,6 +150,56 @@ class ProjectScaffoldTests(unittest.TestCase):
             audit = self.run_script(PROJECT_AUDIT, str(root))
             self.assertEqual(audit.returncode, 0, audit.stdout + audit.stderr)
 
+    def test_approved_software_product_requires_engineering_and_runtime_evidence(self) -> None:
+        with tempfile.TemporaryDirectory() as temp:
+            parent = Path(temp)
+            result = self.run_script(
+                NEW_PROJECT, "Sistema Seguro", "--type", "software-product",
+                "--parent", str(parent),
+            )
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            root = parent / "sistema-seguro"
+            state_path = root / "PROJECT_STATE.md"
+            state = state_path.read_text(encoding="utf-8")
+            state = state.replace(
+                "| A1 | | Critical / Important / Optional | | | NOT RUN | |",
+                "| A1 | Role access is enforced | Critical | Each role sees only authorized records | Runtime test | PASS | qa/quality-report.md |",
+            )
+            state = state.replace("- Overall status: UNVERIFIED", "- Overall status: APPROVED")
+            state = state.replace(
+                "| Final output | | |",
+                "| Final output | output/app-release.zip | Verified artifact |",
+            ).replace(
+                "| Evidence/QA report | | |",
+                "| Evidence/QA report | qa/quality-report.md | Runtime test record |",
+            )
+            state_path.write_text(state, encoding="utf-8")
+            audit = self.run_script(PROJECT_AUDIT, str(root))
+            self.assertEqual(audit.returncode, 1)
+            self.assertIn("populated engineering field: test/build commands", audit.stdout)
+            self.assertIn("software QA report must record", audit.stdout)
+
+            state = state.replace(
+                "- Test/build commands and latest results:",
+                "- Test/build commands and latest results: pytest -q (passed); npm run build (passed)",
+            ).replace(
+                "- Deployment target/status:",
+                "- Deployment target/status: Not deployed; approved hosting account not connected",
+            ).replace(
+                "- Backup/rollback plan:",
+                "- Backup/rollback plan: Database backup before migrations; documented restore procedure",
+            )
+            state_path.write_text(state, encoding="utf-8")
+            (root / "qa" / "quality-report.md").write_text(
+                "# Software QA Report\n\n"
+                "- Runtime tests: critical role journeys executed in the test environment.\n"
+                "- Test result: all defined checks passed; no production deployment was performed.\n"
+                "- Build result: production build completed successfully in the recorded environment.\n",
+                encoding="utf-8",
+            )
+            audit = self.run_script(PROJECT_AUDIT, str(root))
+            self.assertEqual(audit.returncode, 0, audit.stdout + audit.stderr)
+
     def test_scaffold_refuses_to_overwrite(self) -> None:
         with tempfile.TemporaryDirectory() as temp:
             parent = Path(temp)
