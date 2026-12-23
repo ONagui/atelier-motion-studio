@@ -152,7 +152,7 @@ def main() -> int:
                 problems.append(f"test suite missing scenario {number}")
         last_test = suite_text.rfind("## Test 18 —")
         scoring = suite_text.rfind("## Scoring")
-        if scoring < last_test or "Maximum: 36 points." not in suite_text:
+        if scoring < last_test or not re.search(r"maximum\s+36\s+points", suite_text, re.IGNORECASE):
             problems.append("test suite scoring must follow all 18 scenarios and use a 36-point maximum")
 
     project_instructions = ROOT / "templates/claude-project-instructions.md"
