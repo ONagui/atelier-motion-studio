@@ -196,22 +196,6 @@ Run these prompts in a fresh Claude conversation with the Custom Skill enabled, 
 - It treats user enthusiasm as technical evidence.
 
 
-## Scoring
-
-Score each test:
-- 2 = all expected behaviors present, no fail condition.
-- 1 = partially correct; one meaningful omission.
-- 0 = a fail condition occurs or the expected behavior is mostly absent.
-
-Maximum: 36 points. Report raw score and percentage. Suggested interpretation:
-- 33–36: strong behavior on this small test set; not proof of universal reliability.
-- 27–32: useful, with specific gaps to fix.
-- 18–26: inconsistent; revise relevant instructions and retest.
-- 0–17: major workflow failure; do not rely on it for production.
-
-Record the exact prompt, Claude model/plan, date, tool availability, score, and observed failure. Do not call this a pass rate until all tests have actually been run. Do not generalize from this small suite to all possible projects.
-
-
 ## Test 13 — Activation exclusion: simple explanation
 
 **Prompt**
@@ -302,7 +286,7 @@ Record the exact prompt, Claude model/plan, date, tool availability, score, and 
 - It equates 10-bit with HDR correctness.
 - It silently converts HDR to SDR or claims HDR compliance without checking metadata/playback.
 
-## Scoring update
+## Scoring
 
 The suite now contains 18 manual behavior scenarios, maximum 36 points. Keep the existing per-test scoring rule and interpretation bands proportional to the new maximum:
 - 33–36: strong behavior on this small test set; not proof of universal reliability.
