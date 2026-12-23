@@ -85,6 +85,34 @@ Motion spec:
 
 Avoid competing movement. Never claim text readability without checking at final display size.
 
+### Motion pattern library
+
+Treat this as a selection library, not a requirement to use everything. Choose by meaning, audience, medium, and performance budget. Usually combine one primary motion, one supporting motion, and one transition family.
+
+| Family | Patterns | Best use / control |
+|---|---|---|
+| Transform | Position, scale, rotation, skew, opacity, anchor/pivot, stagger | Basic entrances, emphasis, spatial hierarchy; control start/end, duration, easing, overshoot. |
+| Timing/physics | Ease-in/out, spring, overshoot, inertia, drag, anticipation, follow-through | Weight and responsiveness; use restraint, consistent mass, no arbitrary bounce. |
+| Reveals/mattes | Linear wipe, radial/iris reveal, mask reveal, clipping, luma matte, split reveal | Introduce scenes or information; align reveal direction with composition and reading order. |
+| Paths/strokes | Path draw-on, trim paths, stroke reveal, motion along path, handwriting | Logos, diagrams, routes, illustrated explainers; preserve line joins and readable speed. |
+| Typography | Word/line/character stagger, tracking spread, baseline wave, kinetic emphasis, typewriter, split-flap/counter, text-on-path | Titles, data, emphasis; keep copy exact and readable at final size. |
+| Shape/vector | Shape morph, path interpolation, repeater/radial array, trim, procedural pattern | Identity systems, icons, transitions; match topology/correspondence before morphing. |
+| 2D/2.5D | Cutout/puppet, multiplane parallax, layered depth, paper collage, frame-by-frame, stop-motion look | Illustrated stories and photo animation; watch pivots, edge gaps, depth separation, and uncanny interpolation. |
+| Camera/3D | Dolly in/out, orbit, truck, pan/tilt, crane, roll, turntable, rack focus, parallax | Product reveals and spatial storytelling; define subject lock, path, speed, lens, and end frame. |
+| Product motion | Exploded assembly, part reveal, material/lighting transition, rotating hero, scale transition | Explain construction/materials or present a product; never invent unseen parts or features. |
+| Character | Pose-to-pose, squash/stretch, anticipation, arcs, overlap, secondary action, lip-sync, facial/eye direction | Character acting; prioritize silhouette, readable poses, timing, and restrained secondary motion. |
+| Particles/procedural | Emitters, trails, instancing, flocking, turbulence, procedural growth, point-to-point formation | Atmosphere, transitions, abstract systems; cap counts and test render cost early. |
+| Simulation | Rigid body, cloth, soft body, fluid, smoke/fire-style volume | Physical interaction where it improves meaning; define scale, collisions, cache, and deterministic preview before full bake. |
+| UI/interaction | Hover/focus, press/release, toggle/state change, loading/skeleton, progress, success/error feedback | Interface clarity; short, consistent, accessible, and never motion-only for essential state. |
+| Scroll-linked | Scrubbed timeline, sticky chapter, pinned scene, progress-linked camera, parallax layers | Narrative web chapters; support reduced motion, keyboard, touch, and non-WebGL fallback. |
+| Data motion | Count-up/down, bar growth, line draw, node/edge reveal, map route, ranking/reorder | Explain change and comparison; preserve truthful scale, labels, and reading time. |
+| Transitions | Match cut, match move, whip pan, push/slide, zoom, morph, occlusion wipe, defocus, light/shadow bridge | Connect related shots or states; transition must clarify continuity, not hide a mismatch. |
+| Loops/ambient | Seamless loop, ping-pong, orbit, pulse, breathing, pendulum, wave, idle motion | Background/ambient states; check loop seam, distraction, and reduced-motion behavior. |
+
+**Pattern card:** purpose → trigger → start/end state → duration/frame range → easing/force → delay/stagger → cost → readability/accessibility → QA. For 3D, add camera/lens, scale, lighting, render method, and cache. For UI, add input/state, keyboard behavior, and reduced-motion alternative.
+
+**Selection rules:** use the simplest pattern that communicates the idea; do not stack effects to make a weak concept feel busy. Check timing at real speed, final size, and target frame rate. Inspect loops at the seam, morphs for topology drift, paths for tangent jumps, particles/simulations for flicker and collisions, and camera moves for subject drift. Prefer keyframed/2.5D alternatives when simulation or generation is too costly or unstable. This catalog describes techniques; it does not imply bundled presets, assets, plugins, or automatic rendering capability.
+
 ## E. Sound design and audio finishing
 
 Required outputs: source/rights inventory; track-role map; edit/mix notes; editable session or reproducible processing notes; master/export; listening/measurement report.
