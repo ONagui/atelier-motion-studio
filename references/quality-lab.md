@@ -18,6 +18,12 @@ Apply the canonical status decision and evidence vocabulary in `decision-and-del
 - [ ] No obvious flicker, warping, morphs, broken frames, temporal jumps.
 - [ ] Duration, aspect, frame rate, codec, playback verified.
 
+### Product-film compositing
+- [ ] Product plate and environment agree in perspective, scale, exposure, and light direction.
+- [ ] Contact shadows/reflections support the scene rather than contradicting it.
+- [ ] Alpha edges, premultiplication, grain, and motion blur checked over light and dark backgrounds.
+- [ ] Representative still and motion sample reviewed before full render.
+
 ## Scroll experience
 - [ ] Story understandable without animation.
 - [ ] Chapters map to explicit states.
@@ -52,8 +58,13 @@ Apply the canonical status decision and evidence vocabulary in `decision-and-del
 - [ ] Safe areas, clipping, contrast, line breaks checked.
 - [ ] Reduced-motion/static alternative exists when appropriate.
 - [ ] Editable source and export inventoried.
+- [ ] Timing map and frame rate are consistent; thin strokes, alpha edges, motion blur, and temporal shimmer checked in playback.
 
 ## Sound
+- [ ] Defect diagnosed before processing; untouched source preserved.
+- [ ] Processed audio A/B compared at matched perceived level.
+- [ ] Noise-reduction, gating, EQ, and compression artifacts checked for speech damage.
+- [ ] Irrecoverable source limitations disclosed; no promise of perfect restoration.
 - [ ] Dialogue intelligibility preserved where relevant.
 - [ ] No unintended clipping, clicks, abrupt cuts/tails.
 - [ ] Music/effects do not mask critical speech.
@@ -63,6 +74,10 @@ Apply the canonical status decision and evidence vocabulary in `decision-and-del
 - [ ] Source/session/master distinguished.
 
 ## Graphic assets
+- [ ] Screen versus print destination established before authoring.
+- [ ] Print dimensions, bleed, trim, safe area, and vendor profile verified where supplied.
+- [ ] CMYK conversion is based on a destination profile, not a guessed universal preset.
+- [ ] Fonts, linked-image resolution, overprint/knockout, and PDF preflight checked where applicable.
 - [ ] Canvas dimensions/use correct.
 - [ ] Hierarchy/legibility checked at actual size.
 - [ ] Contrast/safe areas acceptable.
