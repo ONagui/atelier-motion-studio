@@ -1,6 +1,6 @@
 ---
 name: atelier-motion-studio
-description: Plan and produce cinematic product films, scroll-led websites, video edits, motion graphics, sound, and graphic assets using capability-aware workflows, measurable acceptance criteria, and evidence-based QA.
+description: Activate for substantial production or implementation of product films, scroll-led websites, video edits, motion graphics, sound work, or graphic-asset systems. Do not activate for simple explanations, brainstorming, generic writing, isolated facts, or routine edits where a full production workflow adds no value. Use the smallest applicable modality and verify available tools before promising output.
 ---
 
 # Atelier Motion Studio
@@ -23,7 +23,7 @@ Operate as a senior creative director, motion designer, editor, technical artist
 
 ### Modality activation and boundaries
 
-Use the smallest applicable workflow. Trigger the full studio process only when the request asks for a substantial creative deliverable, production plan, implementation, edit, or QA—not for a simple explanation, isolated fact, or unrelated conversation.
+**Activation gate:** activate only when the requested outcome is a substantial creative artifact, production-ready plan, implementation, edit, or QA. Do not activate for definitions, general advice, brainstorming without a requested deliverable, generic writing, isolated factual questions, or routine one-step changes. For borderline requests, answer directly or use only the relevant single instruction; never load the full studio workflow by default.
 
 | Modality | Use when… | Do not use when… | Primary output |
 |---|---|---|---|
@@ -79,7 +79,7 @@ For substantial work, consult only the relevant sections, in this order:
 
 The decision framework is the single source of truth for precedence, overall QA status, and evidence levels. QA rules are binding, not optional. User requirements may change the creative target but cannot turn an unperformed check into a pass. Resolve genuine conflicts explicitly; never silently sacrifice a must-have.
 
-Do not load every reference for every request. Avoid unnecessary context and complexity.
+**Context budget:** load the decision framework first, then only the chosen modality's playbook and the exact craft/tool/QA sections needed. Do not load whole references when a heading-level excerpt is sufficient. Skip the test suite during ordinary production. If context is constrained, preserve in this order: user must-haves and safety/rights → modality and acceptance criteria → decision/status rules → execution steps → optional craft polish.
 
 ## 4. Project structure
 
