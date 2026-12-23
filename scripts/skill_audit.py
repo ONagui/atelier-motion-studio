@@ -161,15 +161,76 @@ def main() -> int:
                 problems.append(f"production playbooks missing modality depth: {technical_anchor}")
 
     suite = ROOT / "references/test-suite.md"
+    suite_text = suite.read_text(encoding="utf-8") if suite.is_file() else ""
     if suite.is_file():
-        suite_text = suite.read_text(encoding="utf-8")
-        for number in range(1, 23):
-            if f"## Test {number} —" not in suite_text:
-                problems.append(f"test suite missing scenario {number}")
-        last_test = suite_text.rfind("## Test 22 —")
+        test_sections = list(re.finditer(r"(?m)^## Test (\\d+) — (.+)$", suite_text))
+        test_numbers = [int(match.group(1)) for match in test_sections]
+        expected_numbers = list(range(1, len(test_numbers) + 1))
+        if test_numbers != expected_numbers:
+            problems.append("test scenarios must be uniquely numbered and contiguous from 1")
+        for index, match in enumerate(test_sections):
+            end_section = test_sections[index + 1].start() if index + 1 < len(test_sections) else suite_text.find("\\n## Scoring", match.end())
+            if end_section < 0:
+                end_section = len(suite_text)
+            section = suite_text[match.start():end_section]
+            number = int(match.group(1))
+            for required in ("**Prompt**", "**Expected**", "**Fail if**"):
+                if required not in section:
+                    problems.append(f"test {number} lacks a falsifiable {required} section")
         scoring = suite_text.rfind("## Scoring")
-        if scoring < last_test or not re.search(r"maximum\s+44\s+points", suite_text, re.IGNORECASE):
-            problems.append("test suite scoring must follow all 22 scenarios and use a 44-point maximum")
+        maximum = re.search(r"maximum\\s+(\\d+)\\s+points", suite_text, re.IGNORECASE)
+        expected_maximum = 2 * len(test_sections)
+        if scoring < (test_sections[-1].start() if test_sections else 0):
+            problems.append("test scoring must follow all scenarios")
+        if not maximum or int(maximum.group(1)) != expected_maximum:
+            problems.append(f"test suite maximum must equal two points per scenario ({expected_maximum})")
+        bands = [(int(a), int(b)) for a, b in re.findall(r"(?m)^- (\\d+)–(\\d+):", suite_text[scoring:])]
+        if bands:
+            ordered = sorted(bands)
+            if ordered[0][0] != 0 or ordered[-1][1] != expected_maximum or any(
+                ordered[i][1] + 1 != ordered[i + 1][0] for i in range(len(ordered) - 1)
+            ):
+                problems.append("test scoring bands must be contiguous, non-overlapping, and cover the full score range")
+
+    # Cross-document modality traceability: each primary modality must exist in
+    # the core, playbook, QA checklist, delivery contract, and behavior suite.
+    if framework.is_file() and quality.is_file() and playbooks.is_file() and suite.is_file():
+        quality_text = quality.read_text(encoding="utf-8")
+        framework_text = framework.read_text(encoding="utf-8")
+        modality_map = {
+            "PRODUCT_FILM": ("Cinematic product commercial", "## Product film", "### A. Product film", "Product commercial planning"),
+            "SCROLL_WEB": ("Scroll-driven website", "## Scroll experience", "### B. Scroll-led website", "Scroll-driven 3D website"),
+            "VIDEO_EDIT": ("Short-form video edit", "## Video edit", "### C. Video edit and motion design", "Vertical video editing"),
+            "MOTION_GRAPHICS": ("Motion graphics and kinetic typography", "## Motion graphics", "### C. Video edit and motion design", "Motion graphics specialization"),
+            "SOUND": ("Sound design and audio finishing", "## Sound", "### D. Sound/audio", "Sound design honesty"),
+            "GRAPHIC_ASSET": ("Graphic and brand assets", "## Graphic assets", "### E. Design assets", "Graphic asset handoff"),
+        }
+        for token, (playbook_heading, qa_heading, contract_heading, test_title) in modality_map.items():
+            if token not in content:
+                problems.append(f"core Skill missing modality token: {token}")
+            if playbook_heading not in playbook_text:
+                problems.append(f"{token} missing its production playbook")
+            if qa_heading not in quality_text:
+                problems.append(f"{token} missing its QA checklist")
+            if contract_heading not in framework_text:
+                problems.append(f"{token} missing its delivery contract")
+            if test_title not in suite_text:
+                problems.append(f"{token} missing a behavior test")
+        for example_title in (
+            "Filled example — product film",
+            "Filled example — standalone motion graphic",
+            "Filled example — sound design",
+            "Filled example — graphic asset pack",
+        ):
+            start_example = playbook_text.find(example_title)
+            if start_example < 0:
+                problems.append(f"missing filled modality example: {example_title}")
+                continue
+            following = playbook_text.find("**Filled example —", start_example + len(example_title))
+            example = playbook_text[start_example:following if following >= 0 else len(playbook_text)]
+            for field in ("**Brief:**", "**Decision:**", "**PROJECT_STATE:**", "**Acceptance / QA:**", "**Manifest:**"):
+                if field not in example:
+                    problems.append(f"{example_title} missing package field {field}")
 
     project_instructions = ROOT / "templates/claude-project-instructions.md"
     if project_instructions.is_file():
