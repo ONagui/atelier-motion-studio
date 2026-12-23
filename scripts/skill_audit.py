@@ -308,6 +308,30 @@ def main() -> int:
                 if field not in example:
                     problems.append(f"{example_title} missing package field {field}")
 
+    # Software-product scaffolding must create the engineering packet, not only a web shell.
+    scaffold_script = ROOT / "scripts/new_project.py"
+    project_audit_script = ROOT / "scripts/project_audit.py"
+    if scaffold_script.is_file():
+        scaffold_text = scaffold_script.read_text(encoding="utf-8")
+        for phrase in ('"software-product"', "production/product-spec.md",
+                       "production/architecture.md", "production/test-plan.md",
+                       "production/security-review.md"):
+            if phrase not in scaffold_text:
+                problems.append(f"software-product scaffold missing: {phrase}")
+    if project_audit_script.is_file():
+        project_audit_text = project_audit_script.read_text(encoding="utf-8")
+        for phrase in ('"SOFTWARE_PRODUCT"', "test/build commands and latest results",
+                       "backup/rollback plan", "software QA report"):
+            if phrase not in project_audit_text:
+                problems.append(f"software-product project audit missing: {phrase}")
+    if suite.is_file():
+        for phrase in ("test_software_product_scaffold_creates_engineering_artifacts",
+                       "test_approved_software_product_requires_engineering_and_runtime_evidence"):
+            test_file = ROOT / "tests/test_scaffolding.py"
+            test_text = test_file.read_text(encoding="utf-8") if test_file.is_file() else ""
+            if phrase not in test_text:
+                problems.append(f"automated scaffold suite missing software-product check: {phrase}")
+
     project_instructions = ROOT / "templates/claude-project-instructions.md"
     if project_instructions.is_file():
         project_text = project_instructions.read_text(encoding="utf-8")
@@ -364,7 +388,7 @@ def main() -> int:
                 "test": "Sound design honesty",
             },
             "SOFTWARE_PRODUCT": {
-                "playbook": ("## Software product engineering", (("users and roles",), ("vertical slices",), ("least privilege", "server-side authorization"), ("deployment",))),
+                "playbook": ("## Software product engineering", (("users and roles",), ("vertical slices",), ("least privilege", "server-side authorization"), ("deployment",), ("profit margin",), ("synthetic values",))),
                 "qa": ("## Software product engineering", (("server-side authorization",), ("unit/integration/end-to-end",), ("live deployment", "deployment"))),
                 "delivery": ("### F. Software product", (("data model",), ("automated tests",), ("deployment URL",))),
                 "test": "Enterprise software delivery",
