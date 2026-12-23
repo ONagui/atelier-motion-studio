@@ -20,11 +20,11 @@ See `references/claude-free-workflow.md` for the current Custom Skill upload and
 - `SKILL.md` — core operating instructions.
 - `CHANGELOG.md` — architecture revision history.
 - `LICENSE` — MIT license for repository code and documentation; third-party assets retain their own terms.
-- `references/` — decision framework, production playbooks, advanced craft standards, free-toolchain, Claude setup, test suite, and QA criteria.
+- `references/` — decision framework, production playbooks with scroll/hybrid examples, advanced craft standards, OS-aware free-toolchain, Claude setup, 18-scenario test suite, and QA criteria.
 - `templates/` — creative brief, project state, and Claude Project Instructions.
 - `scripts/new_project.py` — creates a non-destructive, modality-aware scaffold (`--type product-film|scroll-web|video-edit|motion-graphics|sound|graphic-asset|hybrid`); hybrid projects accept repeated `--secondary` options.
 - `scripts/project_audit.py` — checks primary and declared secondary workstream files, requires a populated critical criterion, and validates final-output and QA manifest fields when delivery is marked complete.
-- `scripts/skill_audit.py` — checks required files, frontmatter, and repository-relative references.
+- `scripts/skill_audit.py` — checks required files, activation boundaries, technical guidance, examples, test coverage, frontmatter, and repository-relative references.
 
 ## Installing as a Custom Skill
 
@@ -46,7 +46,7 @@ GitHub Actions runs the structural audit and Python scaffold tests on pushes and
 
 ## Versioning
 
-Current architecture revision: `1.2.0` (2026-12-22). See `CHANGELOG.md` for the revision summary.
+Current architecture revision: `1.3.0` (2026-12-22). See `CHANGELOG.md` for the revision summary.
 
 ## Principles
 
