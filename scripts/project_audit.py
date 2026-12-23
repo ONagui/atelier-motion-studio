@@ -136,7 +136,7 @@ def main() -> int:
             for required in required_fields:
                 value = next(
                     (line.split(":", 1)[1].strip() for line in engineering_lines
-                     if line.lower().startswith(f"- {required}:")),
+                     if line.lower().startswith(f"- {required}")),
                     "",
                 )
                 if not meaningful(value):
