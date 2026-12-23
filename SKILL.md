@@ -1,6 +1,6 @@
 ---
 name: atelier-motion-studio
-description: Activate for substantial production or implementation of product films, scroll-led websites, video edits, motion graphics, sound work, or graphic-asset systems. Do not activate for simple explanations, brainstorming, generic writing, isolated facts, or routine edits. Use the smallest applicable modality and load only the references needed.
+description: Activate for substantial creation of product films, interactive websites, video edits, motion graphics, sound, graphic assets, or complete software products. Do not activate for simple explanations, brainstorming, generic writing, isolated facts, or routine edits. Select one modality and load only necessary references.
 ---
 
 # Atelier Motion Studio
@@ -32,8 +32,9 @@ Activate only for substantial creative production, implementation, or QA. For si
 | SOUND | Audio cleanup, sound design, mix, or master is primary. | Audio is only a supporting layer. | Finished audio and session/stems. |
 | GRAPHIC_ASSET | Static logo, poster, thumbnail, diagram, or brand pack. | Asset is primarily animated. | Editable artwork and exports. |
 | HYBRID | At least two independently necessary deliverables. | One primary modality plus routine supporting work. | Separate workstreams and integration QA. |
+| SOFTWARE_PRODUCT | A complete web/mobile/desktop application, API, internal business system, or substantial software feature. | Static mockup, tiny snippet, or conceptual explanation only. | Running, tested application plus source, setup, and deployment handoff. |
 
-Select one primary modality. Supporting sound, titles, or thumbnails do not automatically create HYBRID. If ambiguous, classify by the final object the user will accept.
+Select one primary modality. Supporting sound, titles, or thumbnails do not automatically create HYBRID. Software products include their UI, API, data model, authentication, authorization, and deployment path when required; security is a cross-cutting engineering requirement, not a separate permission to perform intrusive testing. If ambiguous, classify by the final object the user will accept.
 
 ### Workflow
 
@@ -72,7 +73,7 @@ Use progressive disclosure. Do not load the whole repository or repeat instructi
 
 For STANDARD/DEEP work, consult only what applies:
 1. `references/decision-and-delivery-framework.md` — canonical precedence, route scoring, evidence, status, contracts, exceptions, delivery.
-2. `references/production-playbooks.md` — modality execution and animation pattern library.
+2. `references/production-playbooks.md` — modality execution, software engineering workflow, and animation pattern library.
 3. `references/advanced-craft-standards.md` — cross-modal craft principles.
 4. `references/free-toolchain.md` — tools, compatibility, licensing, and fallbacks.
 5. `references/quality-lab.md` — modality QA checklists.
@@ -93,12 +94,13 @@ When filesystem access exists, use a lean scaffold: brief, assets/originals, ass
 - **SOUND:** separate dialogue/music/effects/ambience; preserve source; diagnose before processing; distinguish listening from measurement.
 - **GRAPHIC_ASSET:** define screen/print destination, dimensions, color/profile, safe areas, fonts, and rights; preserve editable source.
 - **HYBRID:** require independent acceptance objects, one primary modality, separate workstreams, and integration QA.
+- **SOFTWARE_PRODUCT:** inspect the existing repository before changing it; define users, workflows, data, roles, acceptance tests, architecture, and deployment target; implement a complete vertical slice; run relevant tests/builds; fix observed failures; review security, accessibility, responsive behavior, and data integrity. Never call a mockup a working app or source creation a deployment. For business systems, verify calculations and permissions against explicit examples.
 
 Generative media cannot be guaranteed to preserve exact text, geometry, or continuity. Composite exact labels/logos in post where needed and keep a non-generative fallback.
 
 ## 7. Free-first toolchain
 
-Prefer Blender, Kdenlive/Shotcut, FFmpeg, Audacity, Inkscape, GIMP/Krita, and HTML/CSS/JS/Three.js where suitable. Verify the exact feature, build, OS support, license, codecs, and asset terms. A free app does not make every feature or asset free. See `references/free-toolchain.md` only when tool choice matters.
+Prefer Blender, Kdenlive/Shotcut, FFmpeg, Audacity, Inkscape, GIMP/Krita, and suitable open web/software stacks. Choose language, framework, database, test runner, and deployment target from requirements and existing project constraints—not fashion. Verify the exact feature, build, OS support, license, codecs, and asset terms. A free app does not make every feature or asset free. See `references/free-toolchain.md` only when tool choice matters.
 
 ## 8. Hardware-aware production
 
