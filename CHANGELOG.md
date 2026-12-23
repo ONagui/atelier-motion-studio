@@ -2,6 +2,17 @@
 
 All notable architecture and documentation changes are recorded here. Dates use YYYY-MM-DD. This log records repository changes, not runtime validation.
 
+## 1.6.0 — 2026-12-22
+
+- Corrected the SKILL.md main section sequence from 1–5, 10–15 to a contiguous 1–11.
+- Extended skill_audit.py to fail on missing, duplicate, or out-of-order main section numbers.
+- Added a guard that the core points to the decision framework as the canonical authority and does not redefine overall QA statuses.
+- Reduced repeated delivery-manifest and PROJECT_STATE field lists in the core; the framework and state template remain authoritative.
+- Did not add files, modalities, or governance layers.
+
+Validation scope: static audit and scaffold tests only. These checks verify editorial sequence and selected governance relationships; they do not prove full semantic consistency, Claude runtime behavior, or creative quality.
+
+
 ## 1.5.0 — 2026-12-22
 
 - Compressed SKILL.md's modality sections into concise guardrails and delegated detailed execution procedures to the selected playbooks; reduced the core from 225 to 161 lines.
