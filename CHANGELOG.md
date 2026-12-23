@@ -2,6 +2,20 @@
 
 All notable architecture and documentation changes are recorded here. Dates use YYYY-MM-DD. This log records repository changes, not runtime validation.
 
+## 1.3.0 — 2026-12-22
+
+- Tightened Skill frontmatter activation language with explicit substantial-deliverable triggers and exclusions.
+- Added an activation gate and context-budget priority to prevent full-workflow activation and unnecessary reference loading.
+- Reworked Claude Project Instructions as a compact bootstrap that defers to repository references instead of duplicating their rules.
+- Expanded free-toolchain guidance with Windows/macOS/Linux installation paths, version/build verification, Kdenlive and Shotcut project setup, codec/container decisions, and HDR/color-management safeguards.
+- Added measurable WCAG 2.2 accessibility checks and a clearly labeled example mobile performance budget using Core Web Vitals.
+- Added compact worked examples for a scroll-led microsite and a true multi-deliverable hybrid project.
+- Expanded Quality Lab checks for keyboard, zoom/reflow, motion, media captions, web performance, and color/HDR output.
+- Expanded the manual behavior suite from 12 to 18 scenarios, adding activation exclusions, modality boundaries, hybrid acceptance, scroll fallback/performance, OS/editor configuration, and HDR preservation.
+- Strengthened structural audit to check activation wording, technical sections, worked examples, all 18 scenarios, and scoring placement.
+
+Validation scope: documentation and static structural checks only. Manual Claude behavior tests have not yet been executed; no runtime creative output is certified by this revision.
+
 ## 1.2.0 — 2026-12-22
 
 - Added explicit modality activation triggers, exclusions, and hybrid-selection rules to SKILL.md.
