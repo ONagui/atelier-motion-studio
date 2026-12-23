@@ -232,6 +232,19 @@ A business application is not complete because it renders a page. Design for dai
 - After publishing, open the actual URL and test critical journeys, permissions, assets, errors, and responsive states. A successful deploy command alone is not verification.
 - If deployment is unavailable, deliver a reproducible local app, exact setup commands, environment-variable names, build/test results, and a clear deployment checklist. State explicitly that it is not published.
 
+### Compact example — partner-run business application
+
+Illustrative scope only; confirm the company's real accounting and ownership rules before implementation.
+
+- Users: three named partner accounts, with explicit roles and record-level permissions. Do not assume equal ownership, equal profit distribution, or unrestricted access.
+- Core entities: organization, users/roles, clients, projects, milestones, income entries, expense entries, goals, and an audit/activity log.
+- Example metric definitions to approve: period revenue = sum of approved income entries in the selected date range; period expenses = sum of approved expense entries; operating result = revenue minus expenses; project result = project income minus direct project costs; margin = result divided by revenue when revenue is greater than zero. Display the selected period, currency, and definitions beside the metrics.
+- Acceptance example using synthetic values: revenue R$ 1,000 and expenses R$ 400 must produce operating result R$ 600 and margin 60%. A zero-revenue period must not divide by zero; it should show a defined empty/zero state.
+- Project view: owner, status, deadline, budget, actual income/cost, milestones, and blockers. Goal progress must show numerator, target, and period rather than a decorative percentage alone.
+- Permission acceptance: a partner may see only records allowed by the approved role/organization policy; changing an object ID in a request must not expose another partner's restricted records.
+- Audit acceptance: record who changed critical financial/project data and when, without logging passwords, session tokens, or unnecessary personal details.
+- This example is not accounting, tax, payroll, or legal advice. Keep tax treatment, revenue recognition, partner distributions, and statutory reporting outside scope until requirements are confirmed.
+
 ### Engineering completion gate
 
 A software product is not complete until the agreed critical user journeys work on the actual running application; data and permissions behave correctly; tests/build results are recorded; security and accessibility risks are disclosed; source and setup are reproducible; and deployment status is truthful. If any critical check cannot run, status remains UNVERIFIED. Never call a static mockup, disconnected frontend, hard-coded demo, or non-persistent form a functioning business system.
