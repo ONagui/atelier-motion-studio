@@ -154,7 +154,7 @@ Asset register:
 | Asset | Purpose | Dimensions/profile | Editable source | Dependencies | Rights status | Export path |
 |---|---|---|---|---|---|---|
 
-## G. Software product engineering
+## Software product engineering
 
 Use this playbook for a complete application, internal business system, API, or substantial feature. Operate as a disciplined product/software engineering team: product discovery, UX, architecture, implementation, QA, security, release, and operations. Do not imitate seniority with jargon; demonstrate it through verified decisions and working software.
 
