@@ -3,7 +3,7 @@
 from pathlib import Path
 import re
 ROOT=Path(__file__).resolve().parent.parent
-REQUIRED=["SKILL.md","README.md","LICENSE","CHANGELOG.md","references/decision-and-delivery-framework.md","references/free-toolchain.md","references/quality-lab.md","references/shared-production.md","references/advanced-craft-standards.md","references/claude-free-workflow.md","references/test-suite.md","templates/PROJECT_STATE.md","templates/RESUME_CHECKPOINT.md","templates/creative-brief.md","templates/claude-project-instructions.md","scripts/new_project.py","scripts/project_audit.py","scripts/package_skills.py","scripts/skill_audit.py","tests/test_scaffolding.py"]
+REQUIRED=["SKILL.md","README.md","LICENSE","CHANGELOG.md","references/decision-and-delivery-framework.md","references/free-toolchain.md","references/quality-lab.md","references/shared-production.md","references/advanced-craft-standards.md","references/claude-free-workflow.md","references/test-suite.md","software-engineering/references/test-suite.md","templates/PROJECT_STATE.md","templates/RESUME_CHECKPOINT.md","templates/creative-brief.md","templates/claude-project-instructions.md","scripts/new_project.py","scripts/project_audit.py","scripts/package_skills.py","scripts/skill_audit.py","tests/test_scaffolding.py"]
 def main():
  errors=[]
  for p in REQUIRED:
@@ -15,9 +15,9 @@ def main():
  for m in ("product-film","scroll-web","video-edit","motion-graphics","sound","graphic-assets"):
   for p in (f"references/playbooks/{m}.md",f"references/qa/{m}.md"):
    if not (ROOT/p).is_file(): errors.append(f"missing modality file: {p}")
- for p in ("software-engineering/SKILL.md","software-engineering/references/software-engineering-playbook.md","software-engineering/references/software-quality.md","software-engineering/references/decision-and-delivery-framework.md","software-engineering/templates/PROJECT_STATE.md","software-engineering/templates/RESUME_CHECKPOINT.md"):
+ for p in ("software-engineering/SKILL.md","software-engineering/references/test-suite.md","software-engineering/references/software-engineering-playbook.md","software-engineering/references/software-quality.md","software-engineering/references/decision-and-delivery-framework.md","software-engineering/templates/PROJECT_STATE.md","software-engineering/templates/RESUME_CHECKPOINT.md"):
   if not (ROOT/p).is_file(): errors.append(f"missing independent software Skill file: {p}")
- for p in ROOT.rglob("*.md"):
+ for suite, expected in ((ROOT/"references/test-suite.md",24),(ROOT/"software-engineering/references/test-suite.md",4)):\n  if suite.is_file():\n   nums=[int(n) for n in re.findall(r"(?m)^## Test (\\d+) —",suite.read_text(encoding="utf-8"))]\n   if nums != list(range(1,expected+1)): errors.append(f"scenario numbering/count invalid in {suite.relative_to(ROOT)}: {nums}")\n for p in ROOT.rglob("*.md"):
   if ".git" in p.parts: continue
   data=p.read_text(encoding="utf-8")
   for target in re.findall(r"(?<![\w/])((?:references|templates|scripts|tests)/[A-Za-z0-9_./-]+\.(?:md|py))",data):
