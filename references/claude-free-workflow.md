@@ -50,6 +50,15 @@ To get more useful work from each session:
 
 Anthropic notes that project content may be cached and count less against usage, but this is not a guarantee of unlimited or fixed usage. Start a new focused chat when a long conversation becomes expensive.
 
+### Software projects on the Free plan
+
+- Ask Claude to work in the connected repository/files when that capability is actually available; do not accept a code-only description when file editing and execution tools are available.
+- Keep each session focused on one complete vertical slice (for example: project creation through database save and permission check), not an entire enterprise platform with every feature at once.
+- Start by inspecting the existing codebase and recording the stack, baseline tests, core user journey, and first acceptance criteria. Continue with the next slice only after the current one is runnable and its checks are recorded.
+- For debugging, provide the exact failing command and the smallest relevant error excerpt, not thousands of lines of logs. Ask Claude to run the narrowest affected test, then the full relevant suite.
+- Carry forward only the compact PROJECT_STATE, changed-file list, test results, and next action into a fresh chat. Do not repeatedly paste the whole repository or request a full codebase dump.
+- Require an explicit handoff: what files changed, what commands actually ran, what passed/failed, what remains unverified, and whether the app is truly deployed.
+
 ## Free-plan capabilities and boundaries
 
 The current Free plan includes limited usage, web search, file creation, and code execution; custom Skills are available when the required capability is enabled. Exact models, tools, availability, and limits can vary by account and change over time. Projects are useful but limited to five on Free at the time checked. Do not promise a fixed message count or a guaranteed amount of work per reset.
