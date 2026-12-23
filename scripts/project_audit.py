@@ -16,6 +16,7 @@ MODALITY_FILES = {
     "MOTION_GRAPHICS": ("production/motion-spec.md", "production/style-frame.md"),
     "SOUND": ("production/track-map.md", "production/mix-notes.md"),
     "GRAPHIC_ASSET": ("production/asset-register.md", "production/style-spec.md"),
+    "SOFTWARE_PRODUCT": ("production/product-spec.md", "production/architecture.md", "production/test-plan.md", "production/security-review.md"),
     "HYBRID": ("production/deliverable-map.md", "production/integration-plan.md"),
 }
 COMMON_DIRS = ("brief", "assets/originals", "assets/working", "production", "output", "qa")
@@ -60,6 +61,19 @@ def main() -> int:
                 path = root / item
                 if not path.is_file() or path.stat().st_size == 0:
                     problems.append(f"missing/empty modality file for {modality}: {item}")
+
+        if modality == "SOFTWARE_PRODUCT":
+            engineering_marker = "## Software engineering state"
+            if engineering_marker not in state:
+                problems.append("SOFTWARE_PRODUCT state missing Software engineering state section")
+            else:
+                engineering = state.split(engineering_marker, 1)[1].split("## ", 1)[0].lower()
+                for required in ("users/roles", "stack/runtime", "data model", "security/privacy",
+                                 "test/build commands", "deployment target/status", "backup/rollback"):
+                    if required not in engineering:
+                        problems.append(f"SOFTWARE_PRODUCT state missing engineering field: {required}")
+                if overall_status if False else False:
+                    pass
 
         secondary_value = ""
         for line in state.splitlines():
