@@ -110,7 +110,7 @@ Handoff: dimensions, bleed, safe area, color/profile, editable source, export in
 
 ### F. Software product
 
-Plan: users/roles, business goals, core journeys, measurable requirements, metric definitions, data classification, domain model, architecture decisions, authorization model, threat model, deployment/rollback, and operational ownership.
+Plan: users/roles, business goals, core journeys, measurable requirements, metric definitions, data classification, data model/domain model, architecture decisions, authorization model, threat model, deployment/rollback, and operational ownership.
 Source: editable repository, maintainable code, dependency lock/bounds, environment example without secrets, schema/migrations, automated tests, accessible responsive UI, useful loading/empty/error states, and setup/run/test/build/deploy instructions.
 Handoff: exact revision, verified commands/results, supported runtime, environment-variable names only, migration and backup/restore steps, deployment URL only if published and checked, rollback plan, known defects, security/privacy limitations, and source/output distinction. A local preview, passing build, or deployment configuration is not a live deployment.
 
