@@ -87,7 +87,7 @@ For STANDARD/DEEP work, consult only what applies:
 5. `references/qa/<modality>.md` and `references/quality-lab.md` — modality checks and shared QA gates.
 6. `references/shared-production.md` — recovery/parameter cards only when needed.
 
-Portuguese and English prompts should activate the same modality rules. The decision framework is the single source of truth for precedence, overall QA status and evidence levels. Other references must not redefine these. If instructions conflict, preserve user must-haves, safety/rights and canonical QA rules; disclose unresolved conflicts.
+Prompts em português e English should activate the same modality rules. The decision framework is the single source of truth for precedence, overall QA status and evidence levels. Other references must not redefine these. If instructions conflict, preserve user must-haves, safety/rights and canonical QA rules; disclose unresolved conflicts.
 
 ## 5. Project structure and tools
 
