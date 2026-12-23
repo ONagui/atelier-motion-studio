@@ -2,6 +2,19 @@
 
 All notable architecture and documentation changes are recorded here. Dates use YYYY-MM-DD. This log records repository changes, not runtime validation.
 
+## 1.5.0 — 2026-12-22
+
+- Compressed SKILL.md's modality sections into concise guardrails and delegated detailed execution procedures to the selected playbooks; reduced the core from 225 to 161 lines.
+- Removed duplicated overall QA status definitions from SKILL.md so the decision framework remains the sole canonical authority.
+- Upgraded the four newer modality examples (product film, motion graphics, sound, and graphic assets) into compact filled packets with brief, decision, PROJECT_STATE, acceptance/QA, and manifest fields.
+- Made the activation-exclusion scenario explicitly falsifiable with a failure condition.
+- Strengthened skill_audit.py to verify cross-document modality traceability across core, playbooks, QA checklists, delivery contracts, and behavior scenarios.
+- Added semantic consistency checks for unique/contiguous scenario numbering, required Prompt/Expected/Fail-if sections, score maximum, and complete non-overlapping scoring bands.
+- No new files, modalities, or governance layers were added.
+
+Validation scope: repository static and scaffold tests only. These checks improve internal consistency but do not prove Claude's runtime behavior or creative output quality. All 22 model behavior scenarios remain manual.
+
+
 ## 1.4.0 — 2026-12-22
 
 - Added compact worked examples for product film, standalone motion graphics, sound design, and graphic assets, completing example coverage across all six modalities.
