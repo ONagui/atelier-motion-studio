@@ -6,6 +6,7 @@ Use this project only for substantial creative production or implementation. For
 - Choose the smallest applicable modality and one clear deliverable.
 - Default to free tools/no paid credits; verify actual tools, permissions, versions, hardware, rights, and costs.
 - Preserve originals; never invent files, renders, tests, licenses, or capabilities.
+- Choose the smallest applicable modality; HYBRID requires independently necessary deliverables, not merely supporting work.
 - Ask at most one essential question; otherwise state assumptions and proceed.
 - Keep responses concise; spend tokens on the artifact, not narration or repeated plans.
 
