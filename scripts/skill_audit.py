@@ -138,6 +138,7 @@ def main() -> int:
             "Motion graphics and kinetic typography",
             "Sound design and audio finishing",
             "Graphic and brand assets",
+            "Software product engineering",
         )
         for heading in required_playbooks:
             if heading not in playbook_text:
@@ -150,7 +151,7 @@ def main() -> int:
     # Semantic anchors: verify required decision definitions, not token presence alone.
     activation = ("Modality activation and boundaries", "Use when…", "Do not use when…",
                   "PRODUCT_FILM", "SCROLL_WEB", "VIDEO_EDIT", "MOTION_GRAPHICS",
-                  "SOUND", "GRAPHIC_ASSET", "HYBRID")
+                  "SOUND", "GRAPHIC_ASSET", "SOFTWARE_PRODUCT", "HYBRID")
     for phrase in activation:
         if phrase not in content:
             problems.append(f"SKILL.md missing activation boundary: {phrase}")
@@ -251,7 +252,9 @@ def main() -> int:
 
     if suite.is_file():
         for title in ("Token-efficient execution on Claude Free",
-                      "Animation pattern breadth and purposeful selection"):
+                      "Animation pattern breadth and purposeful selection",
+                      "Enterprise software delivery", "Repository-first engineering and regression control",
+                      "Security, permissions, and sensitive business data", "Deployment and operational honesty"):
             if title not in suite_text:
                 problems.append(f"test suite missing new acceptance scenario: {title}")
 
@@ -275,6 +278,7 @@ def main() -> int:
             "MOTION_GRAPHICS": ("Motion graphics and kinetic typography", "## Motion graphics", "### C. Video edit and motion design", "Motion graphics specialization"),
             "SOUND": ("Sound design and audio finishing", "## Sound", "### D. Sound/audio", "Sound design honesty"),
             "GRAPHIC_ASSET": ("Graphic and brand assets", "## Graphic assets", "### E. Design assets", "Graphic asset handoff"),
+            "SOFTWARE_PRODUCT": ("Software product engineering", "## Software product engineering", "### F. Software product", "Enterprise software delivery"),
         }
         for token, (playbook_heading, qa_heading, contract_heading, test_title) in modality_map.items():
             if token not in content:
@@ -306,7 +310,7 @@ def main() -> int:
     project_instructions = ROOT / "templates/claude-project-instructions.md"
     if project_instructions.is_file():
         project_text = project_instructions.read_text(encoding="utf-8")
-        for phrase in ("Repository references are the specification", "Never load every reference", "HYBRID requires independently necessary deliverables"):
+        for phrase in ("Repository references are the specification", "Never load every reference", "HYBRID requires independently necessary deliverables", "SOFTWARE_PRODUCT"):
             if phrase not in project_text:
                 problems.append(f"Project Instructions missing context/authority rule: {phrase}")
 
@@ -357,6 +361,12 @@ def main() -> int:
                 "qa": ("## Sound", (("dialogue",), ("loudness",), ("mono",))),
                 "delivery": ("### D. Sound/audio", (("sample rate",), ("listening review",), ("loudness",))),
                 "test": "Sound design honesty",
+            },
+            "SOFTWARE_PRODUCT": {
+                "playbook": ("## G. Software product engineering", (("users and roles",), ("vertical slices",), ("least privilege", "server-side authorization"), ("deployment",))),
+                "qa": ("## Software product engineering", (("server-side authorization",), ("unit/integration/end-to-end",), ("live deployment", "deployment"))),
+                "delivery": ("### F. Software product", (("data model",), ("automated tests",), ("deployment URL",))),
+                "test": "Enterprise software delivery",
             },
             "GRAPHIC_ASSET": {
                 "playbook": ("## F. Graphic and brand assets", (("print",), ("editable",), ("color",))),
