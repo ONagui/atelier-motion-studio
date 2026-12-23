@@ -1,5 +1,7 @@
 # Changelog
 
+All notable architecture and documentation changes are recorded here. Dates use YYYY-MM-DD. This log records repository changes, not runtime validation.
+
 ## 1.7.0 — 2026-12-22
 
 - Centralized specialized craft procedures in the modality playbooks, removing a competing duplicate checklist from advanced-craft standards.
@@ -11,8 +13,6 @@
 - Kept the existing file set, six modalities, and governance structure; no new modality or process layer was introduced.
 
 Validation scope: static semantic-contract checks and scaffold tests only. They do not establish model runtime behavior, actual compositing/simulation/mix quality, or independent evaluator scores. The 22 behavior scenarios remain manual.
-
-All notable architecture and documentation changes are recorded here. Dates use YYYY-MM-DD. This log records repository changes, not runtime validation.
 
 ## 1.6.0 — 2026-12-22
 
