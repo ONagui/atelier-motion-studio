@@ -72,8 +72,6 @@ def main() -> int:
                                  "test/build commands", "deployment target/status", "backup/rollback"):
                     if required not in engineering:
                         problems.append(f"SOFTWARE_PRODUCT state missing engineering field: {required}")
-                if overall_status if False else False:
-                    pass
 
         secondary_value = ""
         for line in state.splitlines():
@@ -126,6 +124,17 @@ def main() -> int:
             if line.startswith("- Overall status:"):
                 overall_status = line.split(":", 1)[1].strip().upper()
                 break
+
+        if modality == "SOFTWARE_PRODUCT" and overall_status in {"APPROVED", "APPROVED WITH RESERVATIONS"}:
+            engineering = state.split("## Software engineering state", 1)[1].split("## ", 1)[0].lower()
+            for required in ("test/build commands and latest results", "deployment target/status", "backup/rollback plan"):
+                if required not in engineering:
+                    problems.append(f"completed SOFTWARE_PRODUCT missing verified engineering record: {required}")
+            qa_path = root / "qa" / "quality-report.md"
+            if qa_path.is_file():
+                qa_text = qa_path.read_text(encoding="utf-8").lower()
+                if "software" not in qa_text and "runtime" not in qa_text:
+                    problems.append("completed SOFTWARE_PRODUCT QA report must document software/runtime checks")
 
         if overall_status in {"APPROVED", "APPROVED WITH RESERVATIONS"}:
             manifest = {}
