@@ -140,9 +140,25 @@ def main() -> int:
                 problems.append(f"free-toolchain missing technical guidance: {heading}")
 
     if playbooks.is_file():
-        for example in ("Worked examples — scroll-web and hybrid", "Example 1 — Scroll-led product microsite", "Example 2 — Product launch site plus separate film"):
+        for example in (
+            "Worked examples — scroll-web and hybrid",
+            "Example 1 — Scroll-led product microsite",
+            "Example 2 — Product launch site plus separate film",
+            "Modality-specific technical depth and worked examples",
+            "Example — product film",
+            "Example — standalone motion graphic",
+            "Example — sound design",
+            "Example — graphic asset pack",
+        ):
             if example not in playbook_text:
-                problems.append(f"missing worked example: {example}")
+                problems.append(f"missing worked example or technical section: {example}")
+        for technical_anchor in (
+            "Blender composites",
+            "matched perceived level",
+            "printer/vendor-specified CMYK profile",
+        ):
+            if technical_anchor not in playbook_text:
+                problems.append(f"production playbooks missing modality depth: {technical_anchor}")
 
     suite = ROOT / "references/test-suite.md"
     if suite.is_file():
