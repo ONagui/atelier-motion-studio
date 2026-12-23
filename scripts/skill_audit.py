@@ -118,7 +118,7 @@ def main() -> int:
         if phrase not in content:
             problems.append(f"SKILL.md missing activation boundary: {phrase}")
 
-    description_match = re.search(r"(?m)^description:\\s*(.+)$", content.split("---", 2)[1] if content.startswith("---\\n") else "")
+    description_match = re.search(r"(?m)^description:\s*(.+)$", content.split("---", 2)[1] if content.startswith("---\n") else "")
     if description_match:
         description = description_match.group(1).lower()
         for phrase in ("activate for substantial", "do not activate for", "smallest applicable modality"):
