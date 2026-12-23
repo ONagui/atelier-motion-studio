@@ -56,7 +56,7 @@ For substantial work load only:
 - `references/software-quality.md` — engineering acceptance and security checks.
 - `references/decision-and-delivery-framework.md` — canonical statuses, evidence, contracts and handoff.
 - `references/free-toolchain.md` — only the stack/tool sections required.
-- `references/claude-free-workflow.md` — quota-aware setup and continuity.
+- `references/claude-free-workflow.md` — software-specific quota-aware setup and continuity.
 - `references/test-suite.md` — manual software behavior evaluation only; never load for routine delivery.
 
 ## Final rule
