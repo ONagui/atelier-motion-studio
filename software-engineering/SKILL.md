@@ -57,7 +57,7 @@ For substantial work load only:
 - `references/decision-and-delivery-framework.md` — canonical statuses, evidence, contracts and handoff.
 - `references/free-toolchain.md` — only the stack/tool sections required.
 - `references/claude-free-workflow.md` — software-specific quota-aware setup and continuity.
-- `references/test-suite.md` — manual software behavior evaluation only; never load for routine delivery.
+For evaluation only, use the source repository's `software-engineering/references/test-suite.md`; it is deliberately excluded from the runtime ZIP and must not be loaded during normal delivery.
 
 ## Final rule
 
