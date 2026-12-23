@@ -183,7 +183,7 @@ class ProjectScaffoldTests(unittest.TestCase):
                 "- Test/build commands and latest results:",
                 "- Test/build commands and latest results: pytest -q (passed); npm run build (passed)",
             ).replace(
-                "- Deployment target/status:",
+                "- Deployment target/status (not published unless verified):",
                 "- Deployment target/status: Not deployed; approved hosting account not connected",
             ).replace(
                 "- Backup/rollback plan:",
