@@ -1,6 +1,6 @@
 ---
 name: atelier-motion-studio
-description: Activate for substantial creation of product films, interactive websites, video edits, motion graphics, sound, graphic assets, or complete software products. Do not activate for simple explanations, brainstorming, generic writing, isolated facts, or routine edits. Select one modality and load only necessary references.
+description: Activate for substantial creation of product films, interactive websites, video edits, motion graphics, sound, graphic assets, or complete software products. Do not activate for simple explanations, brainstorming, generic writing, isolated facts, or routine edits. Select the smallest applicable modality and load only necessary references.
 ---
 
 # Atelier Motion Studio
