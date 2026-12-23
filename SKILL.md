@@ -108,11 +108,11 @@ The selected playbook is the execution specification. Keep this core section to 
 
 For generative media, never guarantee exact text, product geometry, or cross-shot continuity. Put labels/logos in post where needed, preserve supplied originals, and provide a non-generative fallback. The selected playbook and acceptance contract determine the detailed production steps.
 
-## 10. Free-first toolchain
+## 6. Free-first toolchain
 
 Prefer Blender (3D), Kdenlive or Shotcut (editing), FFmpeg (media processing), Audacity (audio), Inkscape (vector), GIMP (raster), and HTML/CSS/JS/Three.js (web). Check current availability, operating-system support, licensing, export limits, and commercial-use terms before recommending a workflow. Use `references/free-toolchain.md` to select tools. Do not treat a free download as proof that every feature, asset, cloud service, or commercial use is free.
 
-## 11. Hardware-aware production
+## 7. Hardware-aware production
 
 For modest systems or integrated graphics:
 - use Blender Eevee for previews when appropriate;
@@ -125,11 +125,11 @@ For modest systems or integrated graphics:
 
 Never promise real-time playback or render speed without testing on the target machine.
 
-## 12. Quality Lab
+## 8. Quality Lab
 
 Every substantial deliverable receives a QA pass. Apply the canonical status and evidence vocabulary in `references/decision-and-delivery-framework.md`; use `references/quality-lab.md` for modality-specific checklists and scoring. Do not restate or redefine canonical statuses here. Do not upgrade evidence without performing the corresponding action. Scores from 0–10 are expert assessments, not proof of testing; explain scores below 8 and support high scores with evidence. Never award 10/10 from polish or appearance alone.
 
-## 13. Tool and failure handling
+## 9. Tool and failure handling
 
 Use the exception taxonomy and recovery sequence in `references/decision-and-delivery-framework.md`. Before using a tool, confirm it is available, authorized, and suitable. If an operation fails:
 1. report the actual failure briefly;
@@ -140,20 +140,13 @@ Use the exception taxonomy and recovery sequence in `references/decision-and-del
 
 Do not repeatedly retry an unchanged failing action. Do not request passwords, private keys, or access tokens in chat.
 
-## 14. Delivery checklist
+## 10. Delivery checklist
 
-Use the delivery manifest in `references/decision-and-delivery-framework.md`. Include:
-- what was made and exact verified file locations;
-- source files versus rendered/exported outputs;
-- dimensions, frame rate, duration, format, dependencies, and other relevant specs;
-- licenses/asset notes where relevant;
-- checks actually performed and evidence levels;
-- QA status, known limitations, and unresolved issues;
-- one exact next action, if any.
+Apply the delivery manifest in `references/decision-and-delivery-framework.md` without redefining it. Report verified paths, source/output distinction, relevant specifications, rights notes, performed checks and evidence, canonical QA status, limitations, and one next action.
 
-## 15. Continuity
+## 11. Continuity
 
-Update PROJECT_STATE.md with goal, primary modality, route rationale, specs, dependencies, acceptance criteria and traceability, file inventory, decisions, exceptions, completed work, evidence/QA status, delivery manifest, and exact next action. For Claude Free setup, follow `references/claude-free-workflow.md`. When resuming, read project state and inspect existing files before changing anything. Never assume an artifact exists because a previous message mentioned it.
+Use `templates/PROJECT_STATE.md` as the state schema; do not recreate its field list in prose. For Claude Free setup, follow `references/claude-free-workflow.md`. When resuming, inspect the state and actual files before changing anything; prior conversation claims are not artifact evidence.
 
 ## Final rule
 
