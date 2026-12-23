@@ -145,10 +145,10 @@ def main() -> int:
             "Example 1 — Scroll-led product microsite",
             "Example 2 — Product launch site plus separate film",
             "Modality-specific technical depth and worked examples",
-            "Example — product film",
-            "Example — standalone motion graphic",
-            "Example — sound design",
-            "Example — graphic asset pack",
+            "Filled example — product film",
+            "Filled example — standalone motion graphic",
+            "Filled example — sound design",
+            "Filled example — graphic asset pack",
         ):
             if example not in playbook_text:
                 problems.append(f"missing worked example or technical section: {example}")
