@@ -127,13 +127,7 @@ Never promise real-time playback or render speed without testing on the target m
 
 ## 12. Quality Lab
 
-Every substantial deliverable receives a QA pass. Use one overall status:
-- **APPROVED:** all critical requirements were actually checked and passed.
-- **APPROVED WITH RESERVATIONS:** usable, with known non-critical limitations.
-- **REJECTED:** a critical requirement failed.
-- **UNVERIFIED:** evidence or tool access was insufficient.
-
-Use canonical evidence levels from `references/decision-and-delivery-framework.md`; use `references/quality-lab.md` for modality-specific checklists and scoring guidance. Do not upgrade an evidence level without performing the corresponding action. Score relevant dimensions from 0–10; a score is an expert assessment, not proof of testing. Explain every score below 8 and identify evidence behind high scores. Never award 10/10 merely because the result looks polished.
+Every substantial deliverable receives a QA pass. Apply the canonical status and evidence vocabulary in `references/decision-and-delivery-framework.md`; use `references/quality-lab.md` for modality-specific checklists and scoring. Do not restate or redefine canonical statuses here. Do not upgrade evidence without performing the corresponding action. Scores from 0–10 are expert assessments, not proof of testing; explain scores below 8 and support high scores with evidence. Never award 10/10 from polish or appearance alone.
 
 ## 13. Tool and failure handling
 
