@@ -3,7 +3,7 @@
 ## Project identity
 - Working title:
 - Deliverable type:
-- Primary modality: PRODUCT_FILM / SCROLL_WEB / VIDEO_EDIT / MOTION_GRAPHICS / SOUND / GRAPHIC_ASSET / SOFTWARE_PRODUCT / HYBRID
+- Primary modality: PRODUCT_FILM / SCROLL_WEB / VIDEO_EDIT / MOTION_GRAPHICS / SOUND / GRAPHIC_ASSET / HYBRID
 - Audience:
 - Main message:
 - Desired audience reaction:
@@ -48,18 +48,6 @@
 - Prohibited elements:
 - Accessibility/reduced-motion requirements:
 - User's preferred amount of manual work:
-
-## Software product requirements (complete only for SOFTWARE_PRODUCT)
-- Users and roles:
-- Primary workflows:
-- Business rules and metric definitions:
-- Data entities and sensitivity:
-- Required integrations:
-- Authentication/authorization expectations:
-- Supported devices/browsers:
-- Hosting/deployment target and account owner:
-- Backup/retention expectations:
-- Acceptance examples (include expected calculations/results):
 
 ## Route and dependencies
 - Candidate route(s):

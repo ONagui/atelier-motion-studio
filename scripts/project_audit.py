@@ -16,7 +16,6 @@ MODALITY_FILES = {
     "MOTION_GRAPHICS": ("production/motion-spec.md", "production/style-frame.md"),
     "SOUND": ("production/track-map.md", "production/mix-notes.md"),
     "GRAPHIC_ASSET": ("production/asset-register.md", "production/style-spec.md"),
-    "SOFTWARE_PRODUCT": ("production/product-spec.md", "production/architecture.md", "production/test-plan.md", "production/security-review.md"),
     "HYBRID": ("production/deliverable-map.md", "production/integration-plan.md"),
 }
 COMMON_DIRS = ("brief", "assets/originals", "assets/working", "production", "output", "qa")
@@ -61,17 +60,6 @@ def main() -> int:
                 path = root / item
                 if not path.is_file() or path.stat().st_size == 0:
                     problems.append(f"missing/empty modality file for {modality}: {item}")
-
-        if modality == "SOFTWARE_PRODUCT":
-            engineering_marker = "## Software engineering state"
-            if engineering_marker not in state:
-                problems.append("SOFTWARE_PRODUCT state missing Software engineering state section")
-            else:
-                engineering = state.split(engineering_marker, 1)[1].split("## ", 1)[0].lower()
-                for required in ("users/roles", "stack/runtime", "data model", "security/privacy",
-                                 "test/build commands", "deployment target/status", "backup/rollback"):
-                    if required not in engineering:
-                        problems.append(f"SOFTWARE_PRODUCT state missing engineering field: {required}")
 
         secondary_value = ""
         for line in state.splitlines():
@@ -124,35 +112,6 @@ def main() -> int:
             if line.startswith("- Overall status:"):
                 overall_status = line.split(":", 1)[1].strip().upper()
                 break
-
-        if modality == "SOFTWARE_PRODUCT" and overall_status in {"APPROVED", "APPROVED WITH RESERVATIONS"}:
-            engineering = state.split("## Software engineering state", 1)[1].split("## ", 1)[0]
-            engineering_lines = [line.strip() for line in engineering.splitlines()]
-            required_fields = (
-                "test/build commands and latest results",
-                "deployment target/status",
-                "backup/rollback plan",
-            )
-            for required in required_fields:
-                value = next(
-                    (line.split(":", 1)[1].strip() for line in engineering_lines
-                     if line.lower().startswith(f"- {required}")),
-                    "",
-                )
-                if not meaningful(value):
-                    problems.append(
-                        f"completed SOFTWARE_PRODUCT requires a populated engineering field: {required}"
-                    )
-            qa_path = root / "qa" / "quality-report.md"
-            if not qa_path.is_file():
-                problems.append("completed SOFTWARE_PRODUCT requires a software QA report")
-            else:
-                qa_text = qa_path.read_text(encoding="utf-8").lower()
-                if not (("software" in qa_text or "runtime" in qa_text)
-                        and "test" in qa_text and "result" in qa_text and len(qa_text.strip()) >= 120):
-                    problems.append(
-                        "completed SOFTWARE_PRODUCT QA report must record software/runtime tests and results"
-                    )
 
         if overall_status in {"APPROVED", "APPROVED WITH RESERVATIONS"}:
             manifest = {}

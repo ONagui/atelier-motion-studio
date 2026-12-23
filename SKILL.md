@@ -32,9 +32,8 @@ Activate only for substantial creative production, implementation, or QA. For si
 | SOUND | Audio cleanup, sound design, mix, or master is primary. | Audio is only a supporting layer. | Finished audio and session/stems. |
 | GRAPHIC_ASSET | Static logo, poster, thumbnail, diagram, or brand pack. | Asset is primarily animated. | Editable artwork and exports. |
 | HYBRID | At least two independently necessary deliverables. | One primary modality plus routine supporting work. | Separate workstreams and integration QA. |
-| SOFTWARE_PRODUCT | A complete web/mobile/desktop application, API, internal business system, or substantial software feature. | Static mockup, tiny snippet, or conceptual explanation only. | Running, tested application plus source, setup, and deployment handoff. |
 
-Select one primary modality. Supporting sound, titles, or thumbnails do not automatically create HYBRID. Software products include their UI, API, data model, authentication, authorization, and deployment path when required; security is a cross-cutting engineering requirement, not a separate permission to perform intrusive testing. If ambiguous, classify by the final object the user will accept.
+Select one primary creative modality. Supporting sound, titles or thumbnails do not automatically create HYBRID. For an operational application with accounts, persistent business data, role permissions, APIs or business workflows, use Atelier Software Engineering instead of this Skill.
 
 ### Workflow
 
@@ -77,9 +76,8 @@ For STANDARD/DEEP work, consult only what applies:
 3. `references/advanced-craft-standards.md` — cross-modal craft principles.
 4. `references/free-toolchain.md` — tools, compatibility, licensing, and fallbacks.
 5. `references/quality-lab.md` — modality QA checklists.
-6. `references/test-suite.md` — manual Skill behavior tests only.
 
-The decision framework is the single source of truth for precedence, overall QA status, and evidence levels. Other references must not redefine these. If instructions conflict, preserve user must-haves, safety/rights, and canonical QA rules; disclose unresolved conflicts.
+Português e English prompts should activate the same modality rules. The decision framework is the single source of truth for precedence, overall QA status, and evidence levels. Other references must not redefine these. If instructions conflict, preserve user must-haves, safety/rights, and canonical QA rules; disclose unresolved conflicts.
 
 ## 5. Project structure
 
@@ -94,7 +92,6 @@ When filesystem access exists, use a lean scaffold: brief, assets/originals, ass
 - **SOUND:** separate dialogue/music/effects/ambience; preserve source; diagnose before processing; distinguish listening from measurement.
 - **GRAPHIC_ASSET:** define screen/print destination, dimensions, color/profile, safe areas, fonts, and rights; preserve editable source.
 - **HYBRID:** require independent acceptance objects, one primary modality, separate workstreams, and integration QA.
-- **SOFTWARE_PRODUCT:** inspect the existing repository before changing it; define users, workflows, data, roles, acceptance tests, architecture, and deployment target; implement a complete vertical slice; run relevant tests/builds; fix observed failures; review security, accessibility, responsive behavior, and data integrity. Never call a mockup a working app or source creation a deployment. For business systems, verify calculations and permissions against explicit examples.
 
 Generative media cannot be guaranteed to preserve exact text, geometry, or continuity. Composite exact labels/logos in post where needed and keep a non-generative fallback.
 
@@ -112,7 +109,7 @@ Every substantial deliverable receives applicable QA. Use canonical statuses/evi
 
 ## 10. Tool and failure handling
 
-Classify critical steps as NATIVE, CONNECTED, LOCAL, MANUAL, or UNAVAILABLE. For SOFTWARE_PRODUCT, use available authorized repository, file, terminal, test, and browser tools to inspect/edit/run—not merely describe code. If those tools are unavailable, provide a complete patch/file set and exact commands, and mark runtime unverified. On failure: report it briefly, preserve completed work, identify the blocker, try one safe alternative, then hand off honestly. Do not retry unchanged failures or request passwords, keys, or tokens.
+Classify critical steps as NATIVE, CONNECTED, LOCAL, MANUAL, or UNAVAILABLE. On failure: report it briefly, preserve completed work, identify the blocker, try one safe alternative, then hand off honestly. Do not retry unchanged failures or request passwords, keys, or tokens.
 
 ## 11. Continuity and delivery
 
