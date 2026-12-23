@@ -104,6 +104,12 @@ Handoff: dimensions, frame rate, duration, codec/audio, source-vs-output invento
 Identify dialogue, music, effects, ambience separately; record source/rights; define processing, fades, ducking, cleanup, and format. State sample rate, bit depth, channel layout, and format when relevant. Distinguish listening review from measured loudness/peak compliance. Record playback systems and inventory session/master separately.
 
 ### E. Design assets
+### F. Software product
+
+Plan: users/roles, business goals, core journeys, measurable requirements, metric definitions, data classification, domain model, architecture decisions, authorization model, threat model, deployment/rollback, and operational ownership.
+Source: editable repository, maintainable code, dependency lock/bounds, environment example without secrets, schema/migrations, automated tests, accessible responsive UI, useful loading/empty/error states, and setup/run/test/build/deploy instructions.
+Handoff: exact revision, verified commands/results, supported runtime, environment-variable names only, migration and backup/restore steps, deployment URL only if published and checked, rollback plan, known defects, security/privacy limitations, and source/output distinction. A local preview, passing build, or deployment configuration is not a live deployment.
+
 Define purpose, audience, canvas, aspect, color mode/profile, screen/print use, and safe areas. Preserve editable vector/layered source. Record fonts, linked images, licenses. Check legibility at actual size, contrast, export dimensions, transparency/background. Inventory source and exports separately.
 
 ## 5. Acceptance and traceability
