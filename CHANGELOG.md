@@ -2,6 +2,18 @@
 
 All notable architecture and documentation changes are recorded here. Dates use YYYY-MM-DD. This log records repository changes, not runtime validation.
 
+## 1.8.0 — 2026-12-23
+
+- Rebuilt the core Skill around QUICK / STANDARD / DEEP context modes, progressive disclosure, targeted reference loading, concise outputs, and compact project-state updates.
+- Reduced and simplified Claude Project Instructions so project setup does not duplicate the full operating manual.
+- Updated Claude Free guidance against current Anthropic documentation: Skills availability, required capability toggle, Free Project limit, usage factors, and practical quota-aware workflow.
+- Added a categorized motion pattern library spanning transform/timing, reveals, paths, typography, shape/vector, 2D/2.5D, camera/3D, product, character, particles, simulation, UI/scroll, data, transitions, and loops.
+- Added falsifiable manual scenarios for token-efficient Free-plan operation and purposeful animation-pattern selection.
+- Extended static audit checks for context modes, animation-family coverage, Claude Free guidance, and the new scenarios.
+- Preserved the six modalities and existing file/governance architecture; no new files or modality were added.
+
+Validation scope: repository static audit and scaffold tests only. The 24 behavior scenarios remain manual; no Claude runtime behavior, creative output quality, or quota reduction percentage is certified.
+
 ## 1.7.0 — 2026-12-22
 
 - Centralized specialized craft procedures in the modality playbooks, removing a competing duplicate checklist from advanced-craft standards.
